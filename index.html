@@ -476,9 +476,7 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
 
   <div class="formulas">
     <div class="fbox"><small>Una sola misura</small><div class="formula" style="font-size:1.25rem">Δ<i>X</i> = sensibilità</div></div>
-    <div class="fbox"><small>Convenzione alternativa (alcuni testi)</small><div class="formula" style="font-size:1.25rem">Δ<i>X</i> = <span class="frac"><span>sensibilità</span><span>2</span></span></div></div>
   </div>
-  <p class="note">Le fonti non sono tutte d'accordo: alcuni appunti scolastici usano l'intera sensibilità, altri (per esempio dispense universitarie) la metà. Controlla quale usa il tuo insegnante. Nei problemi qui sotto uso Δ<i>X</i> = sensibilità e lo dico sempre.</p>
 
   <div class="card">
     <h3 style="margin-top:0">Prova: misura una matita</h3>
@@ -490,10 +488,6 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
           <option value="0.5">0,5 cm</option>
           <option value="0.1" selected>1 mm</option>
           <option value="0.05">0,5 mm</option>
-        </select></label>
-      <label><span>Convenzione</span><select id="rConv">
-          <option value="full" selected>ΔX = sensibilità</option>
-          <option value="half">ΔX = sensibilità / 2</option>
         </select></label>
     </div>
     <svg id="rSvg" viewBox="0 0 720 170" role="img" aria-label="Righello con matita e banda di errore"></svg>
@@ -954,7 +948,7 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
     <li><a href="https://sapere.virgilio.it/scuola/medie/matematica-algebra/le-potenze/potenze-di-10-notazione-scientifica-come-si-calcolano" target="_blank" rel="noopener">Sapere.it: potenze di 10 e notazione scientifica</a></li>
     <li><a href="https://elearning.uniroma1.it/mod/resource/view.php?id=497761" target="_blank" rel="noopener">Sapienza: approssimazioni di calcolo e cifre significative</a>, <a href="https://www.skuola.net/documenti/appunti-cifre-significative-spiegazione-46642" target="_blank" rel="noopener">Skuola.net: cifre significative</a> e <a href="https://www.skuola.net/documenti/appunti-criteri-arrotondamento-55510" target="_blank" rel="noopener">criteri di arrotondamento</a></li>
   </ul>
-  <p>Le convenzioni (per esempio ΔX = sensibilità oppure metà sensibilità) cambiano da libro a libro: segui quella del tuo insegnante. I valori di densità sono indicativi.</p>
+  <p>Le convenzioni possono cambiare da libro a libro: segui quella del tuo insegnante. I valori di densità sono indicativi.</p>
 </footer>
 </main>
 
@@ -970,8 +964,8 @@ const INK='#14213D',RUL='#F4B942',ERR='#C23B54',TEAL='#1F7A8C';
 
 /* ---------- 1. righello ---------- */
 function drawRuler(){
-  const s=+$('#rSens').value, half=$('#rConv').value==='half', L=+$('#rLen').value;
-  const D=half?s/2:s, r=Math.round(L/s)*s, W=sw('#rSvg',170), X0=22, PX=(W-2*X0)/10;
+  const s=+$('#rSens').value, L=+$('#rLen').value;
+  const D=s, r=Math.round(L/s)*s, W=sw('#rSvg',170), X0=22, PX=(W-2*X0)/10;
   const dd=Math.max(decOf(s),decOf(D));
   let h='';
   h+=`<rect x="${X0-12}" y="100" width="${10*PX+24}" height="56" rx="3" fill="${RUL}" stroke="${INK}" stroke-width="2"/>`;
@@ -995,7 +989,7 @@ function drawRuler(){
   $('#rOut').innerHTML=`L = (${nf(r,dd)} ± <em>${nf(D,dd)}</em>) cm &nbsp;·&nbsp; e<sub>r</sub> ≈ ${isFinite(er)?g2(er)+'%':'—'}`;
   $('#rNote').textContent=`Lo strumento legge ${nf(r,decOf(s))} cm. Con sensibilità ${g(s)} cm la banda rossa va da ${nf(r-D,dd)} a ${nf(r+D,dd)} cm e contiene il valore vero. Più la sensibilità è piccola, più la banda si stringe.`;
 }
-['#rLen','#rSens','#rConv'].forEach(i=>$(i).addEventListener('input',drawRuler));
+['#rLen','#rSens'].forEach(i=>$(i).addEventListener('input',drawRuler));
 
 /* ---------- 2. misure ripetute ---------- */
 const M0=['2,31','2,36','2,28','2,33','2,32'];
