@@ -93,7 +93,7 @@ footer{margin-top:60px;font-size:.9rem;color:var(--ink2);border-top:1px solid va
 
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
 .chip{font-size:.8rem;padding:4px 10px;border-radius:99px}
-.ladder{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px;margin:10px 0}
+.ladder{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:4px;margin:10px 0;overflow-wrap:anywhere}
 .ladder div{text-align:center;border:1.5px solid var(--ink);border-radius:4px;background:#fff;padding:4px 3px;font-size:.78rem;line-height:1.25}
 .ladder div b{display:block;font:700 1.05rem var(--head)}
 .ladder .from{background:var(--ink);color:#fff}
@@ -116,6 +116,16 @@ ol.steps>li::before{content:counter(st);position:absolute;left:0;top:.1em;width:
 .gloss div{background:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:8px 12px;font-size:.95rem;line-height:1.45}
 .gloss b{font-family:var(--head);display:block}
 table.pw td,table.pw th{padding:6px 10px}
+
+.jump{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:10px 0 4px}
+.jump div{border:1.5px solid var(--ink);border-radius:4px;background:#fff;padding:6px 1px;font:700 1rem var(--head)}
+.jump div.u{background:var(--ruler)}
+.jump small{display:block;font:500 .66rem var(--head);color:var(--ink2)}
+.jumpdir{display:flex;justify-content:space-between;gap:10px;font:600 .8rem/1.3 var(--head);margin:0 0 10px}
+.jumpdir span{flex:1}.jumpdir span:last-child{text-align:right}
+.chain{font:600 1rem/2 var(--head)}
+.chain i{font-style:normal;color:var(--err);padding:0 .25em;white-space:nowrap}
+.chain span{white-space:nowrap}
 @media (max-width:560px){body{font-size:17.5px}.anat{grid-template-columns:repeat(2,1fr)}
 main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
 .card,.prob{padding:14px 14px}section{padding-top:44px}
@@ -194,37 +204,57 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
       <tr><td>Intensità luminosa</td><td>candela</td><td><b>cd</b></td></tr>
     </tbody>
   </table>
-  <p class="note">Il chilogrammo è l'unico con un prefisso già dentro il nome: il grammo vale 10<sup>−3</sup> kg.</p>
+  <p class="note">Il chilogrammo è l'unico con un prefisso già dentro il nome: il grammo è un millesimo di kg (0,001 kg).</p>
 
   <h3>Multipli e sottomultipli</h3>
 <div class="plain"><b>In parole povere</b>
-  <p>Per misurare cose molto grandi o molto piccole non conviene usare sempre il metro: la distanza tra due città si dà in <i>chilometri</i>, lo spessore di un foglio in <i>millimetri</i>. I <b>prefissi</b> sono le "parole" che si mettono davanti all'unità per dire "mille volte", "un millesimo" e così via.</p>
-  <p>Esempio: <b>kilo</b> vuol dire "mille volte", quindi 1 km = 1000 m. <b>milli</b> vuol dire "un millesimo", quindi 1 mm = 0,001 m.</p></div>
-<p>Ogni prefisso corrisponde a una potenza di 10 (se non sai cosa sia, la spiego tra poco, nella parte sulla notazione scientifica). Nella scala qui sotto, il numero sotto ogni prefisso è l'<b>esponente</b>: 10<sup>3</sup> = 1000, 10<sup>−3</sup> = 0,001.</p>
-<div class="ladder" id="ladder" aria-label="Scala dei prefissi"></div>
-  <h3>Come si converte, passo per passo</h3>
+  <p>Per misurare cose molto grandi o molto piccole non conviene usare sempre il metro: la distanza tra due città si dà in <i>chilometri</i>, lo spessore di un foglio in <i>millimetri</i>. I <b>prefissi</b> sono le "parole" che si mettono davanti all'unità: <b>kilo</b> vuol dire "mille volte", quindi 1 km = 1000 m; <b>milli</b> vuol dire "un millesimo", quindi 1 mm = 0,001 m.</p></div>
+
+<h3>La scala dei "salti"</h3>
+<p>Le unità più usate si mettono in fila, dalla più grande alla più piccola. Prendiamo il metro:</p>
+<div class="jump" aria-label="Scala delle unità di lunghezza">
+  <div><small>kilo</small>km</div><div><small>etto</small>hm</div><div><small>deca</small>dam</div><div class="u"><small>unità</small>m</div><div><small>deci</small>dm</div><div><small>centi</small>cm</div><div><small>milli</small>mm</div>
+</div>
+<div class="jumpdir"><span>◀ <b>÷ 10</b> a ogni salto</span><span><b>× 10</b> a ogni salto ▶</span></div>
+<div class="plain"><b>Perché si divide a sinistra e si moltiplica a destra?</b>
+  <p>Un salto a sinistra porta a un'unità <i>10 volte più grande</i> (1 dam = 10 m): per descrivere la stessa lunghezza servono 10 volte <i>meno</i> unità, quindi si divide per 10. Un salto a destra porta a un'unità <i>10 volte più piccola</i>: ne servono 10 volte di più, quindi si moltiplica per 10.</p>
+  <p>Vale anche per i grammi (kg, hg, dag, g, dg, cg, mg) e per i litri (kL, hL, daL, L, dL, cL, mL).</p></div>
+
+<h3>Come si converte, passo per passo</h3>
 <ol class="steps">
-  <li><b>Guarda i due prefissi</b> e leggi il loro esponente sulla scala qui sopra (kilo = 3, unità senza prefisso = 0, centi = −2, milli = −3...).</li>
-  <li><b>Sottrai:</b> esponente di partenza meno esponente di arrivo. Chiamiamo il risultato <i>e</i>.</li>
-  <li><b>Moltiplica</b> il numero per 10<sup><i>e</i></sup>. Se <i>e</i> è positivo il numero diventa più grande (passi a un'unità più piccola, serve un numero maggiore); se <i>e</i> è negativo diventa più piccolo.</li>
+  <li><b>Trova sulla scala</b> l'unità di partenza e quella di arrivo.</li>
+  <li><b>Conta i salti</b> tra le due, cioè quanti gradini ci sono.</li>
+  <li><b>A ogni salto</b> moltiplica per 10 se vai verso destra, dividi per 10 se vai verso sinistra.</li>
 </ol>
+<p><b>Scorciatoia:</b> 1 salto vale 10, 2 salti valgono 100, 3 salti valgono 1000 (un 1 seguito da tanti zeri quanti sono i salti).</p>
+<div class="ex"><b>Esempio svolto: 1000 m in km</b>
+  <p>Da m a km si va verso sinistra di <b>3 salti</b>: deca, etto, kilo. A ogni salto si divide per 10.</p>
+  <p class="chain"><span>1000 m</span> <i>÷10</i> <span>100 dam</span> <i>÷10</i> <span>10 hm</span> <i>÷10</i> <span>1 km</span></p>
+  <p>Quindi <b>1000 m = 1 km</b>.</p></div>
 <div class="ex"><b>Esempio svolto: 3,5 km in cm</b>
-  <p>kilo = 3, centi = −2 → <i>e</i> = 3 − (−2) = 5</p>
-  <p>3,5 × 10<sup>5</sup> = 350&nbsp;000 → <b>3,5 km = 350&nbsp;000 cm</b></p>
-  <p>Controllo di buon senso: il centimetro è molto più piccolo del chilometro, quindi in un chilometro ne servono tantissimi. Il numero doveva crescere, ed è cresciuto.</p></div>
+  <p>Da km a cm si va verso destra di <b>5 salti</b>: etto, deca, unità, deci, centi. A ogni salto si moltiplica per 10.</p>
+  <p class="chain"><span>3,5 km</span> <i>×10</i> <span>35 hm</span> <i>×10</i> <span>350 dam</span> <i>×10</i> <span>3500 m</span> <i>×10</i> <span>35&nbsp;000 dm</span> <i>×10</i> <span>350&nbsp;000 cm</span></p>
+  <p>Quindi <b>3,5 km = 350&nbsp;000 cm</b>. Controllo di buon senso: il centimetro è molto più piccolo del km, quindi il numero doveva crescere.</p></div>
+<div class="ex"><b>Esempio svolto: 250 mm in m</b>
+  <p>Da mm a m si va verso sinistra di <b>3 salti</b>: centi, deci, unità.</p>
+  <p class="chain"><span>250 mm</span> <i>÷10</i> <span>25 cm</span> <i>÷10</i> <span>2,5 dm</span> <i>÷10</i> <span>0,25 m</span></p></div>
 <div class="plain"><b>Aree e volumi: il trabocchetto</b>
-  <p>Per le lunghezze si usa il fattore normale. Per un'<b>area</b> (due dimensioni) l'esponente <i>e</i> si moltiplica per 2; per un <b>volume</b> (tre dimensioni) si moltiplica per 3.</p>
-  <p>Perché? Un quadrato di 1 m di lato misura 100 cm × 100 cm = 10&nbsp;000 cm², non 100 cm². Se il lato diventa 100 volte più grande, l'area diventa 100 × 100 volte più grande.</p></div>
-<div class="real"><b>Nella vita reale.</b> 1 GB sono circa 10<sup>9</sup> byte. Una bottiglietta da 250 mL contiene 0,25 L. La mina di una matita è spessa 0,5 mm, cioè 5 × 10<sup>−4</sup> m. Un maratoneta corre 42 km, cioè 42&nbsp;000 m.</div>
+  <p>Per un'<b>area</b> (due dimensioni) ogni salto vale <b>× 100</b> o <b>÷ 100</b>, perché cambiano due lunghezze: 10 × 10. Per un <b>volume</b> (tre dimensioni) ogni salto vale <b>× 1000</b> o <b>÷ 1000</b>: 10 × 10 × 10.</p>
+  <p>Esempio: 2,4 m² in cm² sono 2 salti verso destra, ognuno × 100, quindi × 100 × 100 = × 10&nbsp;000 → 24&nbsp;000 cm². Se moltiplicassi solo per 100 (come per le lunghezze) sbaglieresti.</p></div>
+
+<h3>Prefissi più grandi e più piccoli</h3>
+<p>Oltre a kilo e milli i salti non sono più da 10 ma da 1000: <b>mega</b> è 1000 volte kilo (un milione), <b>giga</b> è 1000 volte mega (un miliardo); <b>micro</b> è un millesimo di milli (un milionesimo), <b>nano</b> è un millesimo di micro (un miliardesimo). Qui sotto trovi tutti i prefissi con il loro significato.</p>
+<div class="ladder" id="ladder" aria-label="Scala dei prefissi"></div>
+<div class="real"><b>Nella vita reale.</b> 1 GB sono circa un miliardo di byte. Una bottiglietta da 250 mL contiene 0,25 L. La mina di una matita è spessa 0,5 mm, cioè 0,0005 m. Un maratoneta corre 42 km, cioè 42&nbsp;000 m.</div>
   <ul class="tight">
     <li><b>Attenzione ad aree e volumi:</b> 1 m = 100 cm, ma 1 m² = 100² cm² = 10&nbsp;000 cm² e 1 m³ = 100³ cm³ = 1&nbsp;000&nbsp;000 cm³.</li>
-    <li>1 L = 1 dm³ = 10<sup>−3</sup> m³, quindi 1 mL = 1 cm³.</li>
+    <li>1 L = 1 dm³ = 0,001 m³, quindi 1 mL = 1 cm³.</li>
     <li>Il tempo non è decimale: 1 min = 60 s e 1 h = 3600 s. Per la velocità: 3,6 km/h = 1 m/s.</li>
   </ul>
 
   <div class="card">
     <h3 style="margin-top:0">Prova: convertitore con prefissi</h3>
-    <p class="note" style="margin-top:0">Scegli il prefisso di partenza (nero) e quello di arrivo (rosso). Per aree e volumi cambia la potenza.</p>
+    <p class="note" style="margin-top:0">Scegli il prefisso di partenza (nero) e quello di arrivo (rosso) e guarda quanti salti sono. Per aree e volumi cambia il tipo.</p>
     <div class="ctrl">
       <label><span>Valore</span><input id="uVal" type="text" inputmode="decimal" value="2,4"></label>
       <label><span>Da</span><select id="uFrom"></select></label>
@@ -259,7 +289,7 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
   <p>Esempio: 384&nbsp;000&nbsp;000 = <b>3,84 × 10<sup>8</sup></b>. Il numero è lo stesso, ma si legge in un attimo.</p></div>
 <div class="fbox" style="margin:12px 0"><small>La forma da ottenere</small>
   <div class="formula" style="font-size:1.35rem"><i>N</i> = <i>a</i> × 10<sup><i>n</i></sup></div>
-  <p class="note" style="margin:0"><i>a</i> è un numero da 1 a 9,99... (una sola cifra diversa da zero prima della virgola). <i>n</i> è un numero intero, positivo o negativo, che chiamiamo esponente.</p></div>
+  <p class="note" style="margin:0"><i>a</i> è un numero maggiore o uguale a 1 e minore di 10 (cioè con <b>una sola cifra</b> prima della virgola: 3,84 va bene, 38,4 e 0,384 no). <i>n</i> è un numero intero, positivo o negativo, che chiamiamo esponente.</p></div>
 
 <h3>Come si fa, passo per passo</h3>
 <ol class="steps">
@@ -287,26 +317,15 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
 <p><b>Controllo veloce, senza fare i passi:</b> un numero più grande di 10 ha esponente positivo; un numero più piccolo di 1 ha esponente negativo; un numero tra 1 e 10 ha esponente 0 (per esempio 5,2 = 5,2 × 10<sup>0</sup>).</p>
 <p><b>E al contrario?</b> Da 3,84 × 10<sup>8</sup> a numero normale: esponente +8 → sposta la virgola di 8 posti verso destra (aggiungi zeri). Da 4,56 × 10<sup>−4</sup>: esponente −4 → sposta la virgola di 4 posti verso sinistra.</p>
 
-<h3>L'ordine di grandezza</h3>
-<div class="plain"><b>In parole povere</b>
-  <p>A volte non servono i dettagli: basta sapere "di che taglia" è un numero. L'<b>ordine di grandezza</b> è la potenza di 10 più vicina al numero. Per esempio, 384&nbsp;000&nbsp;000 m è "dell'ordine dei 100 milioni di metri", cioè 10<sup>8</sup> m. Serve per fare stime e confronti rapidi.</p></div>
-<ol class="steps">
-  <li><b>Scrivi il numero in notazione scientifica:</b> <i>a</i> × 10<sup><i>n</i></sup>.</li>
-  <li><b>Guarda <i>a</i>.</b> Se <i>a</i> è <b>minore di 5</b>, l'ordine di grandezza è 10<sup><i>n</i></sup>. Se è <b>5 o più</b>, è la potenza successiva, 10<sup><i>n</i>+1</sup>.</li>
-</ol>
-<p>Perché proprio 5? Perché 5 è più o meno a metà strada tra 1 e 10: sotto 5 il numero è più vicino a 1 × 10<sup>n</sup>, da 5 in su è più vicino a 10 × 10<sup>n</sup>, cioè a 10<sup>n+1</sup>.</p>
-<div class="ex"><b>Due esempi</b>
-  <p>3,84 × 10<sup>8</sup>: 3,84 &lt; 5 → ordine di grandezza <b>10<sup>8</sup></b>.</p>
-  <p>5,97 × 10<sup>24</sup> (massa della Terra in kg): 5,97 ≥ 5 → ordine di grandezza <b>10<sup>25</sup></b>.</p></div>
-<div class="real"><b>Nella vita reale.</b> Un capello è spesso circa 7 × 10<sup>−5</sup> m; siccome 7 ≥ 5, il suo ordine di grandezza è 10<sup>−4</sup> m. Un atomo ha un diametro dell'ordine di 10<sup>−10</sup> m. Dividendo gli ordini di grandezza (10<sup>−4</sup> ÷ 10<sup>−10</sup> = 10<sup>6</sup>) scopri subito che il capello è circa un milione di volte più spesso di un atomo, senza fare calcoli complicati.</div>
-<div class="card">
+<div class="real"><b>Nella vita reale.</b> Lo spessore di un capello è circa 0,00007 m, cioè 7 × 10<sup>−5</sup> m. La massa della Terra è circa 5&nbsp;970&nbsp;000&nbsp;000&nbsp;000&nbsp;000&nbsp;000&nbsp;000&nbsp;000 kg: scriverla così è scomodo, mentre 5,97 × 10<sup>24</sup> kg si legge e si scrive in un attimo.</div>
+
+  <div class="card">
     <h3 style="margin-top:0">Prova: scrivi un numero in notazione scientifica</h3>
     <p class="note" style="margin-top:0">Scrivi un numero (anche con la virgola o con "e", per esempio 4,5e-7) oppure scegli un esempio.</p>
     <div class="ctrl"><label><span>Numero</span><input id="sIn" type="text" inputmode="decimal" value="384000000"></label></div>
     <div class="chips" id="sChips"></div>
     <div class="out" id="sOut"></div>
     <p class="note" id="sNote"></p>
-    <svg id="sSvg" viewBox="0 0 720 84" role="img" aria-label="Retta degli ordini di grandezza"></svg>
   </div>
 
   <h3>Le grandezze derivate: l'esempio della densità</h3>
@@ -358,8 +377,8 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
     <h3>Problema G1 <span class="tag">base</span> <span class="tag">prefissi</span></h3>
     <p>Esprimi 3,5 km in metri e in centimetri.</p>
     <details><summary>Mostra la soluzione</summary><div class="sol">
-      <p>1 km = 10<sup>3</sup> m → 3,5 km = 3,5 × 1000 = <span class="final">3500 m</span></p>
-      <p>1 m = 10<sup>2</sup> cm → 3500 m = 3500 × 100 = <span class="final">350&nbsp;000 cm</span> (3,5 × 10<sup>5</sup> cm)</p>
+      <p>Da km a m: 3 salti verso destra, ognuno × 10, quindi × 1000 → 3,5 × 1000 = <span class="final">3500 m</span></p>
+      <p>Da m a cm: altri 2 salti verso destra, quindi × 100 → 3500 × 100 = <span class="final">350&nbsp;000 cm</span> (in tutto 5 salti).</p>
     </div></details>
   </div>
 
@@ -367,8 +386,8 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
     <h3>Problema G2 <span class="tag">base</span> <span class="tag">volumi</span></h3>
     <p>Una bottiglietta contiene 250 mL. Esprimi il volume in litri e in m³.</p>
     <details><summary>Mostra la soluzione</summary><div class="sol">
-      <p>1 mL = 10<sup>−3</sup> L → 250 mL = <span class="final">0,25 L</span></p>
-      <p>1 L = 10<sup>−3</sup> m³ → 0,25 L = 0,25 × 10<sup>−3</sup> m³ = <span class="final">2,5 × 10<sup>−4</sup> m³</span></p>
+      <p>Da mL a L: 3 salti verso sinistra, quindi ÷ 1000 → 250 ÷ 1000 = <span class="final">0,25 L</span></p>
+      <p>1 L = 0,001 m³ → 0,25 × 0,001 = <span class="final">0,00025 m³</span> (cioè 2,5 × 10<sup>−4</sup> m³)</p>
     </div></details>
   </div>
 
@@ -393,12 +412,11 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
 
   <div class="prob">
     <h3>Problema G5 <span class="tag">base</span> <span class="tag">notazione scientifica</span></h3>
-    <p>Scrivi in notazione scientifica: a) 0,000 045 6 m; b) 384&nbsp;000&nbsp;000 m (distanza Terra–Luna, circa); c) 5,97 × 10<sup>24</sup> kg è già in forma corretta? Poi trova l'ordine di grandezza di b) e c).</p>
+    <p>Scrivi in notazione scientifica: a) 0,000&nbsp;045&nbsp;6 m; b) 384&nbsp;000&nbsp;000 m (distanza Terra–Luna, circa); c) 5,97 × 10<sup>24</sup> kg è già in forma corretta?</p>
     <details><summary>Mostra la soluzione</summary><div class="sol">
       <p>a) la virgola va spostata di 5 posti a destra: <span class="final">4,56 × 10<sup>−5</sup> m</span></p>
       <p>b) la virgola va spostata di 8 posti a sinistra: <span class="final">3,84 × 10<sup>8</sup> m</span></p>
-      <p>c) sì, 1 ≤ 5,97 &lt; 10.</p>
-      <p>Ordine di grandezza: b) a = 3,84 &lt; 5 → <b>10<sup>8</sup></b>; c) a = 5,97 ≥ 5 → <b>10<sup>25</sup></b>.</p>
+      <p>c) sì: 5,97 ha una sola cifra prima della virgola (è tra 1 e 10).</p>
     </div></details>
   </div>
 
@@ -875,7 +893,7 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
     <details><summary>Mostra la soluzione</summary><div class="sol">
       <p>a) cifra di controllo 5 → per eccesso: <span class="final">2,4</span></p>
       <p>b) 9,9 con controllo 6 → il riporto dà <span class="final">10</span> (due cifre significative: 1 e 0)</p>
-      <p>c) 12 con controllo 3 → resta 12, ma gli ordini di grandezza vanno rispettati: <span class="final">12 000</span>, meglio scritto 1,2 × 10<sup>4</sup></p>
+      <p>c) 12 con controllo 3 → resta 12, ma si devono mantenere le migliaia: <span class="final">12&nbsp;000</span>, meglio scritto 1,2 × 10<sup>4</sup></p>
     </div></details>
   </div>
 
@@ -933,10 +951,10 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
     <li><a href="https://stem.elearning.unipd.it/mod/resource/view.php?id=422546" target="_blank" rel="noopener">Università di Padova: dispense di Fisica, strumenti e incertezza</a></li>
     <li><a href="https://www.docenti.unina.it/webdocenti-be/allegati/materiale-didattico/34534550" target="_blank" rel="noopener">Università di Napoli Federico II: teoria degli errori</a></li>
     <li><a href="https://www.skuola.net/documenti/appunti-incertezza-spiegazione-46667" target="_blank" rel="noopener">Skuola.net: appunti sull'incertezza</a></li>
-    <li><a href="https://www.skuola.net/documenti/appunti-ordine-grandezza-55271" target="_blank" rel="noopener">Skuola.net: ordine di grandezza</a> e <a href="https://sapere.virgilio.it/scuola/medie/matematica-algebra/le-potenze/potenze-di-10-notazione-scientifica-come-si-calcolano" target="_blank" rel="noopener">Sapere.it: potenze di 10 e notazione scientifica</a></li>
+    <li><a href="https://sapere.virgilio.it/scuola/medie/matematica-algebra/le-potenze/potenze-di-10-notazione-scientifica-come-si-calcolano" target="_blank" rel="noopener">Sapere.it: potenze di 10 e notazione scientifica</a></li>
     <li><a href="https://elearning.uniroma1.it/mod/resource/view.php?id=497761" target="_blank" rel="noopener">Sapienza: approssimazioni di calcolo e cifre significative</a>, <a href="https://www.skuola.net/documenti/appunti-cifre-significative-spiegazione-46642" target="_blank" rel="noopener">Skuola.net: cifre significative</a> e <a href="https://www.skuola.net/documenti/appunti-criteri-arrotondamento-55510" target="_blank" rel="noopener">criteri di arrotondamento</a></li>
   </ul>
-  <p>Le convenzioni (per esempio ΔX = sensibilità oppure metà sensibilità, o il limite tra 10<sup>n</sup> e 10<sup>n+1</sup> nell'ordine di grandezza) cambiano da libro a libro: segui quella del tuo insegnante. I valori di densità sono indicativi.</p>
+  <p>Le convenzioni (per esempio ΔX = sensibilità oppure metà sensibilità) cambiano da libro a libro: segui quella del tuo insegnante. I valori di densità sono indicativi.</p>
 </footer>
 </main>
 
@@ -1054,7 +1072,8 @@ const plain=x=>{let s=Number(x).toFixed(10);if(s.includes('.'))s=s.replace(/0+$/
 const commaStr=s=>s.replace('.',',');
 
 /* ---------- 1a. prefissi ---------- */
-const PRE=[['T','tera',12],['G','giga',9],['M','mega',6],['k','kilo',3],['h','etto',2],['da','deca',1],['','unità',0],['d','deci',-1],['c','centi',-2],['m','milli',-3],['µ','micro',-6],['n','nano',-9],['p','pico',-12]];
+const PRE=[['G','giga',9,'un miliardo'],['M','mega',6,'un milione'],['k','kilo',3,'mille'],['h','etto',2,'cento'],['da','deca',1,'dieci'],['','unità',0,'uno'],['d','deci',-1,'un decimo'],['c','centi',-2,'un centesimo'],['m','milli',-3,'un millesimo'],['µ','micro',-6,'un milionesimo'],['n','nano',-9,'un miliardesimo']];
+const pw10=ex=>{const k=Math.abs(ex);if(k>12)return '10'+supUni(ex);if(ex>=0)return ('1'+'0'.repeat(ex)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');return '0,'+'0'.repeat(k-1)+'1'};
 $('#uFrom').innerHTML=$('#uTo').innerHTML=PRE.map((p,i)=>`<option value="${i}">${p[0]||'(nessuno)'} – ${p[1]}</option>`).join('');
 $('#uFrom').value=PRE.findIndex(p=>p[0]==='');$('#uTo').value=PRE.findIndex(p=>p[0]==='c');
 $('#uVal').value='2,4';$('#uPow').value='2';$('#uUnit').value='m';
@@ -1062,33 +1081,29 @@ function calcU(){
   const v=parse($('#uVal').value), a=PRE[+$('#uFrom').value], b=PRE[+$('#uTo').value], u=$('#uUnit').value, p=+$('#uPow').value;
   const ex=(a[2]-b[2])*p, pw=p===2?'²':p===3?'³':'';
   const from=a[0]+u+pw, to=b[0]+u+pw;
-  $('#ladder').innerHTML=PRE.map((q,i)=>`<div class="${i==+$('#uFrom').value?'from':''} ${i==+$('#uTo').value?'to':''}"><b>${q[0]||'—'}</b>${q[1]}<br>10<sup>${sup(q[2])}</sup></div>`).join('');
+  $('#ladder').innerHTML=PRE.map((q,i)=>`<div class="${i==+$('#uFrom').value?'from':''} ${i==+$('#uTo').value?'to':''}"><b>${q[0]||'—'}</b>${q[1]}<br>${q[3]}</div>`).join('');
   if(!isFinite(v)){$('#uOut').textContent='Inserisci un numero valido.';$('#uNote').textContent='';return}
   const r=v*Math.pow(10,ex);
   const rs=Math.abs(r)>=1e-6&&Math.abs(r)<1e15?commaStr(plain(r)):null;
-  const [m,e]=r===0?[0,0]:Number(r).toExponential().split('e');
+  const [m,e]=r===0?['0','0']:Number(r).toExponential().split('e');
   $('#uOut').innerHTML=`${g(v)} ${from} = <em>${rs??(commaStr(m)+' × 10'+supUni(parseInt(e)))}</em> ${to}`;
-  $('#uNote').innerHTML=`Fattore: 1 ${from} = 10<sup>${sup(ex)}</sup> ${to}. In notazione scientifica: ${commaStr(String(m))} × 10<sup>${sup(parseInt(e))}</sup> ${to}.`+(u==='g'?' Ricorda che l\'unità SI della massa è il kg (1 g = 10<sup>−3</sup> kg).':u==='L'?' Il litro non è un\'unità SI: 1 L = 10<sup>−3</sup> m³.':'');
+  const ea=a[2],eb=b[2], simple=p===1&&Math.abs(ea)<=3&&Math.abs(eb)<=3&&ea!==eb;
+  const salti=simple?`${Math.abs(ea-eb)} salt${Math.abs(ea-eb)===1?'o':'i'} verso ${ea>eb?'destra, ognuno × 10':'sinistra, ognuno ÷ 10'}. `:(p>1&&ea!==eb?`Per ${p===2?'le aree ogni salto vale × 100':'i volumi ogni salto vale × 1000'} (o ÷, andando a sinistra). `:'');
+  $('#uNote').innerHTML=`${salti}Fattore totale: 1 ${from} = ${ea===eb?'1':pw10(ex)} ${to}.`+(u==='g'?' Ricorda che l\'unità SI della massa è il kg (1 g = 0,001 kg).':u==='L'?' Il litro non è un\'unità SI: 1 L = 0,001 m³.':'');
 }
 ['#uVal','#uFrom','#uTo','#uUnit','#uPow'].forEach(i=>$(i).addEventListener('input',calcU));
 
-/* ---------- 1b. notazione scientifica + ODG ---------- */
+/* ---------- 1b. notazione scientifica ---------- */
 const EX=[['Spessore di un capello (≈)','7e-5','m'],['Diametro di un atomo (≈)','1e-10','m'],['Distanza Terra–Luna (≈)','384000000','m'],['Massa della Terra (≈)','5,97e24','kg'],['Velocità della luce (≈)','300000000','m/s']];
 $('#sChips').innerHTML=EX.map((e,i)=>`<button type="button" class="ghost chip" data-i="${i}">${e[0]}</button>`).join('');
 $('#sChips').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{$('#sIn').value=EX[+b.dataset.i][1];calcS()}));
 function calcS(){
   const x=parse($('#sIn').value);
-  if(!isFinite(x)||x===0){$('#sOut').textContent='Inserisci un numero diverso da zero.';$('#sNote').textContent='';$('#sSvg').innerHTML='';return}
-  const [ms,es]=Math.abs(x).toExponential().split('e'), n=parseInt(es), a=parseFloat(ms), odg=a<5?n:n+1;
+  if(!isFinite(x)||x===0){$('#sOut').textContent='Inserisci un numero diverso da zero.';$('#sNote').textContent='';return}
+  const [ms,es]=Math.abs(x).toExponential().split('e'), n=parseInt(es);
   const sgn=x<0?'−':'';
-  $('#sOut').innerHTML=`${$('#sIn').value.trim()} = ${sgn}<em>${commaStr(ms)} × 10<sup>${sup(n)}</sup></em><br>Ordine di grandezza: <em>10<sup>${sup(odg)}</sup></em>`;
-  $('#sNote').textContent=`Per avere una sola cifra prima della virgola la virgola si sposta di k = ${Math.abs(n)} post${Math.abs(n)===1?'o':'i'} verso ${n>=0?'sinistra':'destra'}, quindi l\'esponente è ${n>=0?'+':'−'}${Math.abs(n)}. Il coefficiente a = ${commaStr(ms)} è ${a<5?'minore di 5, quindi l\'ordine di grandezza è 10^'+n:'maggiore o uguale a 5, quindi si passa alla potenza successiva, 10^'+(n+1)}.`.replace(/10\^(-?\d+)/g,(m,k)=>'10'+supUni(k));
-  const W=sw('#sSvg',84), lo=-12,hi=26,X=e=>24+(Math.max(lo,Math.min(hi,e))-lo)/(hi-lo)*(W-48), lg=Math.log10(Math.abs(x)), st=W<520?8:4;
-  let h=`<line x1="24" y1="40" x2="${W-24}" y2="40" stroke="${INK}" stroke-width="2"/>`;
-  for(let e=-12;e<=24;e+=st){h+=`<line x1="${X(e)}" y1="34" x2="${X(e)}" y2="46" stroke="${INK}"/><text x="${X(e)}" y="66" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="13" fill="${INK}">10${supUni(e)}</text>`}
-  h+=`<circle cx="${X(odg)}" cy="40" r="9" fill="none" stroke="${ERR}" stroke-width="2"/>`;
-  h+=`<circle cx="${X(lg)}" cy="40" r="5" fill="${ERR}"/>`;
-  $('#sSvg').innerHTML=h;
+  $('#sOut').innerHTML=`${$('#sIn').value.trim()} = ${sgn}<em>${commaStr(ms)} × 10<sup>${sup(n)}</sup></em>`;
+  $('#sNote').textContent=n===0?'Il numero ha già una sola cifra prima della virgola: l\'esponente è 0, cioè la virgola non si sposta.':`Per avere una sola cifra prima della virgola, la virgola si sposta di k = ${Math.abs(n)} post${Math.abs(n)===1?'o':'i'} verso ${n>0?'sinistra':'destra'}, quindi l\'esponente è ${n>0?'+':'−'}${Math.abs(n)}.`;
 }
 const UN={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
 function supUni(k){return String(k).split('').map(c=>UN[c]||c).join('')}
@@ -1239,7 +1254,7 @@ document.querySelectorAll('.hideAll').forEach(b=>b.addEventListener('click',()=>
 calcU();calcS();calcD();drawF();calcG();calcR();calcO();
 
 let lastW=window.innerWidth;
-window.addEventListener('resize',()=>{if(window.innerWidth===lastW)return;lastW=window.innerWidth;clearTimeout(window._rt);window._rt=setTimeout(()=>{drawRuler();calcM();calcS()},120)});
+window.addEventListener('resize',()=>{if(window.innerWidth===lastW)return;lastW=window.innerWidth;clearTimeout(window._rt);window._rt=setTimeout(()=>{drawRuler();calcM()},120)});
 drawRuler();buildList();calcC();
 </script>
 </body>
