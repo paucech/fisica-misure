@@ -126,6 +126,39 @@ table.pw td,table.pw th{padding:6px 10px}
 .chain{font:600 1rem/2 var(--head)}
 .chain i{font-style:normal;color:var(--err);padding:0 .25em;white-space:nowrap}
 .chain span{white-space:nowrap}
+
+[hidden]{display:none!important}
+.bd-fab{position:fixed;right:14px;bottom:14px;z-index:30;padding:12px 20px;border-radius:99px;background:var(--ink);color:#fff;border:2px solid #fff;box-shadow:0 4px 14px rgba(20,33,61,.35);font:700 1rem var(--head);min-height:48px}
+.bd{position:fixed;z-index:40;background:#fff;display:flex;flex-direction:column;border:2px solid var(--ink);box-shadow:0 -6px 24px rgba(20,33,61,.25)}
+.bd-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;background:#EEF3F8;border-bottom:2px solid var(--ink)}
+.bd-bar button,.bd-bar select{min-height:40px;font-size:.9rem}
+.bd-bar button.ghost{padding:6px 10px}
+.bd-bar select{padding:4px 6px;max-width:100%}
+.bd-bar #bdFormula{flex:1 1 150px;min-width:0}
+.bd-tool[aria-pressed=true]{background:var(--ink);color:#fff}
+.bd-colors{display:flex;gap:6px}
+.bd-sw{width:40px;height:40px;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--ink)}
+.bd-sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink),0 0 0 5px var(--ruler)}
+.bd-sw:hover{border-color:#fff}
+.bd-textrow{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:6px 8px;background:#FFFBEF;border-bottom:1.5px solid var(--rule)}
+.bd-textrow input{flex:1 1 200px;min-width:0;min-height:40px;font:1rem var(--body);padding:4px 8px;border:1.5px solid var(--ink);border-radius:4px}
+.bd-textrow small{font:500 .75rem var(--head);color:var(--ink2)}
+.bd-wrap{position:relative;flex:1;min-height:0;background-color:#fff;background-image:linear-gradient(rgba(31,122,140,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(31,122,140,.16) 1px,transparent 1px);background-size:24px 24px;overflow:hidden}
+#bdCv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.bd-hint{position:absolute;left:8px;right:8px;bottom:8px;padding:6px 10px;background:rgba(20,33,61,.9);color:#fff;border-radius:6px;font:600 .85rem/1.3 var(--head);pointer-events:none}
+.bd-open-btn{margin-top:10px;margin-right:10px}
+.prob{scroll-margin-top:70px}
+@media (min-width:1000px){
+  .bd{top:0;right:0;bottom:0;width:clamp(380px,36vw,520px);border-width:0 0 0 2px;box-shadow:-6px 0 24px rgba(20,33,61,.2)}
+  body.bd-open{padding-right:clamp(380px,36vw,520px)}
+  .bd-small{display:none}
+}
+@media (max-width:999px){
+  .bd{left:0;right:0;bottom:0;height:50vh;height:50dvh;border-radius:14px 14px 0 0;border-width:2px 0 0 0;padding-bottom:env(safe-area-inset-bottom)}
+  .bd.tall{height:88vh;height:88dvh}
+  body.bd-open{padding-bottom:50vh;padding-bottom:50dvh}
+  body.bd-open.bd-tall{padding-bottom:88vh;padding-bottom:88dvh}
+}
 @media (max-width:560px){body{font-size:17.5px}.anat{grid-template-columns:repeat(2,1fr)}
 main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
 .card,.prob{padding:14px 14px}section{padding-top:44px}
@@ -181,7 +214,7 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
     <div><b>Virgola o punto?</b>In italiano i decimali si scrivono con la virgola (2,5). Nelle caselle di questa pagina puoi usare sia la virgola sia il punto.</div>
   </div>
   <div class="plain"><b>Come usare questa pagina</b>
-    <p>Ogni sezione ha: la spiegazione, un riquadro giallo con un esempio di vita reale, un riquadro azzurro "in parole povere", un esempio svolto, uno strumento da provare e, in fondo, problemi. Prova sempre a risolvere il problema sul quaderno prima di aprire la soluzione.</p></div>
+    <p>Ogni sezione ha: la spiegazione, un riquadro giallo con un esempio di vita reale, un riquadro azzurro "in parole povere", un esempio svolto, uno strumento da provare e, in fondo, problemi. Prova sempre a risolvere il problema prima di aprire la soluzione. Per farlo puoi usare la <b>lavagna</b> (pulsante "Lavagna" in basso a destra o "Svolgi sulla lavagna" sotto ogni problema): ha matita, gomma, testo e un menu di formule. Sul computer resta di fianco alla pagina, sul telefono occupa metà schermo.</p></div>
 </section>
 
 <!-- ============ 0. GRANDEZZE E UNITA ============ -->
@@ -952,6 +985,70 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
 </footer>
 </main>
 
+<button id="bdFab" class="bd-fab" type="button" aria-controls="bd" aria-expanded="false">Lavagna</button>
+<aside id="bd" class="bd" aria-label="Lavagna" hidden>
+  <div class="bd-bar">
+    <button type="button" class="ghost bd-tool" data-tool="pen" aria-pressed="true">Matita</button>
+    <button type="button" class="ghost bd-tool" data-tool="eraser" aria-pressed="false">Gomma</button>
+    <button type="button" class="ghost bd-tool" data-tool="text" aria-pressed="false">Testo</button>
+    <span class="bd-colors" role="group" aria-label="Colore">
+      <button type="button" class="bd-sw" data-c="0" style="background:#14213D" aria-label="Nero" aria-pressed="true"></button>
+      <button type="button" class="bd-sw" data-c="1" style="background:#C23B54" aria-label="Rosso" aria-pressed="false"></button>
+      <button type="button" class="bd-sw" data-c="2" style="background:#1F7A8C" aria-label="Verde acqua" aria-pressed="false"></button>
+    </span>
+    <select id="bdSize" aria-label="Spessore">
+      <option value="0">Sottile</option><option value="1" selected>Medio</option><option value="2">Spesso</option>
+    </select>
+    <select id="bdFormula" aria-label="Formule e simboli">
+      <option value="">Formule e simboli…</option>
+      <optgroup label="Misure e incertezze">
+        <option value="x = (X_m ± ΔX) udm">x = (X_m ± ΔX) udm</option>
+        <option value="X_m = (x_1 + x_2 + ... + x_n) / n">X_m = (x_1 + … + x_n) / n</option>
+        <option value="ΔX = (x_max − x_min) / 2">ΔX = (x_max − x_min) / 2</option>
+      </optgroup>
+      <optgroup label="Errore relativo">
+        <option value="e_r = ΔX / X_m">e_r = ΔX / X_m</option>
+        <option value="e_r% = e_r × 100">e_r% = e_r × 100</option>
+        <option value="ΔX = e_r · X_m">ΔX = e_r · X_m</option>
+        <option value="X_m = ΔX / e_r">X_m = ΔX / e_r</option>
+      </optgroup>
+      <optgroup label="Densità">
+        <option value="d = m / V">d = m / V</option>
+        <option value="m = d · V">m = d · V</option>
+        <option value="V = m / d">V = m / d</option>
+      </optgroup>
+      <optgroup label="Notazione scientifica">
+        <option value="N = a × 10^n">N = a × 10^n</option>
+      </optgroup>
+      <optgroup label="Conversioni">
+        <option value="1 km = 1000 m">1 km = 1000 m</option>
+        <option value="1 m = 100 cm">1 m = 100 cm</option>
+        <option value="1 m^2 = 10000 cm^2">1 m² = 10000 cm²</option>
+        <option value="1 L = 1 dm^3 = 0,001 m^3">1 L = 1 dm³ = 0,001 m³</option>
+        <option value="1 g/cm^3 = 1000 kg/m^3">1 g/cm³ = 1000 kg/m³</option>
+        <option value="1 h = 3600 s">1 h = 3600 s</option>
+        <option value="3,6 km/h = 1 m/s">3,6 km/h = 1 m/s</option>
+      </optgroup>
+      <optgroup label="Simboli (si aggiungono al testo)">
+        <option value="+Δ">Δ</option><option value="+±">±</option><option value="+×">×</option>
+        <option value="+÷">÷</option><option value="+·">·</option><option value="+≈">≈</option>
+        <option value="+→">→</option><option value="+≥">≥</option><option value="+≤">≤</option>
+      </optgroup>
+    </select>
+    <button id="bdUndo" type="button" class="ghost">Annulla</button>
+    <button id="bdClear" type="button" class="ghost">Cancella tutto</button>
+    <button id="bdTall" type="button" class="ghost bd-small" aria-pressed="false">Ingrandisci</button>
+    <button id="bdClose" type="button" class="ghost">Chiudi</button>
+  </div>
+  <div class="bd-textrow" id="bdTextRow" hidden>
+    <input id="bdText" type="text" placeholder="Scrivi qui, poi tocca la lavagna" autocomplete="off" autocapitalize="off" enterkeyhint="done" aria-label="Testo da inserire">
+    <small>Pedice: X_m · Apice: 10^3</small>
+  </div>
+  <div class="bd-wrap" id="bdWrap">
+    <canvas id="bdCv" aria-label="Area di disegno della lavagna"></canvas>
+    <div class="bd-hint" id="bdHint" hidden></div>
+  </div>
+</aside>
 <script>
 const $=s=>document.querySelector(s);
 const nf=(x,d)=>Number(x).toFixed(d).replace('.',',');
@@ -1250,6 +1347,143 @@ calcU();calcS();calcD();drawF();calcG();calcR();calcO();
 let lastW=window.innerWidth;
 window.addEventListener('resize',()=>{if(window.innerWidth===lastW)return;lastW=window.innerWidth;clearTimeout(window._rt);window._rt=setTimeout(()=>{drawRuler();calcM()},120)});
 drawRuler();buildList();calcC();
+
+/* ================= LAVAGNA ================= */
+(function(){
+  const KEY='fisica-lavagna-v1';
+  const bd=$('#bd'), fab=$('#bdFab'), cv=$('#bdCv'), ctx=cv.getContext('2d'), wrap=$('#bdWrap'), txt=$('#bdText');
+  const COLORS=['#14213D','#C23B54','#1F7A8C'], PEN=[2,3.5,6], ERA=[16,30,50], TXT=[18,24,32];
+  const FAM="'Bricolage Grotesque',system-ui,sans-serif";
+  let ops=[], tool='pen', ci=0, si=1, cw=300, ch=300, dpr=1, cur=null, hintT=0, clearT=0;
+  try{const sv=JSON.parse(localStorage.getItem(KEY)||'[]'); if(Array.isArray(sv)) ops=sv}catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ops))}catch(e){}};
+  const K=()=>cw/1000;
+
+  /* testo con pedici (_) e apici (^) */
+  function drawRich(c,str,x,y,z){
+    let cx=x,i=0;
+    while(i<str.length){
+      const ch0=str[i];
+      if((ch0==='_'||ch0==='^')&&i+1<str.length){
+        let grp;
+        if(str[i+1]==='{'&&str.indexOf('}',i+2)>0){const j=str.indexOf('}',i+2);grp=str.slice(i+2,j);i=j+1}
+        else{grp=str[i+1];i+=2}
+        const fz=z*0.68; c.font=fz+'px '+FAM;
+        c.fillText(grp,cx,y+(ch0==='_'?z*0.22:-z*0.4)); cx+=c.measureText(grp).width;
+      }else{
+        let j=i+1; while(j<str.length&&str[j]!=='_'&&str[j]!=='^') j++;
+        const run=str.slice(i,j); c.font=z+'px '+FAM; c.fillText(run,cx,y); cx+=c.measureText(run).width; i=j;
+      }
+    }
+  }
+  function style(op){
+    ctx.globalCompositeOperation=op.t==='e'?'destination-out':'source-over';
+    ctx.strokeStyle=op.t==='e'?'#000':op.c; ctx.fillStyle=ctx.strokeStyle;
+    ctx.lineWidth=op.w; ctx.lineCap='round'; ctx.lineJoin='round';
+  }
+  function seg(op,a,b){const k=K();style(op);ctx.beginPath();ctx.moveTo(a[0]*k,a[1]*k);ctx.lineTo(b[0]*k,b[1]*k);ctx.stroke();ctx.globalCompositeOperation='source-over'}
+  function dot(op,a){const k=K();style(op);ctx.beginPath();ctx.arc(a[0]*k,a[1]*k,op.w/2,0,Math.PI*2);ctx.fill();ctx.globalCompositeOperation='source-over'}
+  function drawOp(op){
+    const k=K();
+    if(op.t==='t'){ctx.globalCompositeOperation='source-over';ctx.fillStyle=op.c;ctx.textBaseline='alphabetic';drawRich(ctx,op.s,op.x*k,op.y*k+op.z*0.35,op.z);return}
+    const p=op.pts; if(!p||!p.length) return;
+    if(p.length===1){dot(op,p[0]);return}
+    style(op);ctx.beginPath();ctx.moveTo(p[0][0]*k,p[0][1]*k);
+    for(let i=1;i<p.length;i++) ctx.lineTo(p[i][0]*k,p[i][1]*k);
+    ctx.stroke();ctx.globalCompositeOperation='source-over';
+  }
+  function render(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,cw,ch);ops.forEach(drawOp)}
+  function fit(){
+    const r=wrap.getBoundingClientRect(); if(r.width<2||r.height<2) return;
+    cw=Math.round(r.width);ch=Math.round(r.height);dpr=window.devicePixelRatio||1;
+    cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);render();
+  }
+  if('ResizeObserver' in window) new ResizeObserver(()=>{if(!bd.hidden)fit()}).observe(wrap);
+  window.addEventListener('resize',()=>{if(!bd.hidden)fit()});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{if(!bd.hidden)render()});
+
+  function hint(msg,ms){const h=$('#bdHint');clearTimeout(hintT);if(!msg){h.hidden=true;return}h.textContent=msg;h.hidden=false;if(ms)hintT=setTimeout(()=>{h.hidden=true},ms)}
+  function setTool(t){
+    tool=t;
+    document.querySelectorAll('.bd-tool').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tool===t)));
+    $('#bdTextRow').hidden=(t!=='text');
+    cv.style.cursor=t==='text'?'text':t==='eraser'?'cell':'crosshair';
+    if(t==='text') hint('Scrivi qui sopra (o scegli una formula), poi tocca la lavagna dove vuoi metterlo.');
+    else hint('');
+    setTimeout(fit,0);
+  }
+  document.querySelectorAll('.bd-tool').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
+  document.querySelectorAll('.bd-sw').forEach(b=>b.addEventListener('click',()=>{
+    ci=+b.dataset.c; document.querySelectorAll('.bd-sw').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    if(tool==='eraser') setTool('pen');
+  }));
+  $('#bdSize').addEventListener('input',e=>{si=+e.target.value});
+  $('#bdFormula').addEventListener('input',e=>{
+    const v=e.target.value; if(!v) return;
+    if(v[0]==='+') txt.value+=v.slice(1); else txt.value=v;
+    setTool('text'); e.target.value='';
+  });
+
+  const pt=e=>{const r=cv.getBoundingClientRect(),k=K();return [Math.round((e.clientX-r.left)/k*10)/10,Math.round((e.clientY-r.top)/k*10)/10]};
+  function placeText(p){
+    const v=txt.value.trim();
+    if(!v){hint('Scrivi qualcosa o scegli una formula, poi tocca la lavagna.',2500);return}
+    ops.push({t:'t',c:COLORS[ci],z:TXT[si],x:p[0],y:p[1],s:v}); txt.value=''; render(); save(); hint('Inserito. Puoi scrivere altro testo o cambiare strumento.',2200);
+  }
+  cv.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'&&e.button!==0) return;
+    e.preventDefault(); const p=pt(e);
+    if(tool==='text'){placeText(p);return}
+    try{cv.setPointerCapture(e.pointerId)}catch(_){}
+    cur={t:tool==='eraser'?'e':'p',c:COLORS[ci],w:tool==='eraser'?ERA[si]:PEN[si],pts:[p]};
+    ops.push(cur); dot(cur,p);
+  });
+  cv.addEventListener('pointermove',e=>{
+    if(!cur) return; e.preventDefault();
+    const evs=(e.getCoalescedEvents&&e.getCoalescedEvents())||[]; const list=evs.length?evs:[e];
+    for(const ev of list){const p=pt(ev),a=cur.pts[cur.pts.length-1]; if(p[0]===a[0]&&p[1]===a[1]) continue; cur.pts.push(p); seg(cur,a,p)}
+  });
+  const end=()=>{if(cur){cur=null;save()}};
+  cv.addEventListener('pointerup',end); cv.addEventListener('pointercancel',end); cv.addEventListener('lostpointercapture',end);
+  cv.addEventListener('contextmenu',e=>e.preventDefault());
+
+  const undo=()=>{if(ops.length){ops.pop();render();save()}};
+  $('#bdUndo').addEventListener('click',undo);
+  $('#bdClear').addEventListener('click',e=>{
+    const b=e.currentTarget;
+    if(b.dataset.arm==='1'){ops=[];render();save();b.dataset.arm='0';b.textContent='Cancella tutto';clearTimeout(clearT);return}
+    b.dataset.arm='1';b.textContent='Sicuro? Tocca ancora';clearTimeout(clearT);
+    clearT=setTimeout(()=>{b.dataset.arm='0';b.textContent='Cancella tutto'},3000);
+  });
+  $('#bdTall').addEventListener('click',e=>{
+    const t=bd.classList.toggle('tall'); document.body.classList.toggle('bd-tall',t);
+    e.currentTarget.setAttribute('aria-pressed',String(t)); e.currentTarget.textContent=t?'Riduci':'Ingrandisci'; setTimeout(fit,50);
+  });
+
+  function open(target){
+    bd.hidden=false; fab.hidden=true; fab.setAttribute('aria-expanded','true'); document.body.classList.add('bd-open');
+    requestAnimationFrame(()=>{fit(); if(target) setTimeout(()=>target.scrollIntoView({block:'start',behavior:'smooth'}),60)});
+  }
+  function close(){
+    bd.hidden=true; fab.hidden=false; fab.setAttribute('aria-expanded','false'); document.body.classList.remove('bd-open');
+  }
+  fab.addEventListener('click',()=>open());
+  $('#bdClose').addEventListener('click',close);
+  document.addEventListener('keydown',e=>{
+    if(bd.hidden) return;
+    if(e.key==='Escape'&&document.activeElement!==txt){close();return}
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&document.activeElement!==txt){e.preventDefault();undo()}
+  });
+
+  /* pulsante "Apri lavagna" in ogni problema */
+  document.querySelectorAll('.prob').forEach(p=>{
+    const d=p.querySelector('details'); if(!d) return;
+    const b=document.createElement('button'); b.type='button'; b.className='ghost bd-open-btn'; b.textContent='Svolgi sulla lavagna';
+    b.addEventListener('click',()=>{ if(bd.hidden) open(p); else p.scrollIntoView({block:'start',behavior:'smooth'}) });
+    d.before(b);
+  });
+  window.__bd={get ops(){return ops},open,close};
+})();
 </script>
 </body>
 </html>
