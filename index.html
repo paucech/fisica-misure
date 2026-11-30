@@ -101,6 +101,21 @@ footer{margin-top:60px;font-size:.9rem;color:var(--ink2);border-top:1px solid va
 .bigdigits{font:600 2rem var(--head);letter-spacing:.05em;margin:6px 0;overflow-x:auto;white-space:nowrap}
 .d-sig{color:var(--teal)}.d-lead{color:#9AA4B5}.d-amb{color:#9A6400;border-bottom:3px dotted #D79A12}
 .d-keep{color:var(--ink)}.d-ctrl{color:#fff;background:var(--err);border-radius:4px;padding:0 4px}.d-drop{color:#9AA4B5}
+
+.plain{border-left:6px solid var(--teal);background:#EAF5F7;padding:12px 18px;margin:18px 0;border-radius:0 6px 6px 0}
+.plain>b:first-child{font-family:var(--head);display:block;margin-bottom:2px}
+.plain p{margin:.35em 0}
+ol.steps{list-style:none;counter-reset:st;padding-left:0;margin:.8em 0}
+ol.steps>li{counter-increment:st;position:relative;padding-left:2.5em;margin:.8em 0}
+ol.steps>li::before{content:counter(st);position:absolute;left:0;top:.1em;width:1.75em;height:1.75em;border-radius:50%;background:var(--ink);color:#fff;font:700 .85rem var(--head);display:grid;place-items:center}
+.ex{background:#fff;border:1.5px dashed var(--ink);border-radius:6px;padding:10px 16px;margin:14px 0}
+.ex>b:first-child{font-family:var(--head);display:block;margin-bottom:4px;color:var(--teal)}
+.ex p{margin:.3em 0}
+.big{font:600 1.25rem var(--head);overflow-x:auto}
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:12px 0}
+.gloss div{background:#fff;border:1.5px solid var(--ink);border-radius:6px;padding:8px 12px;font-size:.95rem;line-height:1.45}
+.gloss b{font-family:var(--head);display:block}
+table.pw td,table.pw th{padding:6px 10px}
 @media (max-width:560px){body{font-size:17.5px}.anat{grid-template-columns:repeat(2,1fr)}
 main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
 .card,.prob{padding:14px 14px}section{padding-top:44px}
@@ -114,6 +129,7 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
 <body>
 <main>
 <nav aria-label="Sezioni">
+  <a href="#base">Le basi</a>
   <a href="#grandezze">Grandezze e unità</a>
   <a href="#sensibilita">Sensibilità</a>
   <a href="#incertezza">Incertezza</a>
@@ -125,7 +141,7 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
 
 <header class="hero">
   <h1>Grandezze, misure e incertezze</h1>
-  <p class="lead">Ogni misura è un intervallo, non un numero esatto. Qui trovi gli argomenti della verifica spiegati con esempi di tutti i giorni, strumenti da provare e problemi con le soluzioni nascoste.</p>
+  <p class="lead">Ogni misura è un intervallo, non un numero esatto. Qui trovi gli argomenti della verifica spiegati da zero, con esempi di tutti i giorni, strumenti da provare e problemi con le soluzioni nascoste. Se non hai mai studiato fisica, comincia dalle parole di base qui sotto.</p>
   <div class="card">
     <div class="formula" aria-label="x uguale Xm più o meno delta X, unità di misura"><i>x</i> = ( <i>X</i><sub>m</sub> ± Δ<i>X</i> ) <span style="font-family:var(--head);font-weight:600">udm</span></div>
     <div class="anat">
@@ -137,14 +153,35 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
   </div>
 </header>
 
+<section id="base" style="padding-top:36px">
+  <h2>Le parole di base</h2>
+  <p>Prima di tutto, qualche parola e qualche simbolo che userò di continuo. Se ne trovi uno che non ricordi, torna qui.</p>
+  <div class="gloss">
+    <div><b>Grandezza fisica</b>Qualcosa che si può misurare con un numero: quanto è lunga una strada, quanto pesa lo zaino, quanto dura la ricreazione.</div>
+    <div><b>Misura</b>Il risultato di un confronto: sempre <i>un numero più un'unità</i>, per esempio 12 s oppure 3,5 kg.</div>
+    <div><b>Unità di misura</b>Il "metro di paragone" con cui si confronta: il metro (m), il chilogrammo (kg), il secondo (s). Si abbrevia <b style="display:inline">udm</b>.</div>
+    <div><b>Strumento</b>Ciò che usi per misurare: righello, bilancia, cronometro, termometro.</div>
+    <div><b>Errore e incertezza</b>In fisica "errore" <u>non</u> vuol dire "sbaglio". Vuol dire: nessuno strumento è perfetto, quindi il risultato può essere un po' diverso dal valore vero. Quel "un po'" è l'errore (o incertezza).</div>
+    <div><b>Δ (delta)</b>Lettera greca che si legge "delta" e vuol dire "una piccola quantità". ΔX si legge "delta X": di quanto può sbagliare la misura X.</div>
+    <div><b>± (più o meno)</b>(10 ± 2) cm vuol dire: circa 10 cm, ma potrebbe essere anche 2 cm in più o 2 cm in meno, cioè tra 8 e 12 cm.</div>
+    <div><b>Media</b>Si sommano tutte le misure e si divide per quante sono. Per 4, 6 e 8 è (4 + 6 + 8) ÷ 3 = 6.</div>
+    <div><b>Percentuale</b>"Per cento" vuol dire "diviso 100". Quindi 5% = 5 ÷ 100 = 0,05, e 0,2 = 20%.</div>
+    <div><b>Rapporto</b>È il risultato di una divisione tra due numeri. Il rapporto tra 5 e 250 è 5 ÷ 250 = 0,02.</div>
+    <div><b>Formula inversa</b>La stessa formula "girata" per trovare un altro dato. Se 6 = 12 ÷ 2, allora anche 12 = 6 × 2 e 2 = 12 ÷ 6.</div>
+    <div><b>Virgola o punto?</b>In italiano i decimali si scrivono con la virgola (2,5). Nelle caselle di questa pagina puoi usare sia la virgola sia il punto.</div>
+  </div>
+  <div class="plain"><b>Come usare questa pagina</b>
+    <p>Ogni sezione ha: la spiegazione, un riquadro giallo con un esempio di vita reale, un riquadro azzurro "in parole povere", un esempio svolto, uno strumento da provare e, in fondo, problemi. Prova sempre a risolvere il problema sul quaderno prima di aprire la soluzione.</p></div>
+</section>
+
 <!-- ============ 0. GRANDEZZE E UNITA ============ -->
 <section id="grandezze">
   <h2>1. Grandezze fisiche e unità di misura</h2>
   <p>Una <b>grandezza fisica</b> è una proprietà che si può misurare: lunghezza, massa, tempo, temperatura. <b>Misurare</b> vuol dire confrontare la grandezza con un'altra della stessa specie scelta come <b>unità di misura</b>. Per questo ogni misura è sempre <b>un numero più un'unità</b>.</p>
-  <div class="real"><b>Nella vita reale.</b> «Arrivo tra 10» non dice niente: 10 minuti o 10 ore? «5» non è una misura, «5 m» sì. Senza unità il numero non si può né confrontare né usare.</div>
+  <div class="real"><b>Nella vita reale.</b> «Arrivo tra 10» non dice niente: 10 minuti o 10 ore? «5» non è una misura, «5 m» sì. Senza unità il numero non si può né confrontare né usare. Per questo serve anche che tutti usino la <i>stessa</i> unità: se uno misura in "palmi" e l'altro in "passi", non si capiscono.</div>
 
   <h3>Il Sistema Internazionale (SI)</h3>
-  <p>Per capirsi in tutto il mondo si usano le stesse unità. Sono 7 le grandezze fondamentali; per ora ti servono soprattutto le prime quattro.</p>
+  <p>Per capirsi in tutto il mondo si usano le stesse unità. Sono 7 le grandezze fondamentali, cioè quelle da cui si ricavano tutte le altre (area, velocità, densità...). Per ora ti servono soprattutto le prime quattro.</p>
   <table>
     <thead><tr><th>Grandezza fondamentale</th><th>Unità SI</th><th>Simbolo</th></tr></thead>
     <tbody>
@@ -160,17 +197,27 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
   <p class="note">Il chilogrammo è l'unico con un prefisso già dentro il nome: il grammo vale 10<sup>−3</sup> kg.</p>
 
   <h3>Multipli e sottomultipli</h3>
-  <p>I prefissi cambiano la scala di un'unità senza inventarne di nuove. Ogni prefisso corrisponde a una potenza di 10.</p>
-  <div class="ladder" id="ladder" aria-label="Scala dei prefissi"></div>
-  <div class="formulas">
-    <div class="fbox"><small>Da un'unità a un'altra (lunghezze, masse, tempi)</small>
-      <div class="formula" style="font-size:1.1rem">moltiplica per 10<sup>(e<sub>da</sub> − e<sub>a</sub>)</sup></div></div>
-    <div class="fbox"><small>Per aree e volumi</small>
-      <div class="formula" style="font-size:1.1rem">l'esponente si moltiplica per 2 o per 3</div></div>
-  </div>
-  <div class="real"><b>Nella vita reale.</b> 1 GB sono circa 10<sup>9</sup> byte. Una bottiglietta da 250 mL contiene 0,25 L. La mina di una matita è spessa 0,5 mm, cioè 5 × 10<sup>−4</sup> m. Un maratoneta corre 42 km, cioè 42 000 m.</div>
+<div class="plain"><b>In parole povere</b>
+  <p>Per misurare cose molto grandi o molto piccole non conviene usare sempre il metro: la distanza tra due città si dà in <i>chilometri</i>, lo spessore di un foglio in <i>millimetri</i>. I <b>prefissi</b> sono le "parole" che si mettono davanti all'unità per dire "mille volte", "un millesimo" e così via.</p>
+  <p>Esempio: <b>kilo</b> vuol dire "mille volte", quindi 1 km = 1000 m. <b>milli</b> vuol dire "un millesimo", quindi 1 mm = 0,001 m.</p></div>
+<p>Ogni prefisso corrisponde a una potenza di 10 (se non sai cosa sia, la spiego tra poco, nella parte sulla notazione scientifica). Nella scala qui sotto, il numero sotto ogni prefisso è l'<b>esponente</b>: 10<sup>3</sup> = 1000, 10<sup>−3</sup> = 0,001.</p>
+<div class="ladder" id="ladder" aria-label="Scala dei prefissi"></div>
+  <h3>Come si converte, passo per passo</h3>
+<ol class="steps">
+  <li><b>Guarda i due prefissi</b> e leggi il loro esponente sulla scala qui sopra (kilo = 3, unità senza prefisso = 0, centi = −2, milli = −3...).</li>
+  <li><b>Sottrai:</b> esponente di partenza meno esponente di arrivo. Chiamiamo il risultato <i>e</i>.</li>
+  <li><b>Moltiplica</b> il numero per 10<sup><i>e</i></sup>. Se <i>e</i> è positivo il numero diventa più grande (passi a un'unità più piccola, serve un numero maggiore); se <i>e</i> è negativo diventa più piccolo.</li>
+</ol>
+<div class="ex"><b>Esempio svolto: 3,5 km in cm</b>
+  <p>kilo = 3, centi = −2 → <i>e</i> = 3 − (−2) = 5</p>
+  <p>3,5 × 10<sup>5</sup> = 350&nbsp;000 → <b>3,5 km = 350&nbsp;000 cm</b></p>
+  <p>Controllo di buon senso: il centimetro è molto più piccolo del chilometro, quindi in un chilometro ne servono tantissimi. Il numero doveva crescere, ed è cresciuto.</p></div>
+<div class="plain"><b>Aree e volumi: il trabocchetto</b>
+  <p>Per le lunghezze si usa il fattore normale. Per un'<b>area</b> (due dimensioni) l'esponente <i>e</i> si moltiplica per 2; per un <b>volume</b> (tre dimensioni) si moltiplica per 3.</p>
+  <p>Perché? Un quadrato di 1 m di lato misura 100 cm × 100 cm = 10&nbsp;000 cm², non 100 cm². Se il lato diventa 100 volte più grande, l'area diventa 100 × 100 volte più grande.</p></div>
+<div class="real"><b>Nella vita reale.</b> 1 GB sono circa 10<sup>9</sup> byte. Una bottiglietta da 250 mL contiene 0,25 L. La mina di una matita è spessa 0,5 mm, cioè 5 × 10<sup>−4</sup> m. Un maratoneta corre 42 km, cioè 42&nbsp;000 m.</div>
   <ul class="tight">
-    <li><b>Attenzione ad aree e volumi:</b> 1 m = 100 cm, ma 1 m² = 100² cm² = 10 000 cm² e 1 m³ = 100³ cm³ = 1 000 000 cm³.</li>
+    <li><b>Attenzione ad aree e volumi:</b> 1 m = 100 cm, ma 1 m² = 100² cm² = 10&nbsp;000 cm² e 1 m³ = 100³ cm³ = 1&nbsp;000&nbsp;000 cm³.</li>
     <li>1 L = 1 dm³ = 10<sup>−3</sup> m³, quindi 1 mL = 1 cm³.</li>
     <li>Il tempo non è decimale: 1 min = 60 s e 1 h = 3600 s. Per la velocità: 3,6 km/h = 1 m/s.</li>
   </ul>
@@ -189,21 +236,70 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
     <p class="note" id="uNote"></p>
   </div>
 
-  <h3>Notazione scientifica e ordine di grandezza</h3>
-  <p>Per numeri molto grandi o molto piccoli si scrive il numero come <b>a × 10<sup>n</sup></b>, con <b>1 ≤ a &lt; 10</b> e n intero. Così si legge subito la "taglia" del numero e si scrivono meno zeri.</p>
-  <div class="formulas">
-    <div class="fbox"><small>Notazione scientifica</small><div class="formula" style="font-size:1.3rem"><i>N</i> = <i>a</i> × 10<sup><i>n</i></sup> &nbsp; (1 ≤ <i>a</i> &lt; 10)</div></div>
-    <div class="fbox"><small>Ordine di grandezza (regola scolastica)</small>
-      <div class="formula" style="font-size:1.05rem;text-align:left">se <i>a</i> &lt; 5 → 10<sup><i>n</i></sup><br>se <i>a</i> ≥ 5 → 10<sup><i>n</i>+1</sup></div></div>
-  </div>
-  <ul class="tight">
-    <li>Virgola spostata a <b>sinistra</b> di k posti → esponente <b>+k</b> (0,000 456 va a destra: 4,56 × 10<sup>−4</sup>).</li>
-    <li>Numero molto grande: esponente positivo (384 000 000 = 3,84 × 10<sup>8</sup>). Numero molto piccolo: esponente negativo.</li>
-    <li>L'ordine di grandezza è la potenza di 10 più vicina al numero; serve per fare stime e confronti rapidi (quanto è più grande A di B?).</li>
-  </ul>
-  <div class="real"><b>Nella vita reale.</b> Un capello è spesso circa 7 × 10<sup>−5</sup> m, un atomo ha un diametro dell'ordine di 10<sup>−10</sup> m, la Terra pesa circa 6 × 10<sup>24</sup> kg. Con l'ordine di grandezza confronti subito cose così diverse: un capello ha ordine di grandezza 10<sup>−4</sup> m (7 × 10<sup>−5</sup> ≥ 5 × 10<sup>−5</sup>), un atomo 10<sup>−10</sup> m: il capello è circa un milione di volte più spesso.</div>
+  <h3>Prima le potenze di 10</h3>
+<div class="plain"><b>In parole povere</b>
+  <p>Una <b>potenza di 10</b> è un modo breve per scrivere "10 moltiplicato per sé stesso tante volte". Il numerino scritto in alto si chiama <b>esponente</b> e dice quante volte.</p></div>
+<table class="pw">
+  <thead><tr><th>Potenza</th><th>Cosa significa</th><th>Numero</th></tr></thead>
+  <tbody>
+    <tr><td>10<sup>3</sup></td><td>10 × 10 × 10</td><td>1000 (un 1 con 3 zeri)</td></tr>
+    <tr><td>10<sup>2</sup></td><td>10 × 10</td><td>100</td></tr>
+    <tr><td>10<sup>1</sup></td><td>10</td><td>10</td></tr>
+    <tr><td>10<sup>0</sup></td><td>per convenzione</td><td>1</td></tr>
+    <tr><td>10<sup>−1</sup></td><td>1 ÷ 10</td><td>0,1</td></tr>
+    <tr><td>10<sup>−2</sup></td><td>1 ÷ 100</td><td>0,01</td></tr>
+    <tr><td>10<sup>−3</sup></td><td>1 ÷ 1000</td><td>0,001</td></tr>
+  </tbody>
+</table>
+<p>Quindi: esponente <b>positivo</b> = numero <b>grande</b> (zeri dopo l'1); esponente <b>negativo</b> = numero <b>piccolo</b> (zeri tra la virgola e l'1). Moltiplicare per 10<sup>3</sup> equivale a spostare la virgola di 3 posti verso <b>destra</b>; moltiplicare per 10<sup>−3</sup> a spostarla di 3 posti verso <b>sinistra</b>.</p>
 
-  <div class="card">
+<h3>La notazione scientifica</h3>
+<div class="plain"><b>In parole povere</b>
+  <p>I numeri molto grandi o molto piccoli hanno tanti zeri (384&nbsp;000&nbsp;000, oppure 0,000&nbsp;000&nbsp;05) e si leggono male. Nella <b>notazione scientifica</b> si scrive solo la parte "importante" del numero, con <b>una sola cifra prima della virgola</b>, e tutti gli zeri si nascondono in una potenza di 10.</p>
+  <p>Esempio: 384&nbsp;000&nbsp;000 = <b>3,84 × 10<sup>8</sup></b>. Il numero è lo stesso, ma si legge in un attimo.</p></div>
+<div class="fbox" style="margin:12px 0"><small>La forma da ottenere</small>
+  <div class="formula" style="font-size:1.35rem"><i>N</i> = <i>a</i> × 10<sup><i>n</i></sup></div>
+  <p class="note" style="margin:0"><i>a</i> è un numero da 1 a 9,99... (una sola cifra diversa da zero prima della virgola). <i>n</i> è un numero intero, positivo o negativo, che chiamiamo esponente.</p></div>
+
+<h3>Come si fa, passo per passo</h3>
+<ol class="steps">
+  <li><b>Trova la prima cifra diversa da zero</b>, partendo da sinistra. Sarà l'unica cifra prima della virgola.</li>
+  <li><b>Sposta la virgola</b> subito dopo quella cifra. Il numero che ottieni è <i>a</i>. (Se il numero è intero la virgola è "nascosta" alla fine: 384&nbsp;000&nbsp;000 è 384&nbsp;000&nbsp;000,0.) Gli zeri inutili in coda ad <i>a</i> si tolgono.</li>
+  <li><b>Conta di quanti posti hai spostato la virgola.</b> Questo numero lo chiamiamo <b><i>k</i></b>. Se l'hai spostata di 8 posti, <i>k</i> = 8; se di 4 posti, <i>k</i> = 4. È solo un nome per "quanti posti".</li>
+  <li><b>Scegli il segno dell'esponente.</b> Hai spostato la virgola verso <b>sinistra</b>? Allora <i>n</i> = <b>+k</b>. L'hai spostata verso <b>destra</b>? Allora <i>n</i> = <b>−k</b>.</li>
+</ol>
+<div class="plain"><b>Perché il segno si sceglie così?</b>
+  <p>Spostando la virgola a sinistra hai reso il numero <i>più piccolo</i> (da 384&nbsp;000&nbsp;000 a 3,84), quindi per tornare al numero vero devi <i>moltiplicare</i> per 10<sup>k</sup>. Spostandola a destra l'hai reso <i>più grande</i> (da 0,000456 a 4,56), quindi devi <i>dividere</i>, cioè moltiplicare per 10<sup>−k</sup>. Il "× 10<sup>n</sup>" serve a rimettere a posto la virgola.</p></div>
+
+<div class="ex"><b>Esempio A: un numero grande, 384&nbsp;000&nbsp;000</b>
+  <p>1) Prima cifra diversa da zero: il 3.</p>
+  <p>2) Virgola dopo il 3: 3,84 (gli zeri in coda a 3,84000000 si tolgono).</p>
+  <p>3) La virgola era alla fine e si è spostata di 8 posti verso <b>sinistra</b>: <i>k</i> = 8.</p>
+  <p>4) Sinistra → segno più: <i>n</i> = +8.</p>
+  <p class="big">384&nbsp;000&nbsp;000 = 3,84 × 10<sup>8</sup></p></div>
+<div class="ex"><b>Esempio B: un numero piccolo, 0,000&nbsp;456</b>
+  <p>1) Prima cifra diversa da zero: il 4.</p>
+  <p>2) Virgola dopo il 4: 4,56.</p>
+  <p>3) La virgola era dopo il primo zero e si è spostata di 4 posti verso <b>destra</b> (supera 0, 0, 0, 4): <i>k</i> = 4.</p>
+  <p>4) Destra → segno meno: <i>n</i> = −4.</p>
+  <p class="big">0,000&nbsp;456 = 4,56 × 10<sup>−4</sup></p>
+  <p>Controllo: 4,56 × 10<sup>−4</sup> = 4,56 ÷ 10&nbsp;000 = 0,000456 ✓</p></div>
+<p><b>Controllo veloce, senza fare i passi:</b> un numero più grande di 10 ha esponente positivo; un numero più piccolo di 1 ha esponente negativo; un numero tra 1 e 10 ha esponente 0 (per esempio 5,2 = 5,2 × 10<sup>0</sup>).</p>
+<p><b>E al contrario?</b> Da 3,84 × 10<sup>8</sup> a numero normale: esponente +8 → sposta la virgola di 8 posti verso destra (aggiungi zeri). Da 4,56 × 10<sup>−4</sup>: esponente −4 → sposta la virgola di 4 posti verso sinistra.</p>
+
+<h3>L'ordine di grandezza</h3>
+<div class="plain"><b>In parole povere</b>
+  <p>A volte non servono i dettagli: basta sapere "di che taglia" è un numero. L'<b>ordine di grandezza</b> è la potenza di 10 più vicina al numero. Per esempio, 384&nbsp;000&nbsp;000 m è "dell'ordine dei 100 milioni di metri", cioè 10<sup>8</sup> m. Serve per fare stime e confronti rapidi.</p></div>
+<ol class="steps">
+  <li><b>Scrivi il numero in notazione scientifica:</b> <i>a</i> × 10<sup><i>n</i></sup>.</li>
+  <li><b>Guarda <i>a</i>.</b> Se <i>a</i> è <b>minore di 5</b>, l'ordine di grandezza è 10<sup><i>n</i></sup>. Se è <b>5 o più</b>, è la potenza successiva, 10<sup><i>n</i>+1</sup>.</li>
+</ol>
+<p>Perché proprio 5? Perché 5 è più o meno a metà strada tra 1 e 10: sotto 5 il numero è più vicino a 1 × 10<sup>n</sup>, da 5 in su è più vicino a 10 × 10<sup>n</sup>, cioè a 10<sup>n+1</sup>.</p>
+<div class="ex"><b>Due esempi</b>
+  <p>3,84 × 10<sup>8</sup>: 3,84 &lt; 5 → ordine di grandezza <b>10<sup>8</sup></b>.</p>
+  <p>5,97 × 10<sup>24</sup> (massa della Terra in kg): 5,97 ≥ 5 → ordine di grandezza <b>10<sup>25</sup></b>.</p></div>
+<div class="real"><b>Nella vita reale.</b> Un capello è spesso circa 7 × 10<sup>−5</sup> m; siccome 7 ≥ 5, il suo ordine di grandezza è 10<sup>−4</sup> m. Un atomo ha un diametro dell'ordine di 10<sup>−10</sup> m. Dividendo gli ordini di grandezza (10<sup>−4</sup> ÷ 10<sup>−10</sup> = 10<sup>6</sup>) scopri subito che il capello è circa un milione di volte più spesso di un atomo, senza fare calcoli complicati.</div>
+<div class="card">
     <h3 style="margin-top:0">Prova: scrivi un numero in notazione scientifica</h3>
     <p class="note" style="margin-top:0">Scrivi un numero (anche con la virgola o con "e", per esempio 4,5e-7) oppure scegli un esempio.</p>
     <div class="ctrl"><label><span>Numero</span><input id="sIn" type="text" inputmode="decimal" value="384000000"></label></div>
@@ -214,7 +310,10 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
   </div>
 
   <h3>Le grandezze derivate: l'esempio della densità</h3>
-  <p>Le <b>grandezze derivate</b> si ottengono combinando quelle fondamentali. L'area è m², la velocità è m/s. La <b>densità</b> dice quanta massa c'è in ogni unità di volume, e quindi è massa divisa volume: la sua unità è kg/m³.</p>
+  <p>Le <b>grandezze derivate</b> si ottengono combinando quelle fondamentali: l'area è lunghezza × lunghezza (m²), la velocità è lunghezza ÷ tempo (m/s). La <b>densità</b> è un'altra grandezza derivata.</p>
+  <div class="plain"><b>In parole povere</b>
+    <p>La <b>massa</b> è "quanta materia" c'è in un oggetto (la bilancia la misura in kg o g). Il <b>volume</b> è lo spazio che l'oggetto occupa (in m³ o cm³). La <b>densità</b> dice quanta massa c'è in ogni piccolo cubetto di spazio, per esempio in 1 cm³.</p>
+    <p>Si calcola dividendo: <b>massa ÷ volume</b>. Un cubetto di ferro da 1 cm³ pesa circa 7,9 g, uno di sughero circa 0,24 g: il ferro è più denso.</p></div>
   <div class="real"><b>Nella vita reale.</b> Un chilo di piume e un chilo di ferro pesano uguale, ma il ferro occupa molto meno spazio: ha una densità molto più alta. L'olio galleggia sull'acqua perché è meno denso; una moneta affonda perché lo è di più.</div>
   <div class="formulas">
     <div class="fbox"><small>Densità</small><div class="formula" style="font-size:1.3rem"><i>d</i> = <span class="frac"><span><i>m</i></span><span><i>V</i></span></span></div></div>
@@ -222,7 +321,10 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
     <div class="fbox"><small>Formula inversa: volume</small><div class="formula" style="font-size:1.3rem"><i>V</i> = <span class="frac"><span><i>m</i></span><span><i>d</i></span></span></div></div>
     <div class="fbox"><small>Cambio di unità</small><div class="formula" style="font-size:1.1rem">1 g/cm³ = 1000 kg/m³</div></div>
   </div>
-  <p class="note">Il triangolo magico funziona anche qui: <i>m</i> in alto, <i>d</i> e <i>V</i> in basso. L'acqua ha densità 1 g/cm³ (cioè 1000 kg/m³): un litro pesa circa un chilo.</p>
+  <div class="ex"><b>Esempio svolto: la densità di un cubo</b>
+    <p>Un cubo di metallo ha massa 337,5 g e occupa 125 cm³.</p>
+    <p>d = m ÷ V = 337,5 ÷ 125 = 2,7 → <b>2,7 g/cm³</b>. Vuol dire: ogni cm³ pesa 2,7 g.</p></div>
+  <p class="note">Il triangolo magico funziona anche qui: <i>m</i> in alto, <i>d</i> e <i>V</i> in basso (copri quello che cerchi: se copri <i>m</i> resta <i>d</i> · <i>V</i>). L'acqua ha densità 1 g/cm³ (cioè 1000 kg/m³): un litro pesa circa un chilo.</p>
 
   <div class="card">
     <h3 style="margin-top:0">Calcolatrice della densità</h3>
@@ -257,7 +359,7 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
     <p>Esprimi 3,5 km in metri e in centimetri.</p>
     <details><summary>Mostra la soluzione</summary><div class="sol">
       <p>1 km = 10<sup>3</sup> m → 3,5 km = 3,5 × 1000 = <span class="final">3500 m</span></p>
-      <p>1 m = 10<sup>2</sup> cm → 3500 m = 3500 × 100 = <span class="final">350 000 cm</span> (3,5 × 10<sup>5</sup> cm)</p>
+      <p>1 m = 10<sup>2</sup> cm → 3500 m = 3500 × 100 = <span class="final">350&nbsp;000 cm</span> (3,5 × 10<sup>5</sup> cm)</p>
     </div></details>
   </div>
 
@@ -274,8 +376,8 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
     <h3>Problema G3 <span class="tag med">medio</span> <span class="tag">aree</span></h3>
     <p>Un tavolo ha una superficie di 2,4 m². Esprimila in cm². (Attenzione al trabocchetto.)</p>
     <details><summary>Mostra la soluzione</summary><div class="sol">
-      <p>1 m = 100 cm, quindi 1 m² = (100)² cm² = 10 000 cm².</p>
-      <p>2,4 × 10 000 = <span class="final">24 000 cm² = 2,4 × 10<sup>4</sup> cm²</span></p>
+      <p>1 m = 100 cm, quindi 1 m² = (100)² cm² = 10&nbsp;000 cm².</p>
+      <p>2,4 × 10&nbsp;000 = <span class="final">24&nbsp;000 cm² = 2,4 × 10<sup>4</sup> cm²</span></p>
       <p class="note">Errore tipico: moltiplicare solo per 100 e scrivere 240 cm².</p>
     </div></details>
   </div>
@@ -291,7 +393,7 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
 
   <div class="prob">
     <h3>Problema G5 <span class="tag">base</span> <span class="tag">notazione scientifica</span></h3>
-    <p>Scrivi in notazione scientifica: a) 0,000 045 6 m; b) 384 000 000 m (distanza Terra–Luna, circa); c) 5,97 × 10<sup>24</sup> kg è già in forma corretta? Poi trova l'ordine di grandezza di b) e c).</p>
+    <p>Scrivi in notazione scientifica: a) 0,000 045 6 m; b) 384&nbsp;000&nbsp;000 m (distanza Terra–Luna, circa); c) 5,97 × 10<sup>24</sup> kg è già in forma corretta? Poi trova l'ordine di grandezza di b) e c).</p>
     <details><summary>Mostra la soluzione</summary><div class="sol">
       <p>a) la virgola va spostata di 5 posti a destra: <span class="final">4,56 × 10<sup>−5</sup> m</span></p>
       <p>b) la virgola va spostata di 8 posti a sinistra: <span class="final">3,84 × 10<sup>8</sup> m</span></p>
@@ -341,6 +443,18 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
   <h2>2. L'errore di sensibilità</h2>
   <p>La <b>sensibilità</b> è la più piccola variazione che lo strumento riesce a distinguere: sul righello la distanza tra due tacche, su una bilancia digitale l'ultima cifra del display. L'<b>errore di sensibilità</b> è l'incertezza che ne deriva quando fai <b>una sola misura</b>: sotto quella soglia lo strumento non vede.</p>
   <div class="real"><b>Nella vita reale.</b> La bilancia pesapersone del bagno segna solo chili interi: non puoi accorgerti di aver preso 300 g. La bilancia da cucina arriva al grammo, quindi serve per il lievito. Un termometro per la febbre che segna i decimi di grado può distinguere 36,8 °C da 37,0 °C, uno che segna solo i gradi interi no.</div>
+  <div class="plain"><b>In parole povere</b>
+    <p>Prendi un righello con le tacche ogni millimetro. Misuri una matita e la punta cade tra due tacche: non puoi sapere esattamente dove, puoi solo dire "è vicino alla tacca del 7,3". Quel "non so di preciso" è l'<b>errore di sensibilità</b>.</p>
+    <p>La <b>sensibilità</b> è la distanza tra due tacche (la più piccola cosa che lo strumento sa distinguere). Più le tacche sono fitte, più lo strumento è sensibile e più la misura è precisa.</p></div>
+  <h3>Come si fa, passo per passo</h3>
+  <ol class="steps">
+    <li><b>Trova la sensibilità</b> dello strumento: guarda quanto vale la più piccola divisione (le tacche del righello, l'ultima cifra del display).</li>
+    <li><b>Leggi il valore</b> più vicino alla punta, senza inventare cifre in più.</li>
+    <li><b>Scrivi la misura</b> come valore ± sensibilità, nella stessa unità. Attenzione: se la sensibilità è 1 mm e leggi in cm, 1 mm = 0,1 cm.</li>
+  </ol>
+  <div class="ex"><b>Esempio svolto</b>
+    <p>Righello con tacche ogni 1 mm. La punta della matita sta alla tacca 7,3 cm.</p>
+    <p>Sensibilità = 1 mm = 0,1 cm → misura: <b>(7,3 ± 0,1) cm</b>. Vuol dire: la lunghezza vera è tra 7,2 cm e 7,4 cm.</p></div>
 
   <div class="formulas">
     <div class="fbox"><small>Una sola misura</small><div class="formula" style="font-size:1.25rem">Δ<i>X</i> = sensibilità</div></div>
@@ -350,7 +464,7 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
 
   <div class="card">
     <h3 style="margin-top:0">Prova: misura una matita</h3>
-    <p class="note" style="margin-top:0">Sposta il cursore per cambiare la lunghezza vera della matita, poi cambia lo strumento. Lo strumento mostra solo le tacche che sa distinguere.</p>
+    <p class="note" style="margin-top:0">Nella vita reale la lunghezza vera non la conosci (è proprio quello che stai cercando). Qui puoi scegliere tu la lunghezza vera con il cursore, per vedere come la "vede" lo strumento. Poi cambia la sensibilità: lo strumento mostra solo le tacche che sa distinguere.</p>
     <div class="ctrl">
       <label><span>Lunghezza vera (cm)</span><input id="rLen" type="range" min="0.5" max="9.5" step="0.01" value="7.34"></label>
       <label><span>Sensibilità dello strumento</span><select id="rSens">
@@ -375,8 +489,27 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
   <h2>3. L'incertezza: x = (X<sub>m</sub> ± ΔX) udm</h2>
   <p>Se ripeti la misura, ottieni numeri un po' diversi. Allora la scrivi come <b>valore centrale ± quanto puoi sbagliare</b>. Il vero valore sta, con buona probabilità, tra X<sub>m</sub> − ΔX e X<sub>m</sub> + ΔX.</p>
   <div class="real"><b>Nella vita reale.</b> Misuri il tempo per andare a scuola per sei giorni: 18, 21, 19, 20, 22, 20 minuti. Non dici «20 minuti esatti», dici «(20 ± 2) min»: di solito ci metti tra 18 e 22 minuti.</div>
+  <div class="plain"><b>In parole povere</b>
+    <p>Se misuri la stessa cosa più volte, i risultati non sono mai tutti uguali: la mano trema, il dito sul cronometro arriva un po' prima o un po' dopo, la lettura cambia di poco. Allora non si dà un solo numero, ma un <b>valore migliore</b> (la media) e un'indicazione di <b>quanto le misure si disperdono</b> (la semidispersione).</p>
+    <p>La forma da usare è <b>x = (X<sub>m</sub> ± ΔX) udm</b>: X<sub>m</sub> è il valore migliore ("m" = medio), ΔX è l'errore (di quanto può sbagliare), udm è l'unità di misura.</p></div>
+  <h3>Come si fa, passo per passo</h3>
+  <ol class="steps">
+    <li><b>Scrivi tutte le misure</b> che hai fatto (almeno tre o cinque).</li>
+    <li><b>Calcola la media X<sub>m</sub>:</b> somma tutte le misure e dividi per quante sono.</li>
+    <li><b>Trova la misura più grande (x<sub>max</sub>) e la più piccola (x<sub>min</sub>).</b></li>
+    <li><b>Calcola la semidispersione:</b> (x<sub>max</sub> − x<sub>min</sub>) ÷ 2. È la metà della distanza tra la più grande e la più piccola.</li>
+    <li><b>Confrontala con la sensibilità dello strumento</b> e tieni la più grande delle due: sarà ΔX.</li>
+    <li><b>Scrivi il risultato</b> con l'unità, rispettando le regole di scrittura (una cifra significativa per ΔX).</li>
+  </ol>
+  <div class="ex"><b>Esempio svolto: tempo casa–scuola in minuti</b>
+    <p>Misure: 18, 21, 19, 20, 22, 20 (sensibilità del cronometro: 1 min).</p>
+    <p>Media: (18 + 21 + 19 + 20 + 22 + 20) ÷ 6 = 120 ÷ 6 = 20 min</p>
+    <p>x<sub>max</sub> = 22, x<sub>min</sub> = 18 → semidispersione = (22 − 18) ÷ 2 = 2 min</p>
+    <p>2 min è maggiore della sensibilità (1 min), quindi ΔX = 2 min.</p>
+    <p class="big">t = (20 ± 2) min</p>
+    <p>Significa: il tempo vero è, con buona probabilità, tra 18 min e 22 min.</p></div>
 
-  <h3>Come si calcola con più misure</h3>
+  <h3>Le formule, riassunte</h3>
   <div class="formulas">
     <div class="fbox"><small>Valore medio</small>
       <div class="formula" style="font-size:1.2rem"><i>X</i><sub>m</sub> = <span class="frac"><span>somma delle misure</span><span>numero di misure</span></span></div></div>
@@ -415,6 +548,19 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
   <h2>4. L'errore relativo e le formule inverse</h2>
   <p>L'errore assoluto ΔX da solo non dice se la misura è buona. <b>1 cm di errore</b> è poco se misuri una stanza, è enorme se misuri una gomma. L'<b>errore relativo</b> confronta l'errore con la misura: è un numero puro, senza unità, spesso scritto in percentuale.</p>
   <div class="real"><b>Nella vita reale.</b> Sbagliare di 1 € sul prezzo di un caffè da 1 € è un disastro (100%). Sbagliare di 1 € su un'auto da 20 000 € non lo noti (0,005%). Stesso errore assoluto, importanza molto diversa.</div>
+  <div class="plain"><b>In parole povere</b>
+    <p>La domanda è: "questo errore è tanto o poco?". Dipende da quanto è grande la cosa che misuri. L'<b>errore relativo</b> risponde dividendo l'errore per la misura: ti dice <i>che frazione</i> della misura è sbagliata. Non ha unità di misura, perché i cm si semplificano con i cm.</p>
+    <p>Più l'errore relativo è piccolo, più la misura è precisa.</p></div>
+  <h3>Come si calcola, passo per passo</h3>
+  <ol class="steps">
+    <li><b>Prendi ΔX e X<sub>m</sub></b> e controlla che abbiano la <i>stessa unità</i> (se non ce l'hanno, convertine uno).</li>
+    <li><b>Dividi:</b> e<sub>r</sub> = ΔX ÷ X<sub>m</sub>. Ottieni un numero decimale.</li>
+    <li><b>Se vuoi la percentuale,</b> moltiplica per 100 e scrivi il simbolo %.</li>
+  </ol>
+  <div class="ex"><b>Esempio svolto: m = (250 ± 5) g</b>
+    <p>e<sub>r</sub> = 5 ÷ 250 = 0,02</p>
+    <p>In percentuale: 0,02 × 100 = <b>2%</b></p></div>
+  <p><b>Passare da percentuale a decimale e viceversa:</b> dalla percentuale al decimale si <i>divide per 100</i> (2% → 2 ÷ 100 = 0,02, e 0,5% → 0,005); dal decimale alla percentuale si <i>moltiplica per 100</i> (0,05 → 5%).</p>
 
   <div class="formulas">
     <div class="fbox"><small>Errore relativo</small>
@@ -428,6 +574,21 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
   </div>
   <p class="note">Attenzione: nelle formule <i>e</i><sub>r</sub> è un numero decimale (0,02), non una percentuale. Se hai il 2%, prima dividi per 100.</p>
 
+  <h3>Le formule inverse: da dove vengono</h3>
+  <div class="plain"><b>In parole povere</b>
+    <p>La formula e<sub>r</sub> = ΔX ÷ X<sub>m</sub> collega tre numeri. Se ne conosci due, puoi trovare il terzo "girando" la formula. È come con i numeri: da 6 = 12 ÷ 2 si ricava anche 12 = 6 × 2 e 2 = 12 ÷ 6.</p></div>
+  <ol class="steps">
+    <li><b>Per trovare ΔX:</b> parti da e<sub>r</sub> = ΔX ÷ X<sub>m</sub> e moltiplica entrambi i lati per X<sub>m</sub>. Ottieni <b>ΔX = e<sub>r</sub> × X<sub>m</sub></b>.</li>
+    <li><b>Per trovare X<sub>m</sub>:</b> da ΔX = e<sub>r</sub> × X<sub>m</sub> dividi entrambi i lati per e<sub>r</sub>. Ottieni <b>X<sub>m</sub> = ΔX ÷ e<sub>r</sub></b>.</li>
+  </ol>
+  <div class="ex"><b>Esempio svolto: trovare ΔX</b>
+    <p>Un tavolo è lungo 1,80 m e l'errore relativo è 0,5%.</p>
+    <p>Passo 1: porta la percentuale a decimale: 0,5% = 0,5 ÷ 100 = 0,005.</p>
+    <p>Passo 2: ΔX = 0,005 × 1,80 = 0,009 m (cioè 0,9 cm).</p></div>
+  <div class="ex"><b>Esempio svolto: trovare X<sub>m</sub></b>
+    <p>ΔX = 0,3 s e l'errore relativo è 1,5%.</p>
+    <p>Passo 1: 1,5% = 1,5 ÷ 100 = 0,015.</p>
+    <p>Passo 2: X<sub>m</sub> = 0,3 ÷ 0,015 = 20 s.</p></div>
   <h3>Il triangolo magico</h3>
   <p>Per non dimenticare le formule: copri con il dito la grandezza che cerchi e leggi quello che resta.</p>
   <svg viewBox="0 0 520 220" role="img" aria-label="Triangolo con ΔX in alto, Xm ed er in basso" style="max-width:520px;margin:0 auto">
@@ -607,6 +768,9 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
   <h2>5. Le cifre significative e l'arrotondamento</h2>
   <p>In una misura contano solo le cifre di cui ti puoi fidare, più <b>una</b> cifra incerta (l'ultima). Quelle cifre sono le <b>cifre significative</b>. Scrivere più cifre di quelle che lo strumento garantisce è un po' come fingere di essere più precisi di quanto si è.</p>
   <div class="real"><b>Nella vita reale.</b> Se il righello arriva al millimetro, scrivere «12,3456 cm» non ha senso: 12,3 cm è già tutto quello che sai (tre cifre significative). Se la calcolatrice ti dà 7,853981634 per un'area misurata con un metro da sarta, ne tieni solo due o tre.</div>
+  <div class="plain"><b>In parole povere</b>
+    <p>Quando leggi 12,3 cm su un righello al millimetro, sei sicuro delle cifre 1 e 2 (i centimetri: sono le <b>cifre certe</b>); l'ultima, il 3 (i millimetri), è quella su cui c'è dubbio, perché la punta potrebbe stare anche sulla tacca accanto: è la <b>cifra incerta</b>. Le cifre certe più la prima incerta sono le <b>cifre significative</b>: in 12,3 sono 3.</p>
+    <p>Scrivere un numero con più cifre di quelle che conosci (12,3456 cm) è fingere una precisione che non c'è. Per questo si <b>arrotonda</b>: si sostituisce il numero con uno più corto e il più vicino possibile.</p></div>
 
   <h3>Come si contano</h3>
   <ul class="tight">
@@ -616,7 +780,9 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
     <li>Gli zeri <b>a destra dopo la virgola</b> lo sono: 2,50 ha 3 cifre (dice che sei arrivato ai centesimi).</li>
     <li>Gli zeri finali di un intero senza virgola (1500) sono <b>ambigui</b>: per chiarire usa la notazione scientifica. 1,5 × 10<sup>3</sup> ha 2 cifre, 1,500 × 10<sup>3</sup> ne ha 4.</li>
   </ul>
-  <p class="note">Il cambio di unità non cambia le cifre significative: 1,20 m = 120 cm è ambiguo come scrittura, mentre 1,20 m = 1,20 × 10<sup>2</sup> cm ne conserva 3.</p>
+  <div class="plain"><b>Perché gli zeri a sinistra non contano?</b>
+    <p>Servono solo a mettere la virgola al posto giusto. Guarda: 0,0046 m è la stessa lunghezza di 4,6 mm. Nel secondo modo gli zeri non ci sono più, e restano solo le cifre 4 e 6: sono loro le cifre significative (2) in entrambi i casi. Cambiando unità cambiano gli zeri, non le cifre che contano.</p>
+    <p>Gli zeri a destra dopo la virgola invece contano: scrivere 2,50 m dice che hai misurato fino al centimetro, mentre 2,5 m dice che ti sei fermato al decimetro.</p></div>
 
   <div class="card">
     <h3 style="margin-top:0">Prova: conta le cifre significative</h3>
@@ -629,7 +795,9 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
   </div>
 
   <h3>I criteri di arrotondamento</h3>
-  <p>Arrotondare significa riscrivere un numero con meno cifre. Si guarda la <b>prima cifra che si elimina</b> (cifra di controllo):</p>
+  <p>Arrotondare significa riscrivere un numero con meno cifre, scegliendo quello più vicino. Si guarda la <b>prima cifra che si elimina</b>, detta <b>cifra di controllo</b>: è lei che decide se l'ultima cifra che tieni resta uguale o sale di una unità.</p>
+  <div class="ex"><b>Esempio: 2,47 arrotondato a 2 cifre</b>
+    <p>Tengo 2,4. La prima cifra che elimino è 7 (la cifra di controllo). Siccome 7 ≥ 5, l'ultima cifra tenuta sale di 1: 4 → 5. Risultato: <b>2,5</b>. Ha senso: 2,47 è più vicino a 2,5 che a 2,4.</p></div>
   <div class="formulas">
     <div class="fbox"><small>Cifra di controllo &lt; 5</small><div class="formula" style="font-size:1.1rem">l'ultima cifra tenuta <b>non cambia</b><br>(per difetto)</div></div>
     <div class="fbox"><small>Cifra di controllo ≥ 5</small><div class="formula" style="font-size:1.1rem">l'ultima cifra tenuta <b>aumenta di 1</b><br>(per eccesso)</div></div>
@@ -658,7 +826,11 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
     <div class="fbox"><small>Somma e differenza</small><div class="formula" style="font-size:1.05rem;text-align:left">il risultato ha tante <b>cifre decimali</b> quante ne ha il dato con meno decimali</div></div>
     <div class="fbox"><small>Prodotto e quoziente</small><div class="formula" style="font-size:1.05rem;text-align:left">il risultato ha tante <b>cifre significative</b> quante ne ha il dato con meno cifre significative</div></div>
   </div>
-  <p>In tutti e due i casi il risultato non può essere più preciso del dato <b>meno preciso</b>. Si fa il calcolo con tutte le cifre e si arrotonda solo alla fine.</p>
+  <div class="plain"><b>In parole povere</b>
+    <p>Una catena è forte quanto il suo anello più debole; allo stesso modo il risultato di un calcolo è preciso quanto il dato <b>meno preciso</b>. Se uno dei numeri è noto solo a metà, il risultato non può essere più preciso di quel numero.</p></div>
+  <p>Si fa il calcolo con tutte le cifre, senza arrotondare prima, e si arrotonda <b>solo alla fine</b>.</p>
+  <div class="ex"><b>Esempio con un prodotto: 2,5 × 3,14</b>
+    <p>Il calcolo esatto dà 7,85. Il dato 2,5 ha 2 cifre significative, 3,14 ne ha 3: vince il meno preciso (2). Arrotondo 7,85 a 2 cifre: tengo 7,8; la cifra di controllo è 5 (≥ 5), quindi l'8 sale a 9. Risultato: <b>7,9</b>.</p></div>
   <div class="real"><b>Nella vita reale.</b> Sommi un tavolo lungo 1,2 m con un cordone di 0,356 m: il millimetro del secondo dato non serve, perché il primo è noto solo ai decimetri. Il risultato è 1,6 m, non 1,556 m.</div>
   <p><b>Collegamento con l'incertezza:</b> ΔX si scrive con <b>una</b> cifra significativa e X<sub>m</sub> si arrotonda allo stesso decimale di ΔX. Per esempio 12,3456 ± 0,0347 diventa (12,35 ± 0,03).</p>
 
@@ -699,7 +871,7 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
 
   <div class="prob">
     <h3>Problema C3 <span class="tag med">medio</span> <span class="tag">arrotondamento</span></h3>
-    <p>Arrotonda a 2 cifre significative: a) 2,350 b) 9,96 c) 12 345.</p>
+    <p>Arrotonda a 2 cifre significative: a) 2,350 b) 9,96 c) 12&nbsp;345.</p>
     <details><summary>Mostra la soluzione</summary><div class="sol">
       <p>a) cifra di controllo 5 → per eccesso: <span class="final">2,4</span></p>
       <p>b) 9,9 con controllo 6 → il riporto dà <span class="final">10</span> (due cifre significative: 1 e 0)</p>
@@ -910,7 +1082,7 @@ function calcS(){
   const [ms,es]=Math.abs(x).toExponential().split('e'), n=parseInt(es), a=parseFloat(ms), odg=a<5?n:n+1;
   const sgn=x<0?'−':'';
   $('#sOut').innerHTML=`${$('#sIn').value.trim()} = ${sgn}<em>${commaStr(ms)} × 10<sup>${sup(n)}</sup></em><br>Ordine di grandezza: <em>10<sup>${sup(odg)}</sup></em>`;
-  $('#sNote').textContent=`La virgola si sposta di ${Math.abs(n)} post${Math.abs(n)===1?'o':'i'} verso ${n>=0?'sinistra':'destra'} → esponente ${n>=0?'+':'−'}${Math.abs(n)}. Il coefficiente a = ${commaStr(ms)} è ${a<5?'minore di 5, quindi l\'ordine di grandezza è 10^'+n:'maggiore o uguale a 5, quindi si passa alla potenza successiva, 10^'+(n+1)}.`.replace(/10\^(-?\d+)/g,(m,k)=>'10'+supUni(k));
+  $('#sNote').textContent=`Per avere una sola cifra prima della virgola la virgola si sposta di k = ${Math.abs(n)} post${Math.abs(n)===1?'o':'i'} verso ${n>=0?'sinistra':'destra'}, quindi l\'esponente è ${n>=0?'+':'−'}${Math.abs(n)}. Il coefficiente a = ${commaStr(ms)} è ${a<5?'minore di 5, quindi l\'ordine di grandezza è 10^'+n:'maggiore o uguale a 5, quindi si passa alla potenza successiva, 10^'+(n+1)}.`.replace(/10\^(-?\d+)/g,(m,k)=>'10'+supUni(k));
   const W=sw('#sSvg',84), lo=-12,hi=26,X=e=>24+(Math.max(lo,Math.min(hi,e))-lo)/(hi-lo)*(W-48), lg=Math.log10(Math.abs(x)), st=W<520?8:4;
   let h=`<line x1="24" y1="40" x2="${W-24}" y2="40" stroke="${INK}" stroke-width="2"/>`;
   for(let e=-12;e<=24;e+=st){h+=`<line x1="${X(e)}" y1="34" x2="${X(e)}" y2="46" stroke="${INK}"/><text x="${X(e)}" y="66" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="13" fill="${INK}">10${supUni(e)}</text>`}
