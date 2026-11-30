@@ -148,17 +148,20 @@ table.pw td,table.pw th{padding:6px 10px}
 .bd-hint{position:absolute;left:8px;right:8px;bottom:8px;padding:6px 10px;background:rgba(20,33,61,.9);color:#fff;border-radius:6px;font:600 .85rem/1.3 var(--head);pointer-events:none}
 .bd-open-btn{margin-top:10px;margin-right:10px}
 .prob{scroll-margin-top:70px}
-@media (min-width:1000px){
-  .bd{top:0;right:0;bottom:0;width:clamp(380px,36vw,520px);border-width:0 0 0 2px;box-shadow:-6px 0 24px rgba(20,33,61,.2)}
-  body.bd-open{padding-right:clamp(380px,36vw,520px)}
-  .bd-small{display:none}
+.bd{left:0;right:0;bottom:0;height:min(var(--bdh,50dvh),90dvh);border-radius:14px 14px 0 0;border-width:2px 0 0 0;padding-bottom:env(safe-area-inset-bottom)}
+body.bd-open{padding-bottom:min(var(--bdh,50dvh),90dvh)}
+.bd-grip{position:absolute;z-index:3;left:0;right:0;top:-2px;height:24px;cursor:ns-resize;touch-action:none}
+.bd-grip::after{content:"";position:absolute;left:50%;top:7px;width:56px;height:6px;margin-left:-28px;background:var(--ink);border-radius:3px;opacity:.5}
+.bd-grip:hover::after,.bd-grip.on::after{opacity:1;background:var(--ruler)}
+@media (min-width:1000px),(orientation:landscape) and (max-height:520px){
+  .bd{top:0;right:0;bottom:0;left:auto;height:auto;width:min(var(--bdw,clamp(380px,36vw,520px)),85vw);border-radius:0;border-width:0 0 0 2px;box-shadow:-6px 0 24px rgba(20,33,61,.2);padding-bottom:0}
+  body.bd-open{padding-bottom:0;padding-right:min(var(--bdw,clamp(380px,36vw,520px)),85vw)}
+  .bd-grip{left:-2px;right:auto;top:0;bottom:0;width:24px;height:auto;cursor:ew-resize}
+  .bd-grip::after{left:7px;top:50%;width:6px;height:56px;margin:-28px 0 0 0}
 }
-@media (max-width:999px){
-  .bd{left:0;right:0;bottom:0;height:50vh;height:50dvh;border-radius:14px 14px 0 0;border-width:2px 0 0 0;padding-bottom:env(safe-area-inset-bottom)}
-  .bd.tall{height:88vh;height:88dvh}
-  body.bd-open{padding-bottom:50vh;padding-bottom:50dvh}
-  body.bd-open.bd-tall{padding-bottom:88vh;padding-bottom:88dvh}
-}
+.bd.full{top:0;left:0;right:0;bottom:0;width:auto;height:auto;border-radius:0;border-width:0}
+.bd.full .bd-grip{display:none}
+body.bd-open.bd-full{padding:0;overflow:hidden}
 @media (max-width:560px){body{font-size:17.5px}.anat{grid-template-columns:repeat(2,1fr)}
 main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
 .card,.prob{padding:14px 14px}section{padding-top:44px}
@@ -214,7 +217,7 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
     <div><b>Virgola o punto?</b>In italiano i decimali si scrivono con la virgola (2,5). Nelle caselle di questa pagina puoi usare sia la virgola sia il punto.</div>
   </div>
   <div class="plain"><b>Come usare questa pagina</b>
-    <p>Ogni sezione ha: la spiegazione, un riquadro giallo con un esempio di vita reale, un riquadro azzurro "in parole povere", un esempio svolto, uno strumento da provare e, in fondo, problemi. Prova sempre a risolvere il problema prima di aprire la soluzione. Per farlo puoi usare la <b>lavagna</b> (pulsante "Lavagna" in basso a destra o "Svolgi sulla lavagna" sotto ogni problema): ha matita, gomma, testo e un menu di formule. Sul computer resta di fianco alla pagina, sul telefono occupa metà schermo.</p></div>
+    <p>Ogni sezione ha: la spiegazione, un riquadro giallo con un esempio di vita reale, un riquadro azzurro "in parole povere", un esempio svolto, uno strumento da provare e, in fondo, problemi. Prova sempre a risolvere il problema prima di aprire la soluzione. Per farlo puoi usare la <b>lavagna</b> (pulsante "Lavagna" in basso a destra o "Svolgi sulla lavagna" sotto ogni problema): ha matita, gomma, testo e un menu di formule. Sul computer resta di fianco alla pagina, sul telefono occupa metà schermo; trascina la maniglia sul bordo per allargarla o usa "Schermo intero".</p></div>
 </section>
 
 <!-- ============ 0. GRANDEZZE E UNITA ============ -->
@@ -987,6 +990,7 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
 
 <button id="bdFab" class="bd-fab" type="button" aria-controls="bd" aria-expanded="false">Lavagna</button>
 <aside id="bd" class="bd" aria-label="Lavagna" hidden>
+  <div class="bd-grip" id="bdGrip" role="separator" aria-label="Trascina per ridimensionare la lavagna"></div>
   <div class="bd-bar">
     <button type="button" class="ghost bd-tool" data-tool="pen" aria-pressed="true">Matita</button>
     <button type="button" class="ghost bd-tool" data-tool="eraser" aria-pressed="false">Gomma</button>
@@ -1037,7 +1041,7 @@ main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
     </select>
     <button id="bdUndo" type="button" class="ghost">Annulla</button>
     <button id="bdClear" type="button" class="ghost">Cancella tutto</button>
-    <button id="bdTall" type="button" class="ghost bd-small" aria-pressed="false">Ingrandisci</button>
+    <button id="bdFull" type="button" class="ghost" aria-pressed="false">Schermo intero</button>
     <button id="bdClose" type="button" class="ghost">Chiudi</button>
   </div>
   <div class="bd-textrow" id="bdTextRow" hidden>
@@ -1350,14 +1354,14 @@ drawRuler();buildList();calcC();
 
 /* ================= LAVAGNA ================= */
 (function(){
-  const KEY='fisica-lavagna-v1';
+  const KEY='fisica-lavagna-v2', SZ='fisica-lavagna-size';
   const bd=$('#bd'), fab=$('#bdFab'), cv=$('#bdCv'), ctx=cv.getContext('2d'), wrap=$('#bdWrap'), txt=$('#bdText');
   const COLORS=['#14213D','#C23B54','#1F7A8C'], PEN=[2,3.5,6], ERA=[16,30,50], TXT=[18,24,32];
   const FAM="'Bricolage Grotesque',system-ui,sans-serif";
   let ops=[], tool='pen', ci=0, si=1, cw=300, ch=300, dpr=1, cur=null, hintT=0, clearT=0;
   try{const sv=JSON.parse(localStorage.getItem(KEY)||'[]'); if(Array.isArray(sv)) ops=sv}catch(e){}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ops))}catch(e){}};
-  const K=()=>cw/1000;
+  const K=()=>1;
 
   /* testo con pedici (_) e apici (^) */
   function drawRich(c,str,x,y,z){
@@ -1455,17 +1459,31 @@ drawRuler();buildList();calcC();
     b.dataset.arm='1';b.textContent='Sicuro? Tocca ancora';clearTimeout(clearT);
     clearT=setTimeout(()=>{b.dataset.arm='0';b.textContent='Cancella tutto'},3000);
   });
-  $('#bdTall').addEventListener('click',e=>{
-    const t=bd.classList.toggle('tall'); document.body.classList.toggle('bd-tall',t);
-    e.currentTarget.setAttribute('aria-pressed',String(t)); e.currentTarget.textContent=t?'Riduci':'Ingrandisci'; setTimeout(fit,50);
+  $('#bdFull').addEventListener('click',e=>{
+    const f=bd.classList.toggle('full'); document.body.classList.toggle('bd-full',f);
+    e.currentTarget.setAttribute('aria-pressed',String(f)); e.currentTarget.textContent=f?'Esci da schermo intero':'Schermo intero'; setTimeout(fit,50);
   });
+  /* maniglia: larghezza (computer/tablet, landscape) o altezza (telefono in verticale) */
+  const dockMQ=window.matchMedia('(min-width:1000px),(orientation:landscape) and (max-height:520px)');
+  const root=document.documentElement; let sz={};
+  try{sz=JSON.parse(localStorage.getItem(SZ)||'{}')||{}}catch(e){}
+  if(sz.w) root.style.setProperty('--bdw',sz.w+'px'); if(sz.h) root.style.setProperty('--bdh',sz.h+'px');
+  const grip=$('#bdGrip'); let dragging=false;
+  grip.addEventListener('pointerdown',e=>{dragging=true;grip.classList.add('on');try{grip.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+  grip.addEventListener('pointermove',e=>{
+    if(!dragging) return;
+    if(dockMQ.matches){sz.w=Math.round(Math.min(Math.max(e.clientX>=0?innerWidth-e.clientX:320,320),innerWidth*0.85));root.style.setProperty('--bdw',sz.w+'px')}
+    else{sz.h=Math.round(Math.min(Math.max(innerHeight-e.clientY,innerHeight*0.25),innerHeight*0.9));root.style.setProperty('--bdh',sz.h+'px')}
+  });
+  const gEnd=()=>{if(!dragging)return;dragging=false;grip.classList.remove('on');try{localStorage.setItem(SZ,JSON.stringify(sz))}catch(e){}fit()};
+  grip.addEventListener('pointerup',gEnd); grip.addEventListener('pointercancel',gEnd);
 
   function open(target){
     bd.hidden=false; fab.hidden=true; fab.setAttribute('aria-expanded','true'); document.body.classList.add('bd-open');
     requestAnimationFrame(()=>{fit(); if(target) setTimeout(()=>target.scrollIntoView({block:'start',behavior:'smooth'}),60)});
   }
   function close(){
-    bd.hidden=true; fab.hidden=false; fab.setAttribute('aria-expanded','false'); document.body.classList.remove('bd-open');
+    bd.hidden=true; bd.classList.remove('full'); document.body.classList.remove('bd-full'); $('#bdFull').textContent='Schermo intero'; fab.hidden=false; fab.setAttribute('aria-expanded','false'); document.body.classList.remove('bd-open');
   }
   fab.addEventListener('click',()=>open());
   $('#bdClose').addEventListener('click',close);
