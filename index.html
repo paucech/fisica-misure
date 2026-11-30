@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grandezze, misure e incertezze: guida interattiva di fisica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F8FB; --ink:#14213D; --ink2:#46546E; --rule:rgba(20,33,61,.14);
+  --ruler:#F4B942; --err:#C23B54; --errbg:rgba(194,59,84,.16); --teal:#1F7A8C; --tealbg:#DCEEF1;
+  --card:#FFFFFF;
+  --head:'Bricolage Grotesque',system-ui,sans-serif; --body:'Newsreader',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:19px/1.6 var(--body);background-color:var(--paper);
+  background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);
+  background-size:28px 28px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;background:var(--paper);opacity:.82;pointer-events:none;z-index:-1}
+main{max-width:880px;margin:0 auto;padding:0 20px 80px}
+h1,h2,h3{font-family:var(--head);line-height:1.12;margin:0}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700;letter-spacing:-.01em;margin-bottom:.4em}
+h3{font-size:1.15rem;font-weight:600;margin:1.4em 0 .4em}
+p{margin:.6em 0;max-width:68ch}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+nav{position:sticky;top:0;z-index:10;background:rgba(245,248,251,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);margin:0 -20px;padding:10px 20px;display:flex;gap:6px;overflow-x:auto}
+nav a{font:600 .85rem var(--head);text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:99px;white-space:nowrap;border:1px solid transparent}
+nav a:hover{border-color:var(--ink)}
+section{padding-top:56px}
+.hero{padding-top:44px}
+.lead{font-size:1.15em;color:var(--ink2)}
+.card{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:20px 22px;margin:22px 0}
+.real{border-left:6px solid var(--ruler);background:#FFFBEF;padding:12px 18px;margin:20px 0;border-radius:0 6px 6px 0}
+.real b{font-family:var(--head)}
+.formula{font:1.5rem var(--body);text-align:center;margin:14px 0;overflow-x:auto;padding:4px 0}
+.formula i{font-style:italic}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .25em;font-size:.95em}
+.frac>span:first-child{border-bottom:1.6px solid var(--ink);padding:0 .35em .05em}
+.frac>span:last-child{padding:.05em .35em 0}
+.formulas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.fbox{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:10px 14px}
+.fbox small{font:600 .8rem var(--head);color:var(--teal);display:block}
+.anat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:.85rem;margin-top:6px}
+.anat div{border-top:3px solid var(--ruler);padding-top:4px;line-height:1.3}
+.anat b{font-family:var(--head);display:block}
+.ctrl{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:end;margin:10px 0}
+label{font:600 .85rem var(--head);display:flex;flex-direction:column;gap:3px}
+select,input[type=text]{font:1rem var(--body);padding:6px 8px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-width:0}
+input[type=range]{width:min(100%,360px);accent-color:var(--teal)}
+button{font:600 .9rem var(--head);padding:7px 14px;border:1.5px solid var(--ink);border-radius:4px;background:var(--ink);color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:var(--ink)}
+button:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+svg{display:block;width:100%;height:auto}
+.out{font:600 1.2rem var(--head);margin:8px 0 2px}
+.out em{font-style:normal;color:var(--err)}
+.note{font-size:.9rem;color:var(--ink2)}
+.mlist{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.mlist input{width:5.2em;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+.stats div{background:var(--tealbg);padding:6px 10px;border-radius:4px;font-size:.9rem}
+.stats b{display:block;font:600 1.05rem var(--head)}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.modes label{flex-direction:row;align-items:center;gap:6px;border:1.5px solid var(--ink);border-radius:99px;padding:5px 12px;cursor:pointer;background:#fff}
+.modes input{accent-color:var(--teal)}
+.modes label:has(input:checked){background:var(--ink);color:#fff}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:10px 0}
+.fields input[readonly]{background:var(--errbg);border-color:var(--err);font-weight:600}
+.track{height:26px;background:var(--tealbg);border:1.5px solid var(--ink);border-radius:3px;position:relative;overflow:hidden}
+.track i{position:absolute;left:0;top:0;bottom:0;background:var(--err);min-width:3px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+td,th{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:middle}
+th{font:600 .85rem var(--head)}
+td.bar{width:34%}
+.prob{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;margin:16px 0;padding:16px 20px}
+.prob h3{margin:0 0 6px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.tag{font:600 .75rem var(--head);padding:2px 9px;border-radius:99px;background:var(--tealbg);color:var(--teal)}
+.tag.med{background:#FCEFCB;color:#7A5300}.tag.hard{background:var(--errbg);color:#8F2438}
+details{margin-top:10px}
+summary{cursor:pointer;font:600 .9rem var(--head);color:var(--teal);width:max-content}
+.sol{border-top:2px dashed var(--rule);margin-top:8px;padding-top:6px}
+.sol .final{font:600 1.05rem var(--head);background:var(--errbg);padding:6px 10px;border-radius:4px;display:inline-block}
+ul.tight{padding-left:1.2em;margin:.4em 0}
+ul.tight li{margin:.3em 0}
+footer{margin-top:60px;font-size:.9rem;color:var(--ink2);border-top:1px solid var(--rule);padding-top:16px}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip{font-size:.8rem;padding:4px 10px;border-radius:99px}
+.ladder{display:flex;gap:4px;overflow-x:auto;margin:10px 0;padding-bottom:4px}
+.ladder div{flex:1 0 auto;min-width:62px;text-align:center;border:1.5px solid var(--ink);border-radius:4px;background:#fff;padding:4px 3px;font-size:.78rem;line-height:1.25}
+.ladder div b{display:block;font:700 1.05rem var(--head)}
+.ladder .from{background:var(--ink);color:#fff}
+.ladder .to{background:var(--err);border-color:var(--err);color:#fff}
+.bigdigits{font:600 2rem var(--head);letter-spacing:.05em;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.d-sig{color:var(--teal)}.d-lead{color:#9AA4B5}.d-amb{color:#9A6400;border-bottom:3px dotted #D79A12}
+.d-keep{color:var(--ink)}.d-ctrl{color:#fff;background:var(--err);border-radius:4px;padding:0 4px}.d-drop{color:#9AA4B5}
+@media (max-width:560px){body{font-size:17.5px}.anat{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Sezioni">
+  <a href="#grandezze">Grandezze e unità</a>
+  <a href="#sensibilita">Sensibilità</a>
+  <a href="#incertezza">Incertezza</a>
+  <a href="#relativo">Errore relativo</a>
+  <a href="#formule">Formule</a>
+  <a href="#problemi">Problemi</a>
+  <a href="#cifre">Cifre significative</a>
+</nav>
+
+<header class="hero">
+  <h1>Grandezze, misure e incertezze</h1>
+  <p class="lead">Ogni misura è un intervallo, non un numero esatto. Qui trovi gli argomenti della verifica spiegati con esempi di tutti i giorni, strumenti da provare e problemi con le soluzioni nascoste.</p>
+  <div class="card">
+    <div class="formula" aria-label="x uguale Xm più o meno delta X, unità di misura"><i>x</i> = ( <i>X</i><sub>m</sub> ± Δ<i>X</i> ) <span style="font-family:var(--head);font-weight:600">udm</span></div>
+    <div class="anat">
+      <div><b>x</b>la grandezza misurata</div>
+      <div><b>X<sub>m</sub></b>valore migliore (di solito la media)</div>
+      <div><b>ΔX</b>incertezza (errore assoluto)</div>
+      <div><b>udm</b>unità di misura</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 0. GRANDEZZE E UNITA ============ -->
+<section id="grandezze">
+  <h2>1. Grandezze fisiche e unità di misura</h2>
+  <p>Una <b>grandezza fisica</b> è una proprietà che si può misurare: lunghezza, massa, tempo, temperatura. <b>Misurare</b> vuol dire confrontare la grandezza con un'altra della stessa specie scelta come <b>unità di misura</b>. Per questo ogni misura è sempre <b>un numero più un'unità</b>.</p>
+  <div class="real"><b>Nella vita reale.</b> «Arrivo tra 10» non dice niente: 10 minuti o 10 ore? «5» non è una misura, «5 m» sì. Senza unità il numero non si può né confrontare né usare.</div>
+
+  <h3>Il Sistema Internazionale (SI)</h3>
+  <p>Per capirsi in tutto il mondo si usano le stesse unità. Sono 7 le grandezze fondamentali; per ora ti servono soprattutto le prime quattro.</p>
+  <table>
+    <thead><tr><th>Grandezza fondamentale</th><th>Unità SI</th><th>Simbolo</th></tr></thead>
+    <tbody>
+      <tr><td>Lunghezza</td><td>metro</td><td><b>m</b></td></tr>
+      <tr><td>Massa</td><td>chilogrammo</td><td><b>kg</b></td></tr>
+      <tr><td>Tempo</td><td>secondo</td><td><b>s</b></td></tr>
+      <tr><td>Temperatura</td><td>kelvin</td><td><b>K</b></td></tr>
+      <tr><td>Intensità di corrente</td><td>ampere</td><td><b>A</b></td></tr>
+      <tr><td>Quantità di sostanza</td><td>mole</td><td><b>mol</b></td></tr>
+      <tr><td>Intensità luminosa</td><td>candela</td><td><b>cd</b></td></tr>
+    </tbody>
+  </table>
+  <p class="note">Il chilogrammo è l'unico con un prefisso già dentro il nome: il grammo vale 10<sup>−3</sup> kg.</p>
+
+  <h3>Multipli e sottomultipli</h3>
+  <p>I prefissi cambiano la scala di un'unità senza inventarne di nuove. Ogni prefisso corrisponde a una potenza di 10.</p>
+  <div class="ladder" id="ladder" aria-label="Scala dei prefissi"></div>
+  <div class="formulas">
+    <div class="fbox"><small>Da un'unità a un'altra (lunghezze, masse, tempi)</small>
+      <div class="formula" style="font-size:1.1rem">moltiplica per 10<sup>(e<sub>da</sub> − e<sub>a</sub>)</sup></div></div>
+    <div class="fbox"><small>Per aree e volumi</small>
+      <div class="formula" style="font-size:1.1rem">l'esponente si moltiplica per 2 o per 3</div></div>
+  </div>
+  <div class="real"><b>Nella vita reale.</b> 1 GB sono circa 10<sup>9</sup> byte. Una bottiglietta da 250 mL contiene 0,25 L. La mina di una matita è spessa 0,5 mm, cioè 5 × 10<sup>−4</sup> m. Un maratoneta corre 42 km, cioè 42 000 m.</div>
+  <ul class="tight">
+    <li><b>Attenzione ad aree e volumi:</b> 1 m = 100 cm, ma 1 m² = 100² cm² = 10 000 cm² e 1 m³ = 100³ cm³ = 1 000 000 cm³.</li>
+    <li>1 L = 1 dm³ = 10<sup>−3</sup> m³, quindi 1 mL = 1 cm³.</li>
+    <li>Il tempo non è decimale: 1 min = 60 s e 1 h = 3600 s. Per la velocità: 3,6 km/h = 1 m/s.</li>
+  </ul>
+
+  <div class="card">
+    <h3 style="margin-top:0">Prova: convertitore con prefissi</h3>
+    <p class="note" style="margin-top:0">Scegli il prefisso di partenza (nero) e quello di arrivo (rosso). Per aree e volumi cambia la potenza.</p>
+    <div class="ctrl">
+      <label>Valore <input id="uVal" type="text" inputmode="decimal" value="2,4" style="width:7em"></label>
+      <label>Da <select id="uFrom"></select></label>
+      <label>A <select id="uTo"></select></label>
+      <label>Unità <select id="uUnit"><option>m</option><option>g</option><option>s</option><option>L</option></select></label>
+      <label>Tipo <select id="uPow"><option value="1">lunghezza / massa / tempo</option><option value="2">area (unità²)</option><option value="3">volume (unità³)</option></select></label>
+    </div>
+    <div class="out" id="uOut"></div>
+    <p class="note" id="uNote"></p>
+  </div>
+
+  <h3>Notazione scientifica e ordine di grandezza</h3>
+  <p>Per numeri molto grandi o molto piccoli si scrive il numero come <b>a × 10<sup>n</sup></b>, con <b>1 ≤ a &lt; 10</b> e n intero. Così si legge subito la "taglia" del numero e si scrivono meno zeri.</p>
+  <div class="formulas">
+    <div class="fbox"><small>Notazione scientifica</small><div class="formula" style="font-size:1.3rem"><i>N</i> = <i>a</i> × 10<sup><i>n</i></sup> &nbsp; (1 ≤ <i>a</i> &lt; 10)</div></div>
+    <div class="fbox"><small>Ordine di grandezza (regola scolastica)</small>
+      <div class="formula" style="font-size:1.05rem;text-align:left">se <i>a</i> &lt; 5 → 10<sup><i>n</i></sup><br>se <i>a</i> ≥ 5 → 10<sup><i>n</i>+1</sup></div></div>
+  </div>
+  <ul class="tight">
+    <li>Virgola spostata a <b>sinistra</b> di k posti → esponente <b>+k</b> (0,000 456 va a destra: 4,56 × 10<sup>−4</sup>).</li>
+    <li>Numero molto grande: esponente positivo (384 000 000 = 3,84 × 10<sup>8</sup>). Numero molto piccolo: esponente negativo.</li>
+    <li>L'ordine di grandezza è la potenza di 10 più vicina al numero; serve per fare stime e confronti rapidi (quanto è più grande A di B?).</li>
+  </ul>
+  <div class="real"><b>Nella vita reale.</b> Un capello è spesso circa 7 × 10<sup>−5</sup> m, un atomo ha un diametro dell'ordine di 10<sup>−10</sup> m, la Terra pesa circa 6 × 10<sup>24</sup> kg. Con l'ordine di grandezza confronti subito cose così diverse: un capello ha ordine di grandezza 10<sup>−4</sup> m (7 × 10<sup>−5</sup> ≥ 5 × 10<sup>−5</sup>), un atomo 10<sup>−10</sup> m: il capello è circa un milione di volte più spesso.</div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Prova: scrivi un numero in notazione scientifica</h3>
+    <p class="note" style="margin-top:0">Scrivi un numero (anche con la virgola o con "e", per esempio 4,5e-7) oppure scegli un esempio.</p>
+    <div class="ctrl"><label>Numero <input id="sIn" type="text" inputmode="decimal" value="384000000" style="width:12em"></label></div>
+    <div class="chips" id="sChips"></div>
+    <div class="out" id="sOut"></div>
+    <p class="note" id="sNote"></p>
+    <svg id="sSvg" viewBox="0 0 720 84" role="img" aria-label="Retta degli ordini di grandezza"></svg>
+  </div>
+
+  <h3>Le grandezze derivate: l'esempio della densità</h3>
+  <p>Le <b>grandezze derivate</b> si ottengono combinando quelle fondamentali. L'area è m², la velocità è m/s. La <b>densità</b> dice quanta massa c'è in ogni unità di volume, e quindi è massa divisa volume: la sua unità è kg/m³.</p>
+  <div class="real"><b>Nella vita reale.</b> Un chilo di piume e un chilo di ferro pesano uguale, ma il ferro occupa molto meno spazio: ha una densità molto più alta. L'olio galleggia sull'acqua perché è meno denso; una moneta affonda perché lo è di più.</div>
+  <div class="formulas">
+    <div class="fbox"><small>Densità</small><div class="formula" style="font-size:1.3rem"><i>d</i> = <span class="frac"><span><i>m</i></span><span><i>V</i></span></span></div></div>
+    <div class="fbox"><small>Formula inversa: massa</small><div class="formula" style="font-size:1.3rem"><i>m</i> = <i>d</i> · <i>V</i></div></div>
+    <div class="fbox"><small>Formula inversa: volume</small><div class="formula" style="font-size:1.3rem"><i>V</i> = <span class="frac"><span><i>m</i></span><span><i>d</i></span></span></div></div>
+    <div class="fbox"><small>Cambio di unità</small><div class="formula" style="font-size:1.1rem">1 g/cm³ = 1000 kg/m³</div></div>
+  </div>
+  <p class="note">Il triangolo magico funziona anche qui: <i>m</i> in alto, <i>d</i> e <i>V</i> in basso. L'acqua ha densità 1 g/cm³ (cioè 1000 kg/m³): un litro pesa circa un chilo.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Calcolatrice della densità</h3>
+    <p class="note" style="margin-top:0">Unità usate: massa in g, volume in cm³, densità in g/cm³.</p>
+    <div class="modes" role="radiogroup" aria-label="Cosa vuoi calcolare">
+      <label><input type="radio" name="dmode" value="d" checked> Densità</label>
+      <label><input type="radio" name="dmode" value="m"> Massa</label>
+      <label><input type="radio" name="dmode" value="v"> Volume</label>
+    </div>
+    <div class="fields">
+      <label>Massa m (g) <input id="dM" type="text" inputmode="decimal" value="337,5"></label>
+      <label>Volume V (cm³) <input id="dV" type="text" inputmode="decimal" value="125"></label>
+      <label>Densità d (g/cm³) <input id="dD" type="text" inputmode="decimal" value="2,7"></label>
+    </div>
+    <div class="out" id="dOut"></div>
+    <p class="note" id="dNote"></p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Galleggia o affonda?</h3>
+    <p class="note" style="margin-top:0">Un oggetto messo in acqua (1 g/cm³) galleggia se è meno denso dell'acqua, altrimenti affonda. Valori di densità indicativi.</p>
+    <div class="ctrl"><label>Materiale <select id="fMat"></select></label></div>
+    <svg id="fSvg" viewBox="0 0 400 200" role="img" aria-label="Blocco in acqua" style="max-width:420px"></svg>
+    <div class="out" id="fOut"></div>
+  </div>
+
+  <h3>Problemi di allenamento</h3>
+  <div class="ctrl"><button class="ghost hideAll" type="button">Nascondi tutte le soluzioni</button></div>
+
+  <div class="prob">
+    <h3>Problema G1 <span class="tag">base</span> <span class="tag">prefissi</span></h3>
+    <p>Esprimi 3,5 km in metri e in centimetri.</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>1 km = 10<sup>3</sup> m → 3,5 km = 3,5 × 1000 = <span class="final">3500 m</span></p>
+      <p>1 m = 10<sup>2</sup> cm → 3500 m = 3500 × 100 = <span class="final">350 000 cm</span> (3,5 × 10<sup>5</sup> cm)</p>
+    </div></details>
+  </div>
+
+  <div class="prob">
+    <h3>Problema G2 <span class="tag">base</span> <span class="tag">volumi</span></h3>
+    <p>Una bottiglietta contiene 250 mL. Esprimi il volume in litri e in m³.</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>1 mL = 10<sup>−3</sup> L → 250 mL = <span class="final">0,25 L</span></p>
+      <p>1 L = 10<sup>−3</sup> m³ → 0,25 L = 0,25 × 10<sup>−3</sup> m³ = <span class="final">2,5 × 10<sup>−4</sup> m³</span></p>
+    </div></details>
+  </div>
+
+  <div class="prob">
+    <h3>Problema G3 <span class="tag med">medio</span> <span class="tag">aree</span></h3>
+    <p>Un tavolo ha una superficie di 2,4 m². Esprimila in cm². (Attenzione al trabocchetto.)</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>1 m = 100 cm, quindi 1 m² = (100)² cm² = 10 000 cm².</p>
+      <p>2,4 × 10 000 = <span class="final">24 000 cm² = 2,4 × 10<sup>4</sup> cm²</span></p>
+      <p class="note">Errore tipico: moltiplicare solo per 100 e scrivere 240 cm².</p>
+    </div></details>
+  </div>
+
+  <div class="prob">
+    <h3>Problema G4 <span class="tag med">medio</span> <span class="tag">grandezza derivata</span></h3>
+    <p>Un'auto viaggia a 72 km/h. Quanto vale la velocità in m/s?</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>72 km = 72 000 m e 1 h = 3600 s.</p>
+      <p>72 000 / 3600 = <span class="final">20 m/s</span> (equivale a dividere per 3,6).</p>
+    </div></details>
+  </div>
+
+  <div class="prob">
+    <h3>Problema G5 <span class="tag">base</span> <span class="tag">notazione scientifica</span></h3>
+    <p>Scrivi in notazione scientifica: a) 0,000 045 6 m; b) 384 000 000 m (distanza Terra–Luna, circa); c) 5,97 × 10<sup>24</sup> kg è già in forma corretta? Poi trova l'ordine di grandezza di b) e c).</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>a) la virgola va spostata di 5 posti a destra: <span class="final">4,56 × 10<sup>−5</sup> m</span></p>
+      <p>b) la virgola va spostata di 8 posti a sinistra: <span class="final">3,84 × 10<sup>8</sup> m</span></p>
+      <p>c) sì, 1 ≤ 5,97 &lt; 10.</p>
+      <p>Ordine di grandezza: b) a = 3,84 &lt; 5 → <b>10<sup>8</sup></b>; c) a = 5,97 ≥ 5 → <b>10<sup>25</sup></b>.</p>
+    </div></details>
+  </div>
+
+  <div class="prob">
+    <h3>Problema G6 <span class="tag">base</span> <span class="tag">densità</span></h3>
+    <p>Un cubo di metallo ha massa 337,5 g e volume 125 cm³. Calcola la densità in g/cm³ e in kg/m³.</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>d = m / V = 337,5 / 125 = <span class="final">2,70 g/cm³</span></p>
+      <p>Conversione: 2,70 × 1000 = <span class="final">2700 kg/m³</span> (è l'alluminio).</p>
+    </div></details>
+  </div>
+
+  <div class="prob">
+    <h3>Problema G7 <span class="tag med">medio</span> <span class="tag">inversa</span></h3>
+    <p>Un serbatoio contiene 2,0 m³ di benzina, di densità 750 kg/m³. Quanto vale la massa della benzina?</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>m = d · V = 750 × 2,0 = <span class="final">1500 kg</span></p>
+    </div></details>
+  </div>
+
+  <div class="prob">
+    <h3>Problema G8 <span class="tag med">medio</span> <span class="tag">inversa</span></h3>
+    <p>Un lingotto d'oro ha massa 1,93 kg. La densità dell'oro è 19,3 g/cm³. Quanto vale il suo volume?</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>Prima porta tutto in grammi: 1,93 kg = 1930 g.</p>
+      <p>V = m / d = 1930 / 19,3 = <span class="final">100 cm³</span></p>
+    </div></details>
+  </div>
+
+  <div class="prob">
+    <h3>Problema G9 <span class="tag hard">sfida</span> <span class="tag">densità + galleggiamento</span></h3>
+    <p>Un oggetto ha massa 120 g e volume 150 cm³. Galleggia in acqua? Quale sarebbe la sua densità in kg/m³?</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>d = 120 / 150 = <span class="final">0,80 g/cm³ = 800 kg/m³</span></p>
+      <p>Poiché 0,80 &lt; 1 (densità dell'acqua), <b>galleggia</b>.</p>
+    </div></details>
+  </div>
+</section>
+
+<!-- ============ 2. SENSIBILITA ============ -->
+<section id="sensibilita">
+  <h2>2. L'errore di sensibilità</h2>
+  <p>La <b>sensibilità</b> è la più piccola variazione che lo strumento riesce a distinguere: sul righello la distanza tra due tacche, su una bilancia digitale l'ultima cifra del display. L'<b>errore di sensibilità</b> è l'incertezza che ne deriva quando fai <b>una sola misura</b>: sotto quella soglia lo strumento non vede.</p>
+  <div class="real"><b>Nella vita reale.</b> La bilancia pesapersone del bagno segna solo chili interi: non puoi accorgerti di aver preso 300 g. La bilancia da cucina arriva al grammo, quindi serve per il lievito. Un termometro per la febbre che segna i decimi di grado può distinguere 36,8 °C da 37,0 °C, uno che segna solo i gradi interi no.</div>
+
+  <div class="formulas">
+    <div class="fbox"><small>Una sola misura</small><div class="formula" style="font-size:1.25rem">Δ<i>X</i> = sensibilità</div></div>
+    <div class="fbox"><small>Convenzione alternativa (alcuni testi)</small><div class="formula" style="font-size:1.25rem">Δ<i>X</i> = <span class="frac"><span>sensibilità</span><span>2</span></span></div></div>
+  </div>
+  <p class="note">Le fonti non sono tutte d'accordo: alcuni appunti scolastici usano l'intera sensibilità, altri (per esempio dispense universitarie) la metà. Controlla quale usa il tuo insegnante. Nei problemi qui sotto uso Δ<i>X</i> = sensibilità e lo dico sempre.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Prova: misura una matita</h3>
+    <p class="note" style="margin-top:0">Sposta il cursore per cambiare la lunghezza vera della matita, poi cambia lo strumento. Lo strumento mostra solo le tacche che sa distinguere.</p>
+    <div class="ctrl">
+      <label>Lunghezza vera (cm)
+        <input id="rLen" type="range" min="0.5" max="9.5" step="0.01" value="7.34"></label>
+      <label>Sensibilità dello strumento
+        <select id="rSens">
+          <option value="1">1 cm</option>
+          <option value="0.5">0,5 cm</option>
+          <option value="0.1" selected>1 mm</option>
+          <option value="0.05">0,5 mm</option>
+        </select></label>
+      <label>Convenzione
+        <select id="rConv">
+          <option value="full" selected>ΔX = sensibilità</option>
+          <option value="half">ΔX = sensibilità / 2</option>
+        </select></label>
+    </div>
+    <svg id="rSvg" viewBox="0 0 720 170" role="img" aria-label="Righello con matita e banda di errore"></svg>
+    <div class="out" id="rOut"></div>
+    <p class="note" id="rNote"></p>
+  </div>
+</section>
+
+<!-- ============ 2. INCERTEZZA ============ -->
+<section id="incertezza">
+  <h2>3. L'incertezza: x = (X<sub>m</sub> ± ΔX) udm</h2>
+  <p>Se ripeti la misura, ottieni numeri un po' diversi. Allora la scrivi come <b>valore centrale ± quanto puoi sbagliare</b>. Il vero valore sta, con buona probabilità, tra X<sub>m</sub> − ΔX e X<sub>m</sub> + ΔX.</p>
+  <div class="real"><b>Nella vita reale.</b> Misuri il tempo per andare a scuola per sei giorni: 18, 21, 19, 20, 22, 20 minuti. Non dici «20 minuti esatti», dici «(20 ± 2) min»: di solito ci metti tra 18 e 22 minuti.</div>
+
+  <h3>Come si calcola con più misure</h3>
+  <div class="formulas">
+    <div class="fbox"><small>Valore medio</small>
+      <div class="formula" style="font-size:1.2rem"><i>X</i><sub>m</sub> = <span class="frac"><span>somma delle misure</span><span>numero di misure</span></span></div></div>
+    <div class="fbox"><small>Semidispersione (errore assoluto)</small>
+      <div class="formula" style="font-size:1.2rem">Δ<i>X</i> = <span class="frac"><span><i>x</i><sub>max</sub> − <i>x</i><sub>min</sub></span><span>2</span></span></div></div>
+  </div>
+  <ul class="tight">
+    <li>Se la semidispersione viene <b>più piccola della sensibilità</b>, di solito si usa la sensibilità come ΔX: lo strumento non può fare meglio di così.</li>
+    <li><b>Scrittura:</b> ΔX con una sola cifra significativa; X<sub>m</sub> con lo stesso numero di decimali di ΔX; stessa unità per entrambi (le regole di arrotondamento sono nella <a href="#cifre">sezione 5</a>).</li>
+    <li>Estremi dell'intervallo: <i>X</i><sub>min</sub> = X<sub>m</sub> − ΔX e <i>X</i><sub>max</sub> = X<sub>m</sub> + ΔX.</li>
+  </ul>
+
+  <div class="card">
+    <h3 style="margin-top:0">Prova: periodo di un pendolo</h3>
+    <p class="note" style="margin-top:0">Cambia i valori (anche con la virgola), aggiungi o togli misure e guarda come si muove l'intervallo.</p>
+    <div class="ctrl">
+      <label>Sensibilità del cronometro
+        <select id="mSens">
+          <option value="0.1">0,1 s</option>
+          <option value="0.01" selected>0,01 s</option>
+          <option value="0.001">0,001 s</option>
+        </select></label>
+      <button id="mAdd" class="ghost" type="button">+ misura</button>
+      <button id="mDel" class="ghost" type="button">− misura</button>
+      <button id="mReset" class="ghost" type="button">Ripristina</button>
+    </div>
+    <div class="mlist" id="mList"></div>
+    <svg id="mSvg" viewBox="0 0 720 130" role="img" aria-label="Misure sulla retta con intervallo di incertezza"></svg>
+    <div class="stats" id="mStats"></div>
+    <div class="out" id="mOut"></div>
+    <p class="note" id="mNote"></p>
+  </div>
+</section>
+
+<!-- ============ 3. ERRORE RELATIVO ============ -->
+<section id="relativo">
+  <h2>4. L'errore relativo e le formule inverse</h2>
+  <p>L'errore assoluto ΔX da solo non dice se la misura è buona. <b>1 cm di errore</b> è poco se misuri una stanza, è enorme se misuri una gomma. L'<b>errore relativo</b> confronta l'errore con la misura: è un numero puro, senza unità, spesso scritto in percentuale.</p>
+  <div class="real"><b>Nella vita reale.</b> Sbagliare di 1 € sul prezzo di un caffè da 1 € è un disastro (100%). Sbagliare di 1 € su un'auto da 20 000 € non lo noti (0,005%). Stesso errore assoluto, importanza molto diversa.</div>
+
+  <div class="formulas">
+    <div class="fbox"><small>Errore relativo</small>
+      <div class="formula" style="font-size:1.3rem"><i>e</i><sub>r</sub> = <span class="frac"><span>Δ<i>X</i></span><span><i>X</i><sub>m</sub></span></span></div></div>
+    <div class="fbox"><small>In percentuale</small>
+      <div class="formula" style="font-size:1.3rem"><i>e</i><sub>r</sub>% = <i>e</i><sub>r</sub> × 100</div></div>
+    <div class="fbox"><small>Formula inversa: errore assoluto</small>
+      <div class="formula" style="font-size:1.3rem">Δ<i>X</i> = <i>e</i><sub>r</sub> · <i>X</i><sub>m</sub></div></div>
+    <div class="fbox"><small>Formula inversa: valore medio</small>
+      <div class="formula" style="font-size:1.3rem"><i>X</i><sub>m</sub> = <span class="frac"><span>Δ<i>X</i></span><span><i>e</i><sub>r</sub></span></span></div></div>
+  </div>
+  <p class="note">Attenzione: nelle formule <i>e</i><sub>r</sub> è un numero decimale (0,02), non una percentuale. Se hai il 2%, prima dividi per 100.</p>
+
+  <h3>Il triangolo magico</h3>
+  <p>Per non dimenticare le formule: copri con il dito la grandezza che cerchi e leggi quello che resta.</p>
+  <svg viewBox="0 0 520 220" role="img" aria-label="Triangolo con ΔX in alto, Xm ed er in basso" style="max-width:520px;margin:0 auto">
+    <polygon points="260,12 40,200 480,200" fill="#FFFBEF" stroke="#14213D" stroke-width="2.5"/>
+    <line x1="150" y1="106" x2="370" y2="106" stroke="#14213D" stroke-width="2"/>
+    <line x1="260" y1="106" x2="260" y2="200" stroke="#14213D" stroke-width="2"/>
+    <text x="260" y="84" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="30" fill="#C23B54">ΔX</text>
+    <text x="205" y="168" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="28" fill="#14213D">X<tspan font-size="18" dy="6">m</tspan></text>
+    <text x="318" y="168" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="28" fill="#1F7A8C">e<tspan font-size="18" dy="6">r</tspan></text>
+  </svg>
+  <ul class="tight">
+    <li>Copro <b>ΔX</b>: resta X<sub>m</sub> · e<sub>r</sub> (moltiplico).</li>
+    <li>Copro <b>e<sub>r</sub></b>: resta ΔX / X<sub>m</sub> (divido).</li>
+    <li>Copro <b>X<sub>m</sub></b>: resta ΔX / e<sub>r</sub> (divido).</li>
+  </ul>
+
+  <div class="card">
+    <h3 style="margin-top:0">Calcolatrice a tre vie</h3>
+    <p class="note" style="margin-top:0">Scegli cosa vuoi trovare e compila gli altri due campi.</p>
+    <div class="modes" role="radiogroup" aria-label="Cosa vuoi calcolare">
+      <label><input type="radio" name="mode" value="er" checked> Errore relativo</label>
+      <label><input type="radio" name="mode" value="dx"> Errore assoluto ΔX</label>
+      <label><input type="radio" name="mode" value="xm"> Valore medio X<sub>m</sub></label>
+    </div>
+    <div class="fields">
+      <label>Valore medio X<sub>m</sub> <input id="cXm" type="text" inputmode="decimal" value="250"></label>
+      <label>Errore assoluto ΔX <input id="cDx" type="text" inputmode="decimal" value="5"></label>
+      <label>Errore relativo e<sub>r</sub> (%) <input id="cEr" type="text" inputmode="decimal" value="2"></label>
+    </div>
+    <div class="out" id="cOut"></div>
+    <p class="note" id="cNote" style="margin-bottom:10px"></p>
+    <div class="track" aria-hidden="true"><i id="cBar"></i></div>
+    <p class="note">La barra intera è tutta la misura; la parte rossa è quanto vale l'errore rispetto ad essa.</p>
+  </div>
+
+  <h3>Lo stesso errore, pesi diversi</h3>
+  <table id="cmp"><thead><tr><th>Situazione</th><th>e<sub>r</sub></th><th>Errore sulla misura</th></tr></thead><tbody></tbody></table>
+</section>
+
+<!-- ============ FORMULE ============ -->
+<section id="formule">
+  <h2>Il foglio formule</h2>
+  <div class="formulas">
+    <div class="fbox"><small>Scrittura della misura</small><div class="formula" style="font-size:1.2rem"><i>x</i> = (<i>X</i><sub>m</sub> ± Δ<i>X</i>) udm</div></div>
+    <div class="fbox"><small>Media</small><div class="formula" style="font-size:1.2rem"><i>X</i><sub>m</sub> = <span class="frac"><span>Σ <i>x</i><sub>i</sub></span><span><i>n</i></span></span></div></div>
+    <div class="fbox"><small>Semidispersione</small><div class="formula" style="font-size:1.2rem">Δ<i>X</i> = <span class="frac"><span><i>x</i><sub>max</sub> − <i>x</i><sub>min</sub></span><span>2</span></span></div></div>
+    <div class="fbox"><small>Misura singola</small><div class="formula" style="font-size:1.2rem">Δ<i>X</i> = sensibilità</div></div>
+    <div class="fbox"><small>Errore relativo</small><div class="formula" style="font-size:1.2rem"><i>e</i><sub>r</sub> = <span class="frac"><span>Δ<i>X</i></span><span><i>X</i><sub>m</sub></span></span></div></div>
+    <div class="fbox"><small>Percentuale ↔ decimale</small><div class="formula" style="font-size:1.2rem"><i>e</i><sub>r</sub>% = 100 · <i>e</i><sub>r</sub></div></div>
+    <div class="fbox"><small>Inversa 1</small><div class="formula" style="font-size:1.2rem">Δ<i>X</i> = <i>e</i><sub>r</sub> · <i>X</i><sub>m</sub></div></div>
+    <div class="fbox"><small>Inversa 2</small><div class="formula" style="font-size:1.2rem"><i>X</i><sub>m</sub> = <span class="frac"><span>Δ<i>X</i></span><span><i>e</i><sub>r</sub></span></span></div></div>
+  </div>
+  <h3>Errori classici da evitare</h3>
+  <ul class="tight">
+    <li>Scrivere ΔX con due o tre cifre (ΔX = 0,0347): ne basta una.</li>
+    <li>Dimenticare l'unità di misura, oppure usarne due diverse per X<sub>m</sub> e ΔX.</li>
+    <li>Usare la percentuale al posto del decimale nelle formule inverse (2 invece di 0,02).</li>
+    <li>Credere che l'errore relativo abbia un'unità: è un numero puro.</li>
+    <li>Confrontare due misure guardando solo ΔX: per dire quale è più precisa serve e<sub>r</sub>.</li>
+  </ul>
+</section>
+
+<!-- ============ PROBLEMI ============ -->
+<section id="problemi">
+  <h2>Problemi su sensibilità, incertezza ed errore relativo</h2>
+  <p>Prova a risolverli sul quaderno, poi apri la soluzione per controllare. Nei problemi di sensibilità usa ΔX = sensibilità.</p>
+  <div class="ctrl"><button class="ghost hideAll" type="button">Nascondi tutte le soluzioni</button></div>
+
+  <div class="prob">
+    <h3>Problema 1 <span class="tag">base</span> <span class="tag">sensibilità</span></h3>
+    <p>Un termometro digitale ha sensibilità 0,1 °C e segna 36,8 °C. Scrivi la misura con il suo errore di sensibilità e calcola l'errore relativo percentuale.</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>Misura singola, quindi ΔX = sensibilità = 0,1 °C.</p>
+      <p><span class="final">T = (36,8 ± 0,1) °C</span></p>
+      <p>e<sub>r</sub> = 0,1 / 36,8 ≈ 0,0027 → <b>≈ 0,27%</b></p>
+    </div></details>
+  </div>
+
+  <div class="prob">
+    <h3>Problema 2 <span class="tag">base</span> <span class="tag">sensibilità + relativo</span></h3>
+    <p>Una bilancia da cucina ha sensibilità 1 g. La usi per pesare 20 g di lievito e poi 500 g di farina. Calcola l'errore relativo percentuale nei due casi. Quale pesata è relativamente più precisa?</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>Lievito: e<sub>r</sub> = 1/20 = 0,05 → <b>5%</b></p>
+      <p>Farina: e<sub>r</sub> = 1/500 = 0,002 → <b>0,2%</b></p>
+      <p><span class="final">È più precisa la pesata della farina (0,2% contro 5%).</span></p>
+      <p class="note">Stesso strumento e stesso ΔX, ma la misura più grande ha errore relativo minore.</p>
+    </div></details>
+  </div>
+
+  <div class="prob">
+    <h3>Problema 3 <span class="tag med">medio</span> <span class="tag">incertezza</span></h3>
+    <p>Misuri 5 volte il periodo di un pendolo con un cronometro di sensibilità 0,01 s: 2,31 s; 2,36 s; 2,28 s; 2,33 s; 2,32 s. Scrivi la misura nella forma (X<sub>m</sub> ± ΔX) udm.</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>X<sub>m</sub> = (2,31 + 2,36 + 2,28 + 2,33 + 2,32) / 5 = 11,60 / 5 = 2,32 s</p>
+      <p>ΔX = (2,36 − 2,28) / 2 = 0,04 s, che è maggiore della sensibilità (0,01 s), quindi si tiene.</p>
+      <p><span class="final">T = (2,32 ± 0,04) s</span></p>
+    </div></details>
+  </div>
+
+  <div class="prob">
+    <h3>Problema 4 <span class="tag med">medio</span> <span class="tag">incertezza</span></h3>
+    <p>Per sei giorni cronometri il tempo di percorrenza casa-scuola (sensibilità 1 min): 18, 21, 19, 20, 22, 20 minuti. Scrivi la misura, poi indica tra quali valori si trova il tempo "vero".</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>Somma = 120 min, X<sub>m</sub> = 120 / 6 = 20 min</p>
+      <p>ΔX = (22 − 18) / 2 = 2 min</p>
+      <p><span class="final">t = (20 ± 2) min</span></p>
+      <p>Intervallo: da 20 − 2 = <b>18 min</b> a 20 + 2 = <b>22 min</b>.</p>
+    </div></details>
+  </div>
+
+  <div class="prob">
+    <h3>Problema 5 <span class="tag">base</span> <span class="tag">errore relativo</span></h3>
+    <p>La massa di un oggetto è m = (250 ± 5) g. Calcola l'errore relativo, in forma decimale e in percentuale.</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>e<sub>r</sub> = ΔX / X<sub>m</sub> = 5 / 250 = 0,02</p>
+      <p><span class="final">e<sub>r</sub> = 0,02 = 2%</span></p>
+    </div></details>
+  </div>
+
+  <div class="prob">
+    <h3>Problema 6 <span class="tag med">medio</span> <span class="tag">relativo + inversa</span></h3>
+    <p>Un cronometro con sensibilità 0,1 s misura il tempo di un 100 m: 12,4 s.<br>
+    a) Calcola l'errore relativo percentuale.<br>
+    b) Si vuole un errore relativo non superiore all'1%. Il cronometro va bene? Qual è il massimo ΔX accettabile?</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>a) e<sub>r</sub> = 0,1 / 12,4 ≈ 0,0081 → <span class="final">≈ 0,81%</span></p>
+      <p>b) Formula inversa: ΔX<sub>max</sub> = e<sub>r</sub> · X<sub>m</sub> = 0,01 · 12,4 = 0,124 s.</p>
+      <p>Poiché 0,1 s ≤ 0,124 s, <b>il cronometro va bene</b>. Un cronometro con sensibilità 0,2 s non andrebbe bene.</p>
+    </div></details>
+  </div>
+
+  <div class="prob">
+    <h3>Problema 7 <span class="tag med">medio</span> <span class="tag">inversa</span></h3>
+    <p>Un tavolo è lungo 1,80 m e la misura ha un errore relativo dello 0,5%. Trova l'errore assoluto e scrivi la misura completa.</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>Converti: 0,5% = 0,005.</p>
+      <p>ΔX = e<sub>r</sub> · X<sub>m</sub> = 0,005 · 1,80 = 0,009 m (cioè 0,9 cm)</p>
+      <p><span class="final">L = (1,800 ± 0,009) m</span></p>
+      <p class="note">X<sub>m</sub> si scrive con tre decimali per averne lo stesso numero di ΔX.</p>
+    </div></details>
+  </div>
+
+  <div class="prob">
+    <h3>Problema 8 <span class="tag med">medio</span> <span class="tag">inversa</span></h3>
+    <p>Di una misura di tempo conosci l'errore assoluto ΔX = 0,3 s e l'errore relativo e<sub>r</sub> = 1,5%. Trova il valore medio e scrivi la misura.</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>Converti: 1,5% = 0,015.</p>
+      <p>X<sub>m</sub> = ΔX / e<sub>r</sub> = 0,3 / 0,015 = 20 s</p>
+      <p><span class="final">t = (20,0 ± 0,3) s</span></p>
+    </div></details>
+  </div>
+
+  <div class="prob">
+    <h3>Problema 9 <span class="tag med">medio</span> <span class="tag">confronto</span></h3>
+    <p>Misura A: (100 ± 2) m. Misura B: (5,0 ± 0,2) m. Quale delle due è più precisa? Attenzione: la A ha l'errore assoluto più grande.</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>A: e<sub>r</sub> = 2 / 100 = 0,02 = 2%</p>
+      <p>B: e<sub>r</sub> = 0,2 / 5,0 = 0,04 = 4%</p>
+      <p><span class="final">È più precisa la misura A (2% &lt; 4%).</span></p>
+      <p class="note">Per confrontare la precisione conta l'errore relativo, non quello assoluto.</p>
+    </div></details>
+  </div>
+
+  <div class="prob">
+    <h3>Problema 10 <span class="tag hard">sfida</span> <span class="tag">tutto insieme</span></h3>
+    <p>Una lunghezza è (12,0 ± 0,6) cm. a) Calcola l'errore relativo percentuale. b) Un'altra misura della stessa qualità (stesso e<sub>r</sub>) vale 24,0 cm: quanto vale il suo errore assoluto? c) Perché non è lo stesso ΔX della prima?</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>a) e<sub>r</sub> = 0,6 / 12,0 = 0,05 → <span class="final">5%</span></p>
+      <p>b) ΔX = 0,05 · 24,0 = <b>1,2 cm</b>. Con una sola cifra significativa si scrive (24 ± 1) cm.</p>
+      <p>c) Con lo stesso errore relativo, una misura doppia ha un errore assoluto doppio: ΔX e X<sub>m</sub> sono proporzionali.</p>
+    </div></details>
+  </div>
+</section>
+
+<!-- ============ CIFRE SIGNIFICATIVE ============ -->
+<section id="cifre">
+  <h2>5. Le cifre significative e l'arrotondamento</h2>
+  <p>In una misura contano solo le cifre di cui ti puoi fidare, più <b>una</b> cifra incerta (l'ultima). Quelle cifre sono le <b>cifre significative</b>. Scrivere più cifre di quelle che lo strumento garantisce è un po' come fingere di essere più precisi di quanto si è.</p>
+  <div class="real"><b>Nella vita reale.</b> Se il righello arriva al millimetro, scrivere «12,3456 cm» non ha senso: 12,3 cm è già tutto quello che sai (tre cifre significative). Se la calcolatrice ti dà 7,853981634 per un'area misurata con un metro da sarta, ne tieni solo due o tre.</div>
+
+  <h3>Come si contano</h3>
+  <ul class="tight">
+    <li>Tutte le cifre <b>diverse da zero</b> sono significative: 4,27 ha 3 cifre.</li>
+    <li>Gli zeri <b>tra</b> cifre diverse da zero lo sono: 3,005 ha 4 cifre.</li>
+    <li>Gli zeri <b>a sinistra</b> (che servono solo a posizionare la virgola) non lo sono: 0,0046 ha 2 cifre.</li>
+    <li>Gli zeri <b>a destra dopo la virgola</b> lo sono: 2,50 ha 3 cifre (dice che sei arrivato ai centesimi).</li>
+    <li>Gli zeri finali di un intero senza virgola (1500) sono <b>ambigui</b>: per chiarire usa la notazione scientifica. 1,5 × 10<sup>3</sup> ha 2 cifre, 1,500 × 10<sup>3</sup> ne ha 4.</li>
+  </ul>
+  <p class="note">Il cambio di unità non cambia le cifre significative: 1,20 m = 120 cm è ambiguo come scrittura, mentre 1,20 m = 1,20 × 10<sup>2</sup> cm ne conserva 3.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Prova: conta le cifre significative</h3>
+    <p class="note" style="margin-top:0">Scrivi un numero e guarda quali cifre contano. Verde: significative. Grigio: zeri iniziali. Giallo sottolineato: zeri finali ambigui.</p>
+    <div class="ctrl"><label>Numero <input id="gIn" type="text" inputmode="decimal" value="0,00670" style="width:12em"></label></div>
+    <div class="chips" id="gChips"></div>
+    <div class="bigdigits" id="gDig" aria-live="polite"></div>
+    <div class="out" id="gOut"></div>
+    <p class="note" id="gNote"></p>
+  </div>
+
+  <h3>I criteri di arrotondamento</h3>
+  <p>Arrotondare significa riscrivere un numero con meno cifre. Si guarda la <b>prima cifra che si elimina</b> (cifra di controllo):</p>
+  <div class="formulas">
+    <div class="fbox"><small>Cifra di controllo &lt; 5</small><div class="formula" style="font-size:1.1rem">l'ultima cifra tenuta <b>non cambia</b><br>(per difetto)</div></div>
+    <div class="fbox"><small>Cifra di controllo ≥ 5</small><div class="formula" style="font-size:1.1rem">l'ultima cifra tenuta <b>aumenta di 1</b><br>(per eccesso)</div></div>
+  </div>
+  <ul class="tight">
+    <li>Si arrotonda una sola volta, dal numero originale: 2,3456 a 3 cifre → 2,35 (non 2,3|4|5|6 un passo alla volta).</li>
+    <li>Se tutte le cifre tenute sono 9, il riporto allunga il numero: 9,96 a 2 cifre → 10.</li>
+    <li>Gli zeri che servono solo a posizionare la virgola non si contano: 0,0346 a 2 cifre significative → 0,035, ma a 2 <i>decimali</i> → 0,03.</li>
+  </ul>
+  <p class="note">Alcuni libri e software arrotondano il 5 esatto al pari più vicino. Qui seguo la regola scolastica, che con 5 arrotonda sempre per eccesso.</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Prova: arrotonda un numero</h3>
+    <div class="ctrl">
+      <label>Numero <input id="rrIn" type="text" inputmode="decimal" value="0,0346" style="width:11em"></label>
+      <label>Arrotonda a
+        <select id="rrMode"><option value="sig">cifre significative</option><option value="dec">cifre decimali</option></select></label>
+      <label>Quante <input id="rrN" type="text" inputmode="numeric" value="2" style="width:4em"></label>
+    </div>
+    <div class="bigdigits" id="rrDig"></div>
+    <div class="out" id="rrOut"></div>
+    <p class="note" id="rrNote"></p>
+  </div>
+
+  <h3>Le cifre significative nei calcoli</h3>
+  <div class="formulas">
+    <div class="fbox"><small>Somma e differenza</small><div class="formula" style="font-size:1.05rem;text-align:left">il risultato ha tante <b>cifre decimali</b> quante ne ha il dato con meno decimali</div></div>
+    <div class="fbox"><small>Prodotto e quoziente</small><div class="formula" style="font-size:1.05rem;text-align:left">il risultato ha tante <b>cifre significative</b> quante ne ha il dato con meno cifre significative</div></div>
+  </div>
+  <p>In tutti e due i casi il risultato non può essere più preciso del dato <b>meno preciso</b>. Si fa il calcolo con tutte le cifre e si arrotonda solo alla fine.</p>
+  <div class="real"><b>Nella vita reale.</b> Sommi un tavolo lungo 1,2 m con un cordone di 0,356 m: il millimetro del secondo dato non serve, perché il primo è noto solo ai decimetri. Il risultato è 1,6 m, non 1,556 m.</div>
+  <p><b>Collegamento con l'incertezza:</b> ΔX si scrive con <b>una</b> cifra significativa e X<sub>m</sub> si arrotonda allo stesso decimale di ΔX. Per esempio 12,3456 ± 0,0347 diventa (12,35 ± 0,03).</p>
+
+  <div class="card">
+    <h3 style="margin-top:0">Prova: operazioni con le cifre significative</h3>
+    <div class="ctrl">
+      <label>Numero a <input id="oA" type="text" inputmode="decimal" value="2,5" style="width:8em"></label>
+      <label>Operazione <select id="oOp"><option value="*">× (prodotto)</option><option value="/">÷ (quoziente)</option><option value="+">+ (somma)</option><option value="-">− (differenza)</option></select></label>
+      <label>Numero b <input id="oB" type="text" inputmode="decimal" value="3,14" style="width:8em"></label>
+    </div>
+    <div class="out" id="oOut"></div>
+    <p class="note" id="oNote"></p>
+  </div>
+
+  <h3>Problemi di allenamento</h3>
+  <div class="ctrl"><button class="ghost hideAll" type="button">Nascondi tutte le soluzioni</button></div>
+
+  <div class="prob">
+    <h3>Problema C1 <span class="tag">base</span> <span class="tag">conteggio</span></h3>
+    <p>Quante cifre significative hanno: a) 0,00407 b) 12,50 c) 3,0 × 10<sup>3</sup> d) 0,0230 e) 100?</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>a) <b>3</b> (4, 0, 7: lo zero in mezzo conta, quelli iniziali no)</p>
+      <p>b) <b>4</b> (lo zero finale dopo la virgola conta)</p>
+      <p>c) <b>2</b> (nella notazione scientifica si contano le cifre di a: 3 e 0)</p>
+      <p>d) <b>3</b> (2, 3, 0: lo zero finale conta, quello iniziale no)</p>
+      <p>e) <b>ambiguo</b>: potrebbe essere 1, 2 o 3 cifre. Per chiarire si scrive 1 × 10<sup>2</sup>, 1,0 × 10<sup>2</sup> o 1,00 × 10<sup>2</sup>.</p>
+    </div></details>
+  </div>
+
+  <div class="prob">
+    <h3>Problema C2 <span class="tag">base</span> <span class="tag">arrotondamento</span></h3>
+    <p>Arrotonda 0,0346: a) a 2 cifre significative; b) a 2 cifre decimali.</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>a) Le due cifre significative sono 3 e 4; la cifra di controllo è 6 (≥ 5), quindi 4 → 5: <span class="final">0,035</span></p>
+      <p>b) Si tengono 0,03; la cifra di controllo è 4 (&lt; 5), quindi resta: <span class="final">0,03</span></p>
+    </div></details>
+  </div>
+
+  <div class="prob">
+    <h3>Problema C3 <span class="tag med">medio</span> <span class="tag">arrotondamento</span></h3>
+    <p>Arrotonda a 2 cifre significative: a) 2,350 b) 9,96 c) 12 345.</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>a) cifra di controllo 5 → per eccesso: <span class="final">2,4</span></p>
+      <p>b) 9,9 con controllo 6 → il riporto dà <span class="final">10</span> (due cifre significative: 1 e 0)</p>
+      <p>c) 12 con controllo 3 → resta 12, ma gli ordini di grandezza vanno rispettati: <span class="final">12 000</span>, meglio scritto 1,2 × 10<sup>4</sup></p>
+    </div></details>
+  </div>
+
+  <div class="prob">
+    <h3>Problema C4 <span class="tag med">medio</span> <span class="tag">somma</span></h3>
+    <p>Calcola 12,1 + 0,356 + 4,25 con il corretto numero di cifre.</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>Somma esatta: 12,1 + 0,356 + 4,25 = 16,706</p>
+      <p>Il dato con meno decimali è 12,1 (1 decimale), quindi si arrotonda al decimale: la cifra di controllo è 0, quindi <span class="final">16,7</span></p>
+    </div></details>
+  </div>
+
+  <div class="prob">
+    <h3>Problema C5 <span class="tag med">medio</span> <span class="tag">prodotto</span></h3>
+    <p>Un rettangolo ha lati 2,5 m e 3,2 m. Calcola l'area con le cifre corrette.</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>2,5 × 3,2 = 8,00 m². Entrambi i dati hanno 2 cifre significative: il risultato deve averne 2.</p>
+      <p><span class="final">A = 8,0 m²</span> (lo zero finale va scritto perché è significativo)</p>
+    </div></details>
+  </div>
+
+  <div class="prob">
+    <h3>Problema C6 <span class="tag med">medio</span> <span class="tag">quoziente + densità</span></h3>
+    <p>Un oggetto ha massa 45,3 g e volume 12 cm³. Calcola la densità con le cifre corrette.</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>45,3 / 12 = 3,775. La massa ha 3 cifre, il volume ne ha 2: il risultato ne ha 2.</p>
+      <p>Cifre 3 e 7, cifra di controllo 7 (≥ 5): <span class="final">d = 3,8 g/cm³</span></p>
+    </div></details>
+  </div>
+
+  <div class="prob">
+    <h3>Problema C7 <span class="tag hard">sfida</span> <span class="tag">scrivere una misura</span></h3>
+    <p>Una lunghezza è stata calcolata come L = 12,3456 m con incertezza ΔX = 0,0347 m. Scrivi la misura nella forma corretta (X<sub>m</sub> ± ΔX) udm.</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>ΔX con una sola cifra significativa: 0,0347 → <b>0,03</b> (cifra di controllo 4).</p>
+      <p>X<sub>m</sub> con lo stesso numero di decimali (2): 12,3456 → 12,34|56, controllo 5 → <b>12,35</b>.</p>
+      <p><span class="final">L = (12,35 ± 0,03) m</span></p>
+    </div></details>
+  </div>
+
+  <div class="prob">
+    <h3>Problema C8 <span class="tag hard">sfida</span> <span class="tag">scrivere una misura</span></h3>
+    <p>Correggi la scrittura t = (3,4567 ± 0,0841) s.</p>
+    <details><summary>Mostra la soluzione</summary><div class="sol">
+      <p>ΔX: 0,0841 → una cifra significativa → <b>0,08</b> (controllo 4).</p>
+      <p>X<sub>m</sub>: 2 decimali → 3,45|67, controllo 6 → <b>3,46</b>.</p>
+      <p><span class="final">t = (3,46 ± 0,08) s</span></p>
+    </div></details>
+  </div>
+</section>
+
+<footer>
+  <p><b>Fonti consultate</b> (definizioni di sensibilità, incertezza su misura singola, semidispersione ed errore relativo):</p>
+  <ul class="tight">
+    <li><a href="https://stem.elearning.unipd.it/mod/resource/view.php?id=422546" target="_blank" rel="noopener">Università di Padova: dispense di Fisica, strumenti e incertezza</a></li>
+    <li><a href="https://www.docenti.unina.it/webdocenti-be/allegati/materiale-didattico/34534550" target="_blank" rel="noopener">Università di Napoli Federico II: teoria degli errori</a></li>
+    <li><a href="https://www.skuola.net/documenti/appunti-incertezza-spiegazione-46667" target="_blank" rel="noopener">Skuola.net: appunti sull'incertezza</a></li>
+    <li><a href="https://www.skuola.net/documenti/appunti-ordine-grandezza-55271" target="_blank" rel="noopener">Skuola.net: ordine di grandezza</a> e <a href="https://sapere.virgilio.it/scuola/medie/matematica-algebra/le-potenze/potenze-di-10-notazione-scientifica-come-si-calcolano" target="_blank" rel="noopener">Sapere.it: potenze di 10 e notazione scientifica</a></li>
+    <li><a href="https://elearning.uniroma1.it/mod/resource/view.php?id=497761" target="_blank" rel="noopener">Sapienza: approssimazioni di calcolo e cifre significative</a>, <a href="https://www.skuola.net/documenti/appunti-cifre-significative-spiegazione-46642" target="_blank" rel="noopener">Skuola.net: cifre significative</a> e <a href="https://www.skuola.net/documenti/appunti-criteri-arrotondamento-55510" target="_blank" rel="noopener">criteri di arrotondamento</a></li>
+  </ul>
+  <p>Le convenzioni (per esempio ΔX = sensibilità oppure metà sensibilità, o il limite tra 10<sup>n</sup> e 10<sup>n+1</sup> nell'ordine di grandezza) cambiano da libro a libro: segui quella del tuo insegnante. I valori di densità sono indicativi.</p>
+</footer>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const nf=(x,d)=>Number(x).toFixed(d).replace('.',',');
+const g=x=>String(parseFloat(Number(x).toPrecision(4))).replace('.',',');
+const decOf=n=>{const s=String(parseFloat(Number(n).toPrecision(12)));const i=s.indexOf('.');return i<0?0:s.length-i-1};
+const parse=v=>parseFloat(String(v).replace(',','.'));
+const INK='#14213D',RUL='#F4B942',ERR='#C23B54',TEAL='#1F7A8C';
+
+/* ---------- 1. righello ---------- */
+function drawRuler(){
+  const s=+$('#rSens').value, half=$('#rConv').value==='half', L=+$('#rLen').value;
+  const D=half?s/2:s, r=Math.round(L/s)*s, X0=30, PX=66;
+  const dd=Math.max(decOf(s),decOf(D));
+  let h='';
+  h+=`<rect x="${X0-12}" y="100" width="${10*PX+24}" height="56" rx="3" fill="${RUL}" stroke="${INK}" stroke-width="2"/>`;
+  const n=Math.round(10/s);
+  for(let i=0;i<=n;i++){
+    const v=i*s, x=X0+v*PX, major=Math.abs(v-Math.round(v))<1e-6;
+    h+=`<line x1="${x}" y1="100" x2="${x}" y2="${100+(major?26:14)}" stroke="${INK}" stroke-width="${major?1.8:1}"/>`;
+    if(major) h+=`<text x="${x}" y="147" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="14" font-weight="600" fill="${INK}">${Math.round(v)}</text>`;
+  }
+  const xr=X0+(r-D)*PX, wr=Math.max(2*D*PX,2), xl=X0+L*PX;
+  h+=`<rect x="${xr}" y="24" width="${wr}" height="132" fill="${ERR}" opacity=".16"/>`;
+  const tip=Math.min(22,L*PX*.5), bodyW=L*PX-tip;
+  h+=`<rect x="${X0}" y="40" width="${bodyW}" height="34" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+  h+=`<polygon points="${X0+bodyW},40 ${xl},57 ${X0+bodyW},74" fill="#F2D6B0" stroke="${INK}" stroke-width="2"/>`;
+  h+=`<rect x="${xr}" y="82" width="${wr}" height="10" fill="${ERR}"/>`;
+  h+=`<line x1="${xl}" y1="22" x2="${xl}" y2="156" stroke="${INK}" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  h+=`<text x="${Math.min(xl+6,600)}" y="18" font-family="Bricolage Grotesque,sans-serif" font-size="13" font-weight="600" fill="${INK}">valore vero</text>`;
+  h+=`<text x="${xr+wr/2}" y="168" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="13" font-weight="600" fill="${ERR}">banda di incertezza</text>`;
+  $('#rSvg').innerHTML=h;
+  const er=r>0?D/r*100:NaN;
+  $('#rOut').innerHTML=`L = (${nf(r,dd)} ± <em>${nf(D,dd)}</em>) cm &nbsp;·&nbsp; e<sub>r</sub> ≈ ${isFinite(er)?g(er)+'%':'—'}`;
+  $('#rNote').textContent=`Lo strumento legge ${nf(r,decOf(s))} cm. Con sensibilità ${g(s)} cm la banda rossa va da ${nf(r-D,dd)} a ${nf(r+D,dd)} cm e contiene il valore vero. Più la sensibilità è piccola, più la banda si stringe.`;
+}
+['#rLen','#rSens','#rConv'].forEach(i=>$(i).addEventListener('input',drawRuler));
+
+/* ---------- 2. misure ripetute ---------- */
+const M0=['2,31','2,36','2,28','2,33','2,32'];
+let M=M0.slice();
+function buildList(){
+  $('#mList').innerHTML=M.map((v,i)=>`<label>x<sub>${i+1}</sub> (s)<input type="text" inputmode="decimal" value="${v}" data-i="${i}"></label>`).join('');
+  $('#mList').querySelectorAll('input').forEach(el=>el.addEventListener('input',e=>{M[+e.target.dataset.i]=e.target.value;calcM()}));
+  calcM();
+}
+function calcM(){
+  const vals=M.map(parse).filter(v=>isFinite(v));
+  const sens=+$('#mSens').value;
+  if(!vals.length){$('#mOut').textContent='Inserisci almeno una misura.';$('#mSvg').innerHTML='';$('#mStats').innerHTML='';$('#mNote').textContent='';return}
+  const n=vals.length, mean=vals.reduce((a,b)=>a+b,0)/n, mx=Math.max(...vals), mn=Math.min(...vals), semi=(mx-mn)/2;
+  const useSemi=n>=2&&semi>=sens-1e-12, D=useSemi?semi:sens;
+  const dec=Math.max(0,-Math.floor(Math.log10(D)+1e-12)), p=Math.pow(10,dec), Dr=Math.round(D*p+1e-9)/p;
+  const lo=Math.min(mn,mean-D), hi=Math.max(mx,mean+D), span=(hi-lo)||1, a=lo-span*.15, b=hi+span*.15;
+  const X=v=>30+(v-a)/(b-a)*660;
+  let h=`<line x1="30" y1="78" x2="690" y2="78" stroke="${INK}" stroke-width="2"/>`;
+  h+=`<rect x="${X(mean-D)}" y="30" width="${Math.max(X(mean+D)-X(mean-D),2)}" height="70" fill="${ERR}" opacity=".16"/>`;
+  h+=`<line x1="${X(mean)}" y1="24" x2="${X(mean)}" y2="104" stroke="${TEAL}" stroke-width="2.5"/>`;
+  const seen={};
+  vals.forEach(v=>{const k=v.toFixed(6);seen[k]=(seen[k]||0)+1;h+=`<circle cx="${X(v)}" cy="${78-(seen[k]-1)*14-1}" r="6" fill="${INK}"/>`});
+  h+=`<text x="${X(mean)}" y="18" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="13" font-weight="600" fill="${TEAL}">X_m = ${g(mean)}</text>`.replace('X_m','Xm');
+  h+=`<text x="${X(mean-D)}" y="120" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="12" fill="${ERR}">${g(mean-D)}</text>`;
+  h+=`<text x="${X(mean+D)}" y="120" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="12" fill="${ERR}">${g(mean+D)}</text>`;
+  $('#mSvg').innerHTML=h;
+  $('#mStats').innerHTML=`<div>Media X<sub>m</sub><b>${g(mean)} s</b></div><div>Massimo<b>${g(mx)} s</b></div><div>Minimo<b>${g(mn)} s</b></div><div>Semidispersione<b>${n>1?g(semi)+' s':'—'}</b></div><div>Sensibilità<b>${g(sens)} s</b></div>`;
+  $('#mOut').innerHTML=`T = (${nf(mean,dec)} ± <em>${nf(Dr,dec)}</em>) s &nbsp;·&nbsp; e<sub>r</sub> ≈ ${g(Dr/mean*100)}%`;
+  $('#mNote').textContent=n<2?'Con una sola misura l\'incertezza è la sensibilità dello strumento.':useSemi?'ΔX è la semidispersione (massimo meno minimo, diviso 2), perché è maggiore della sensibilità.':'La semidispersione è più piccola della sensibilità: si usa la sensibilità come ΔX.';
+}
+$('#mSens').addEventListener('input',calcM);
+$('#mAdd').addEventListener('click',()=>{if(M.length<10){M.push(M[M.length-1]||'2,30');buildList()}});
+$('#mDel').addEventListener('click',()=>{if(M.length>1){M.pop();buildList()}});
+$('#mReset').addEventListener('click',()=>{M=M0.slice();$('#mSens').value='0.01';buildList()});
+
+/* ---------- 3. calcolatrice ---------- */
+function calcC(){
+  const mode=document.querySelector('input[name=mode]:checked').value;
+  const f={er:$('#cEr'),dx:$('#cDx'),xm:$('#cXm')};
+  Object.entries(f).forEach(([k,el])=>{el.readOnly=(k===mode)});
+  const xm=parse(f.xm.value), dx=parse(f.dx.value), er=parse(f.er.value);
+  let line='',pct=NaN;
+  if(mode==='er'){
+    if(xm>0&&isFinite(dx)){const r=dx/xm;pct=r*100;f.er.value=g(pct);line=`e<sub>r</sub> = ΔX / X<sub>m</sub> = ${g(dx)} / ${g(xm)} = ${g(r)} = <em>${g(pct)}%</em>`}
+  }else if(mode==='dx'){
+    if(isFinite(xm)&&isFinite(er)){const r=er/100;pct=er;f.dx.value=g(r*xm);line=`ΔX = e<sub>r</sub> · X<sub>m</sub> = ${g(r)} · ${g(xm)} = <em>${g(r*xm)}</em>`}
+  }else{
+    if(er>0&&isFinite(dx)){const r=er/100;pct=er;f.xm.value=g(dx/r);line=`X<sub>m</sub> = ΔX / e<sub>r</sub> = ${g(dx)} / ${g(r)} = <em>${g(dx/r)}</em>`}
+  }
+  $('#cOut').innerHTML=line||'Compila i due campi bianchi con numeri validi.';
+  $('#cNote').textContent=isFinite(pct)?`Nelle formule e_r è decimale: ${g(pct)}% = ${g(pct/100)}.`.replace('e_r','er'):'';
+  $('#cBar').style.width=isFinite(pct)?Math.min(Math.abs(pct),100)+'%':'0%';
+}
+['#cXm','#cDx','#cEr'].forEach(i=>$(i).addEventListener('input',calcC));
+document.querySelectorAll('input[name=mode]').forEach(e=>e.addEventListener('change',calcC));
+
+/* ---------- confronto ---------- */
+const CMP=[
+ ['Bilancia da cucina (1 g): lievito da 20 g',1,20,'g'],
+ ['Bilancia da cucina (1 g): farina da 500 g',1,500,'g'],
+ ['Righello (1 cm d\'errore): gomma di 4 cm',1,4,'cm'],
+ ['Righello (1 cm d\'errore): altezza di una persona, 175 cm',1,175,'cm'],
+ ['Cronometro (0,1 s): una gara da 12,4 s',0.1,12.4,'s']
+];
+$('#cmp tbody').innerHTML=CMP.map(([t,d,x,u])=>{const e=d/x*100;
+  return `<tr><td>${t}</td><td><b>${g(e)}%</b></td><td class="bar"><div class="track" aria-hidden="true"><i style="width:${Math.min(e,100)}%"></i></div></td></tr>`}).join('');
+
+/* ---------- soluzioni ---------- */
+
+
+/* ================= NUOVE SEZIONI ================= */
+const sup=n=>String(n).replace(/-/g,'−');
+const plain=x=>{let s=Number(x).toFixed(10);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return s};
+const commaStr=s=>s.replace('.',',');
+
+/* ---------- 1a. prefissi ---------- */
+const PRE=[['T','tera',12],['G','giga',9],['M','mega',6],['k','kilo',3],['h','etto',2],['da','deca',1],['','unità',0],['d','deci',-1],['c','centi',-2],['m','milli',-3],['µ','micro',-6],['n','nano',-9],['p','pico',-12]];
+$('#uFrom').innerHTML=$('#uTo').innerHTML=PRE.map((p,i)=>`<option value="${i}">${p[0]||'(nessuno)'} – ${p[1]}</option>`).join('');
+$('#uFrom').value=PRE.findIndex(p=>p[0]==='');$('#uTo').value=PRE.findIndex(p=>p[0]==='c');
+$('#uVal').value='2,4';$('#uPow').value='2';$('#uUnit').value='m';
+function calcU(){
+  const v=parse($('#uVal').value), a=PRE[+$('#uFrom').value], b=PRE[+$('#uTo').value], u=$('#uUnit').value, p=+$('#uPow').value;
+  const ex=(a[2]-b[2])*p, pw=p===2?'²':p===3?'³':'';
+  const from=a[0]+u+pw, to=b[0]+u+pw;
+  $('#ladder').innerHTML=PRE.map((q,i)=>`<div class="${i==+$('#uFrom').value?'from':''} ${i==+$('#uTo').value?'to':''}"><b>${q[0]||'—'}</b>${q[1]}<br>10<sup>${sup(q[2])}</sup></div>`).join('');
+  if(!isFinite(v)){$('#uOut').textContent='Inserisci un numero valido.';$('#uNote').textContent='';return}
+  const r=v*Math.pow(10,ex);
+  const rs=Math.abs(r)>=1e-6&&Math.abs(r)<1e15?commaStr(plain(r)):null;
+  const [m,e]=r===0?[0,0]:Number(r).toExponential().split('e');
+  $('#uOut').innerHTML=`${g(v)} ${from} = <em>${rs??(commaStr(m)+' × 10'+supUni(parseInt(e)))}</em> ${to}`;
+  $('#uNote').innerHTML=`Fattore: 1 ${from} = 10<sup>${sup(ex)}</sup> ${to}. In notazione scientifica: ${commaStr(String(m))} × 10<sup>${sup(parseInt(e))}</sup> ${to}.`+(u==='g'?' Ricorda che l\'unità SI della massa è il kg (1 g = 10<sup>−3</sup> kg).':u==='L'?' Il litro non è un\'unità SI: 1 L = 10<sup>−3</sup> m³.':'');
+}
+['#uVal','#uFrom','#uTo','#uUnit','#uPow'].forEach(i=>$(i).addEventListener('input',calcU));
+
+/* ---------- 1b. notazione scientifica + ODG ---------- */
+const EX=[['Spessore di un capello (≈)','7e-5','m'],['Diametro di un atomo (≈)','1e-10','m'],['Distanza Terra–Luna (≈)','384000000','m'],['Massa della Terra (≈)','5,97e24','kg'],['Velocità della luce (≈)','300000000','m/s']];
+$('#sChips').innerHTML=EX.map((e,i)=>`<button type="button" class="ghost chip" data-i="${i}">${e[0]}</button>`).join('');
+$('#sChips').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{$('#sIn').value=EX[+b.dataset.i][1];calcS()}));
+function calcS(){
+  const x=parse($('#sIn').value);
+  if(!isFinite(x)||x===0){$('#sOut').textContent='Inserisci un numero diverso da zero.';$('#sNote').textContent='';$('#sSvg').innerHTML='';return}
+  const [ms,es]=Math.abs(x).toExponential().split('e'), n=parseInt(es), a=parseFloat(ms), odg=a<5?n:n+1;
+  const sgn=x<0?'−':'';
+  $('#sOut').innerHTML=`${$('#sIn').value.trim()} = ${sgn}<em>${commaStr(ms)} × 10<sup>${sup(n)}</sup></em><br>Ordine di grandezza: <em>10<sup>${sup(odg)}</sup></em>`;
+  $('#sNote').textContent=`La virgola si sposta di ${Math.abs(n)} post${Math.abs(n)===1?'o':'i'} verso ${n>=0?'sinistra':'destra'} → esponente ${n>=0?'+':'−'}${Math.abs(n)}. Il coefficiente a = ${commaStr(ms)} è ${a<5?'minore di 5, quindi l\'ordine di grandezza è 10^'+n:'maggiore o uguale a 5, quindi si passa alla potenza successiva, 10^'+(n+1)}.`.replace(/10\^(-?\d+)/g,(m,k)=>'10'+supUni(k));
+  const lo=-12,hi=26,X=e=>30+(e-lo)/(hi-lo)*660, lg=Math.log10(Math.abs(x));
+  let h=`<line x1="30" y1="46" x2="690" y2="46" stroke="${INK}" stroke-width="2"/>`;
+  for(let e=-12;e<=24;e+=4){h+=`<line x1="${X(e)}" y1="40" x2="${X(e)}" y2="52" stroke="${INK}"/><text x="${X(e)}" y="70" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="12" fill="${INK}">10${supUni(e)}</text>`}
+  h+=`<circle cx="${X(odg)}" cy="46" r="9" fill="none" stroke="${ERR}" stroke-width="2"/>`;
+  h+=`<circle cx="${X(lg)}" cy="46" r="5" fill="${ERR}"/>`;
+  $('#sSvg').innerHTML=h;
+}
+const UN={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+function supUni(k){return String(k).split('').map(c=>UN[c]||c).join('')}
+$('#sIn').addEventListener('input',calcS);
+
+/* ---------- 1c. densità ---------- */
+function calcD(){
+  const mode=document.querySelector('input[name=dmode]:checked').value;
+  const f={m:$('#dM'),v:$('#dV'),d:$('#dD')};
+  Object.entries(f).forEach(([k,el])=>el.readOnly=(k===mode));
+  const m=parse(f.m.value),v=parse(f.v.value),d=parse(f.d.value);
+  let line='',dd=NaN;
+  if(mode==='d'){if(v>0&&isFinite(m)){dd=m/v;f.d.value=g(dd);line=`d = m / V = ${g(m)} / ${g(v)} = <em>${g(dd)} g/cm³</em>`}}
+  else if(mode==='m'){if(isFinite(d)&&isFinite(v)){dd=d;f.m.value=g(d*v);line=`m = d · V = ${g(d)} · ${g(v)} = <em>${g(d*v)} g</em>`}}
+  else{if(d>0&&isFinite(m)){dd=d;f.v.value=g(m/d);line=`V = m / d = ${g(m)} / ${g(d)} = <em>${g(m/d)} cm³</em>`}}
+  $('#dOut').innerHTML=line||'Compila i due campi bianchi con numeri validi.';
+  $('#dNote').innerHTML=isFinite(dd)?`In unità SI: ${g(dd)} g/cm³ = ${g(dd*1000)} kg/m³. ${dd<1?'È meno denso dell\'acqua: galleggia.':dd>1?'È più denso dell\'acqua: affonda.':'Ha la stessa densità dell\'acqua.'}`:'';
+}
+['#dM','#dV','#dD'].forEach(i=>$(i).addEventListener('input',calcD));
+document.querySelectorAll('input[name=dmode]').forEach(e=>e.addEventListener('change',calcD));
+
+const MAT=[['Sughero',0.24],['Legno di pino',0.5],['Ghiaccio',0.92],['Alluminio',2.70],['Ferro',7.87],['Rame',8.96],['Piombo',11.3],['Oro',19.3]];
+$('#fMat').innerHTML=MAT.map((m,i)=>`<option value="${i}">${m[0]}</option>`).join('');
+$('#fMat').value=2;
+function drawF(){
+  const [nm,d]=MAT[+$('#fMat').value], H=60, W=90, water=95;
+  let h=`<rect x="60" y="${water}" width="280" height="100" fill="#8EC7D2" opacity=".55"/>`;
+  h+=`<path d="M60 40 V196 H340 V40" fill="none" stroke="${INK}" stroke-width="3"/>`;
+  h+=`<line x1="60" y1="${water}" x2="340" y2="${water}" stroke="${TEAL}" stroke-width="2" stroke-dasharray="6 4"/>`;
+  let y;
+  if(d<1){y=water-H*(1-d)}else{y=196-H-2}
+  h+=`<rect x="155" y="${y}" width="${W}" height="${H}" fill="${RUL}" stroke="${INK}" stroke-width="2.5"/>`;
+  h+=`<text x="200" y="${y+H/2+5}" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="14" fill="${INK}">${g(d)}</text>`;
+  $('#fSvg').innerHTML=h;
+  $('#fOut').innerHTML=`${nm}: d ≈ ${g(d)} g/cm³ (${g(d*1000)} kg/m³) → <em>${d<1?'galleggia':'affonda'}</em>`;
+}
+$('#fMat').addEventListener('input',drawF);
+
+/* ---------- 5a. conteggio cifre significative ---------- */
+function sigInfo(str){
+  const s=String(str).trim().replace(',','.');
+  const m=s.match(/^([+-]?)(\d*\.?\d*)(?:[eE]([+-]?\d+))?$/);
+  if(!m||!/\d/.test(m[2]))return null;
+  const mant=m[2], hasPoint=mant.includes('.'), digs=mant.replace('.','');
+  const f=digs.search(/[1-9]/);
+  if(f<0)return {zero:true,mant};
+  const trail=(digs.match(/0*$/)||[''])[0].length;
+  const amb=!hasPoint&&trail>0;
+  const total=digs.length-f;
+  return {mant,hasPoint,f,total,amb,min:amb?total-trail:total,max:total,trail};
+}
+const GEX=['0,00670','3,005','2,50','1500','1,500e3','0,0046','120'];
+$('#gChips').innerHTML=GEX.map(v=>`<button type="button" class="ghost chip">${v}</button>`).join('');
+$('#gChips').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{$('#gIn').value=b.textContent;calcG()}));
+function calcG(){
+  const raw=$('#gIn').value, info=sigInfo(raw);
+  if(!info){$('#gDig').textContent='';$('#gOut').textContent='Scrivi un numero valido.';$('#gNote').textContent='';return}
+  if(info.zero){$('#gDig').textContent=info.mant;$('#gOut').textContent='Lo zero da solo è un caso particolare.';$('#gNote').textContent='';return}
+  const t=raw.trim().replace(/^[+-]/,''), em=t.match(/^[\d.,]*/)[0], rest=t.slice(em.length);
+  let idx=0,h='';
+  for(const c of em){
+    if(c==='.'||c===','){h+=c;continue}
+    const sigStart=idx>=info.f, ambZone=info.amb&&idx>=info.f+info.min;
+    h+=`<span class="${!sigStart?'d-lead':ambZone?'d-amb':'d-sig'}">${c}</span>`;idx++;
+  }
+  $('#gDig').innerHTML=h+(rest?`<span style="color:var(--ink2)">${rest}</span>`:'');
+  if(info.amb){
+    $('#gOut').innerHTML=`<em>da ${info.min} a ${info.max}</em> cifre significative (ambiguo)`;
+    $('#gNote').textContent='Gli zeri finali di un numero intero non si capisce se sono misurati. Scrivi in notazione scientifica: per esempio 1,5e3 ha 2 cifre, 1,500e3 ne ha 4.';
+  }else{
+    $('#gOut').innerHTML=`<em>${info.total}</em> cifre significative`;
+    $('#gNote').textContent=info.f>0?'Gli zeri a sinistra servono solo a posizionare la virgola, quindi non contano.':'';
+  }
+}
+$('#gIn').addEventListener('input',calcG);
+
+/* ---------- 5b. arrotondamento (stringhe, senza errori di float) ---------- */
+function roundStr(str,mode,n){
+  const s=String(str).trim().replace(',','.');
+  const m=s.match(/^([+-]?)(\d*)\.?(\d*)$/);
+  if(!m||(m[2]+m[3])==='')return null;
+  const sign=m[1]==='-'?'-':'';
+  const I=m[2]||'0', F=m[3], all=I+F;
+  let pIdx=I.length;
+  const f=all.search(/[1-9]/);
+  if(f<0)return {res:'0',ctrl:null,up:false,keepEnd:1,all,nothing:false};
+  const keepEnd=mode==='sig'?f+n:pIdx+n;
+  if(keepEnd>=all.length)return {res:sign+(F?I+'.'+F:I),ctrl:null,up:false,keepEnd:all.length,all,nothing:true};
+  const ctrl=all[keepEnd], up=ctrl>='5';
+  let kept=all.slice(0,keepEnd).split('').map(Number);
+  if(up){let i=kept.length-1;while(i>=0){if(kept[i]===9){kept[i]=0;i--}else{kept[i]++;break}}if(i<0){kept.unshift(1);pIdx++}}
+  let digits=kept.join('');
+  if(mode==='sig'){const f2=digits.search(/[1-9]/);const want=f2+n;if(digits.length>want)digits=digits.slice(0,want)}
+  if(digits.length<pIdx)digits+='0'.repeat(pIdx-digits.length);
+  let ip=digits.slice(0,pIdx).replace(/^0+(?=\d)/,''), fp=digits.slice(pIdx);
+  if(ip==='')ip='0';
+  return {res:sign+ip+(fp?'.'+fp:''),ctrl,up,keepEnd,all,nothing:false};
+}
+function calcR(){
+  const raw=$('#rrIn').value, mode=$('#rrMode').value, n=parseInt($('#rrN').value);
+  if(!isFinite(n)||n<(mode==='sig'?1:0)||n>15){$('#rrOut').textContent='Scegli un numero di cifre valido.';$('#rrDig').textContent='';$('#rrNote').textContent='';return}
+  const r=roundStr(raw,mode,n);
+  if(!r){$('#rrOut').textContent='Scrivi un numero decimale valido (senza notazione scientifica).';$('#rrDig').textContent='';$('#rrNote').textContent='';return}
+  $('#rrOut').innerHTML=`${raw.trim()} → <em>${commaStr(r.res)}</em>`;
+  const t=raw.trim().replace(/^[+-]/,'');
+  if(r.nothing||r.ctrl===null){$('#rrDig').textContent=t;$('#rrNote').textContent=r.nothing?'Il numero ha già meno cifre di quelle richieste: non c\'è niente da arrotondare.':'';return}
+  let idx=0,h='';
+  for(const c of t){
+    if(c==='.'||c===','){h+=c;continue}
+    const cls=idx<r.keepEnd?'d-keep':idx===r.keepEnd?'d-ctrl':'d-drop';
+    h+=`<span class="${cls}">${c}</span>`;idx++;
+  }
+  $('#rrDig').innerHTML=h;
+  $('#rrNote').innerHTML=`La cifra di controllo è <b>${r.ctrl}</b> (in rosso): ${r.up?'è ≥ 5, quindi l\'ultima cifra tenuta aumenta di 1 (per eccesso)':'è &lt; 5, quindi le cifre tenute non cambiano (per difetto)'}. Le cifre in grigio vengono eliminate.`;
+}
+['#rrIn','#rrMode','#rrN'].forEach(i=>$(i).addEventListener('input',calcR));
+
+/* ---------- 5c. operazioni ---------- */
+function decCount(s){const t=String(s).trim().replace(',','.');const i=t.indexOf('.');return i<0?0:t.length-i-1}
+function calcO(){
+  const a=parse($('#oA').value), b=parse($('#oB').value), op=$('#oOp').value;
+  const ia=sigInfo($('#oA').value), ib=sigInfo($('#oB').value);
+  if(!isFinite(a)||!isFinite(b)||!ia||!ib||ia.zero||ib.zero){$('#oOut').textContent='Scrivi due numeri validi e diversi da zero.';$('#oNote').textContent='';return}
+  if(op==='/'&&b===0){$('#oOut').textContent='Non si può dividere per zero.';$('#oNote').textContent='';return}
+  const raw=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:a/b, rawS=plain(raw);
+  const sa=ia.min, sb=ib.min, da=decCount($('#oA').value), db=decCount($('#oB').value);
+  let res,why;
+  if(op==='+'||op==='-'){
+    const nd=Math.min(da,db), r=roundStr(rawS,'dec',nd);
+    res=r?r.res:rawS;
+    why=`a ha ${da} decimal${da===1?'e':'i'}, b ne ha ${db}: il risultato si arrotonda a <b>${nd}</b> decimal${nd===1?'e':'i'} (quelli del dato meno preciso).`;
+  }else{
+    const ns=Math.min(sa,sb), r=roundStr(rawS,'sig',ns);
+    res=r?r.res:rawS;
+    why=`a ha ${sa} cifre significative, b ne ha ${sb}: il risultato si arrotonda a <b>${ns}</b> cifre significative.`;
+  }
+  if(op==='+'||op==='-'){const nd=Math.min(da,db);let [i,f='']=res.split('.');if(f.length<nd)f+='0'.repeat(nd-f.length);res=f?i+'.'+f:i}
+  else{const ns=Math.min(sa,sb),inf=sigInfo(res);if(inf&&!inf.zero&&!inf.amb&&inf.total<ns){res+=(res.includes('.')?'':'.')+'0'.repeat(ns-inf.total)}}
+  const sym={'+':'+','-':'−','*':'×','/':'÷'}[op];
+  $('#oOut').innerHTML=`${$('#oA').value.trim()} ${sym} ${$('#oB').value.trim()} = ${commaStr(rawS)} → <em>${commaStr(res)}</em>`;
+  $('#oNote').innerHTML=`Calcolo esatto: ${commaStr(rawS)}. ${why}${(ia.amb||ib.amb)?' Gli zeri finali dei numeri interi sono stati considerati non significativi.':''}`;
+}
+['#oA','#oB','#oOp'].forEach(i=>$(i).addEventListener('input',calcO));
+
+/* ---------- pulsanti soluzioni (tutte le copie) ---------- */
+document.querySelectorAll('.hideAll').forEach(b=>b.addEventListener('click',()=>document.querySelectorAll('details').forEach(d=>d.open=false)));
+
+calcU();calcS();calcD();drawF();calcG();calcR();calcO();
+
+drawRuler();buildList();calcC();
+</script>
+</body>
+</html>
