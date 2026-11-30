@@ -47,10 +47,13 @@ section{padding-top:56px}
 .anat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:.85rem;margin-top:6px}
 .anat div{border-top:3px solid var(--ruler);padding-top:4px;line-height:1.3}
 .anat b{font-family:var(--head);display:block}
-.ctrl{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:end;margin:10px 0}
+.ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 16px;align-items:end;margin:10px 0}
+.ctrl select,.ctrl input[type=text],.fields input{width:100%;min-height:42px}
+.ctrl button{min-height:42px}
+.ctrl>button.hideAll{justify-self:start}
 label{font:600 .85rem var(--head);display:flex;flex-direction:column;gap:3px}
 select,input[type=text]{font:1rem var(--body);padding:6px 8px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);min-width:0}
-input[type=range]{width:min(100%,360px);accent-color:var(--teal)}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:32px}
 button{font:600 .9rem var(--head);padding:7px 14px;border:1.5px solid var(--ink);border-radius:4px;background:var(--ink);color:#fff;cursor:pointer}
 button.ghost{background:#fff;color:var(--ink)}
 button:hover{background:var(--teal);border-color:var(--teal);color:#fff}
@@ -58,8 +61,9 @@ svg{display:block;width:100%;height:auto}
 .out{font:600 1.2rem var(--head);margin:8px 0 2px}
 .out em{font-style:normal;color:var(--err)}
 .note{font-size:.9rem;color:var(--ink2)}
-.mlist{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
-.mlist input{width:5.2em;text-align:center}
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px 10px}
+.mlist label{white-space:nowrap}
+.mlist input{width:100%;text-align:center;min-height:42px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
 .stats div{background:var(--tealbg);padding:6px 10px;border-radius:4px;font-size:.9rem}
 .stats b{display:block;font:600 1.05rem var(--head)}
@@ -80,7 +84,7 @@ td.bar{width:34%}
 .tag{font:600 .75rem var(--head);padding:2px 9px;border-radius:99px;background:var(--tealbg);color:var(--teal)}
 .tag.med{background:#FCEFCB;color:#7A5300}.tag.hard{background:var(--errbg);color:#8F2438}
 details{margin-top:10px}
-summary{cursor:pointer;font:600 .9rem var(--head);color:var(--teal);width:max-content}
+summary{cursor:pointer;padding:6px 0;font:600 .9rem var(--head);color:var(--teal);width:max-content}
 .sol{border-top:2px dashed var(--rule);margin-top:8px;padding-top:6px}
 .sol .final{font:600 1.05rem var(--head);background:var(--errbg);padding:6px 10px;border-radius:4px;display:inline-block}
 ul.tight{padding-left:1.2em;margin:.4em 0}
@@ -89,15 +93,22 @@ footer{margin-top:60px;font-size:.9rem;color:var(--ink2);border-top:1px solid va
 
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
 .chip{font-size:.8rem;padding:4px 10px;border-radius:99px}
-.ladder{display:flex;gap:4px;overflow-x:auto;margin:10px 0;padding-bottom:4px}
-.ladder div{flex:1 0 auto;min-width:62px;text-align:center;border:1.5px solid var(--ink);border-radius:4px;background:#fff;padding:4px 3px;font-size:.78rem;line-height:1.25}
+.ladder{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px;margin:10px 0}
+.ladder div{text-align:center;border:1.5px solid var(--ink);border-radius:4px;background:#fff;padding:4px 3px;font-size:.78rem;line-height:1.25}
 .ladder div b{display:block;font:700 1.05rem var(--head)}
 .ladder .from{background:var(--ink);color:#fff}
 .ladder .to{background:var(--err);border-color:var(--err);color:#fff}
 .bigdigits{font:600 2rem var(--head);letter-spacing:.05em;margin:6px 0;overflow-x:auto;white-space:nowrap}
 .d-sig{color:var(--teal)}.d-lead{color:#9AA4B5}.d-amb{color:#9A6400;border-bottom:3px dotted #D79A12}
 .d-keep{color:var(--ink)}.d-ctrl{color:#fff;background:var(--err);border-radius:4px;padding:0 4px}.d-drop{color:#9AA4B5}
-@media (max-width:560px){body{font-size:17.5px}.anat{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){body{font-size:17.5px}.anat{grid-template-columns:repeat(2,1fr)}
+main{padding:0 14px 60px}nav{margin:0 -14px;padding:8px 14px}
+.card,.prob{padding:14px 14px}section{padding-top:44px}
+.out{font-size:1.05rem}.bigdigits{font-size:1.5rem}.formula{font-size:1.2rem}
+.fbox{padding:8px 10px}}
+.cmprow{padding:10px 0;border-bottom:1px solid var(--rule)}
+.cmpbar{display:flex;align-items:center;gap:12px;margin-top:6px}
+.cmpbar b{min-width:3.6em;font-family:var(--head)}.cmpbar .track{flex:1}
 </style>
 </head>
 <body>
@@ -168,11 +179,11 @@ footer{margin-top:60px;font-size:.9rem;color:var(--ink2);border-top:1px solid va
     <h3 style="margin-top:0">Prova: convertitore con prefissi</h3>
     <p class="note" style="margin-top:0">Scegli il prefisso di partenza (nero) e quello di arrivo (rosso). Per aree e volumi cambia la potenza.</p>
     <div class="ctrl">
-      <label>Valore <input id="uVal" type="text" inputmode="decimal" value="2,4" style="width:7em"></label>
-      <label>Da <select id="uFrom"></select></label>
-      <label>A <select id="uTo"></select></label>
-      <label>Unità <select id="uUnit"><option>m</option><option>g</option><option>s</option><option>L</option></select></label>
-      <label>Tipo <select id="uPow"><option value="1">lunghezza / massa / tempo</option><option value="2">area (unità²)</option><option value="3">volume (unità³)</option></select></label>
+      <label><span>Valore</span><input id="uVal" type="text" inputmode="decimal" value="2,4"></label>
+      <label><span>Da</span><select id="uFrom"></select></label>
+      <label><span>A</span><select id="uTo"></select></label>
+      <label><span>Unità</span><select id="uUnit"><option>m</option><option>g</option><option>s</option><option>L</option></select></label>
+      <label style="grid-column:1/-1">Tipo <select id="uPow"><option value="1">lunghezza / massa / tempo</option><option value="2">area (unità²)</option><option value="3">volume (unità³)</option></select></label>
     </div>
     <div class="out" id="uOut"></div>
     <p class="note" id="uNote"></p>
@@ -195,7 +206,7 @@ footer{margin-top:60px;font-size:.9rem;color:var(--ink2);border-top:1px solid va
   <div class="card">
     <h3 style="margin-top:0">Prova: scrivi un numero in notazione scientifica</h3>
     <p class="note" style="margin-top:0">Scrivi un numero (anche con la virgola o con "e", per esempio 4,5e-7) oppure scegli un esempio.</p>
-    <div class="ctrl"><label>Numero <input id="sIn" type="text" inputmode="decimal" value="384000000" style="width:12em"></label></div>
+    <div class="ctrl"><label><span>Numero</span><input id="sIn" type="text" inputmode="decimal" value="384000000"></label></div>
     <div class="chips" id="sChips"></div>
     <div class="out" id="sOut"></div>
     <p class="note" id="sNote"></p>
@@ -217,14 +228,14 @@ footer{margin-top:60px;font-size:.9rem;color:var(--ink2);border-top:1px solid va
     <h3 style="margin-top:0">Calcolatrice della densità</h3>
     <p class="note" style="margin-top:0">Unità usate: massa in g, volume in cm³, densità in g/cm³.</p>
     <div class="modes" role="radiogroup" aria-label="Cosa vuoi calcolare">
-      <label><input type="radio" name="dmode" value="d" checked> Densità</label>
-      <label><input type="radio" name="dmode" value="m"> Massa</label>
-      <label><input type="radio" name="dmode" value="v"> Volume</label>
+      <label><input type="radio" name="dmode" value="d" checked><span>Densità</span></label>
+      <label><input type="radio" name="dmode" value="m"><span>Massa</span></label>
+      <label><input type="radio" name="dmode" value="v"><span>Volume</span></label>
     </div>
     <div class="fields">
-      <label>Massa m (g) <input id="dM" type="text" inputmode="decimal" value="337,5"></label>
-      <label>Volume V (cm³) <input id="dV" type="text" inputmode="decimal" value="125"></label>
-      <label>Densità d (g/cm³) <input id="dD" type="text" inputmode="decimal" value="2,7"></label>
+      <label><span>Massa m (g)</span><input id="dM" type="text" inputmode="decimal" value="337,5"></label>
+      <label><span>Volume V (cm³)</span><input id="dV" type="text" inputmode="decimal" value="125"></label>
+      <label><span>Densità d (g/cm³)</span><input id="dD" type="text" inputmode="decimal" value="2,7"></label>
     </div>
     <div class="out" id="dOut"></div>
     <p class="note" id="dNote"></p>
@@ -233,7 +244,7 @@ footer{margin-top:60px;font-size:.9rem;color:var(--ink2);border-top:1px solid va
   <div class="card">
     <h3 style="margin-top:0">Galleggia o affonda?</h3>
     <p class="note" style="margin-top:0">Un oggetto messo in acqua (1 g/cm³) galleggia se è meno denso dell'acqua, altrimenti affonda. Valori di densità indicativi.</p>
-    <div class="ctrl"><label>Materiale <select id="fMat"></select></label></div>
+    <div class="ctrl"><label><span>Materiale</span><select id="fMat"></select></label></div>
     <svg id="fSvg" viewBox="0 0 400 200" role="img" aria-label="Blocco in acqua" style="max-width:420px"></svg>
     <div class="out" id="fOut"></div>
   </div>
@@ -341,17 +352,14 @@ footer{margin-top:60px;font-size:.9rem;color:var(--ink2);border-top:1px solid va
     <h3 style="margin-top:0">Prova: misura una matita</h3>
     <p class="note" style="margin-top:0">Sposta il cursore per cambiare la lunghezza vera della matita, poi cambia lo strumento. Lo strumento mostra solo le tacche che sa distinguere.</p>
     <div class="ctrl">
-      <label>Lunghezza vera (cm)
-        <input id="rLen" type="range" min="0.5" max="9.5" step="0.01" value="7.34"></label>
-      <label>Sensibilità dello strumento
-        <select id="rSens">
+      <label><span>Lunghezza vera (cm)</span><input id="rLen" type="range" min="0.5" max="9.5" step="0.01" value="7.34"></label>
+      <label><span>Sensibilità dello strumento</span><select id="rSens">
           <option value="1">1 cm</option>
           <option value="0.5">0,5 cm</option>
           <option value="0.1" selected>1 mm</option>
           <option value="0.05">0,5 mm</option>
         </select></label>
-      <label>Convenzione
-        <select id="rConv">
+      <label><span>Convenzione</span><select id="rConv">
           <option value="full" selected>ΔX = sensibilità</option>
           <option value="half">ΔX = sensibilità / 2</option>
         </select></label>
@@ -383,10 +391,9 @@ footer{margin-top:60px;font-size:.9rem;color:var(--ink2);border-top:1px solid va
 
   <div class="card">
     <h3 style="margin-top:0">Prova: periodo di un pendolo</h3>
-    <p class="note" style="margin-top:0">Cambia i valori (anche con la virgola), aggiungi o togli misure e guarda come si muove l'intervallo.</p>
+    <p class="note" style="margin-top:0">Cambia i valori (tempi in secondi, anche con la virgola), aggiungi o togli misure e guarda come si muove l'intervallo.</p>
     <div class="ctrl">
-      <label>Sensibilità del cronometro
-        <select id="mSens">
+      <label><span>Sensibilità del cronometro</span><select id="mSens">
           <option value="0.1">0,1 s</option>
           <option value="0.01" selected>0,01 s</option>
           <option value="0.001">0,001 s</option>
@@ -441,14 +448,14 @@ footer{margin-top:60px;font-size:.9rem;color:var(--ink2);border-top:1px solid va
     <h3 style="margin-top:0">Calcolatrice a tre vie</h3>
     <p class="note" style="margin-top:0">Scegli cosa vuoi trovare e compila gli altri due campi.</p>
     <div class="modes" role="radiogroup" aria-label="Cosa vuoi calcolare">
-      <label><input type="radio" name="mode" value="er" checked> Errore relativo</label>
-      <label><input type="radio" name="mode" value="dx"> Errore assoluto ΔX</label>
-      <label><input type="radio" name="mode" value="xm"> Valore medio X<sub>m</sub></label>
+      <label><input type="radio" name="mode" value="er" checked><span>Errore relativo</span></label>
+      <label><input type="radio" name="mode" value="dx"><span>Errore assoluto ΔX</span></label>
+      <label><input type="radio" name="mode" value="xm"><span>Valore medio X<sub>m</sub></span></label>
     </div>
     <div class="fields">
-      <label>Valore medio X<sub>m</sub> <input id="cXm" type="text" inputmode="decimal" value="250"></label>
-      <label>Errore assoluto ΔX <input id="cDx" type="text" inputmode="decimal" value="5"></label>
-      <label>Errore relativo e<sub>r</sub> (%) <input id="cEr" type="text" inputmode="decimal" value="2"></label>
+      <label><span>Valore medio X<sub>m</sub></span><input id="cXm" type="text" inputmode="decimal" value="250"></label>
+      <label><span>Errore assoluto ΔX</span><input id="cDx" type="text" inputmode="decimal" value="5"></label>
+      <label><span>Errore relativo e<sub>r</sub> (%)</span><input id="cEr" type="text" inputmode="decimal" value="2"></label>
     </div>
     <div class="out" id="cOut"></div>
     <p class="note" id="cNote" style="margin-bottom:10px"></p>
@@ -457,7 +464,7 @@ footer{margin-top:60px;font-size:.9rem;color:var(--ink2);border-top:1px solid va
   </div>
 
   <h3>Lo stesso errore, pesi diversi</h3>
-  <table id="cmp"><thead><tr><th>Situazione</th><th>e<sub>r</sub></th><th>Errore sulla misura</th></tr></thead><tbody></tbody></table>
+  <div id="cmp"></div>
 </section>
 
 <!-- ============ FORMULE ============ -->
@@ -614,7 +621,7 @@ footer{margin-top:60px;font-size:.9rem;color:var(--ink2);border-top:1px solid va
   <div class="card">
     <h3 style="margin-top:0">Prova: conta le cifre significative</h3>
     <p class="note" style="margin-top:0">Scrivi un numero e guarda quali cifre contano. Verde: significative. Grigio: zeri iniziali. Giallo sottolineato: zeri finali ambigui.</p>
-    <div class="ctrl"><label>Numero <input id="gIn" type="text" inputmode="decimal" value="0,00670" style="width:12em"></label></div>
+    <div class="ctrl"><label><span>Numero</span><input id="gIn" type="text" inputmode="decimal" value="0,00670"></label></div>
     <div class="chips" id="gChips"></div>
     <div class="bigdigits" id="gDig" aria-live="polite"></div>
     <div class="out" id="gOut"></div>
@@ -637,10 +644,9 @@ footer{margin-top:60px;font-size:.9rem;color:var(--ink2);border-top:1px solid va
   <div class="card">
     <h3 style="margin-top:0">Prova: arrotonda un numero</h3>
     <div class="ctrl">
-      <label>Numero <input id="rrIn" type="text" inputmode="decimal" value="0,0346" style="width:11em"></label>
-      <label>Arrotonda a
-        <select id="rrMode"><option value="sig">cifre significative</option><option value="dec">cifre decimali</option></select></label>
-      <label>Quante <input id="rrN" type="text" inputmode="numeric" value="2" style="width:4em"></label>
+      <label><span>Numero</span><input id="rrIn" type="text" inputmode="decimal" value="0,0346"></label>
+      <label><span>Arrotonda a</span><select id="rrMode"><option value="sig">cifre significative</option><option value="dec">cifre decimali</option></select></label>
+      <label><span>Quante</span><input id="rrN" type="text" inputmode="numeric" value="2"></label>
     </div>
     <div class="bigdigits" id="rrDig"></div>
     <div class="out" id="rrOut"></div>
@@ -659,9 +665,9 @@ footer{margin-top:60px;font-size:.9rem;color:var(--ink2);border-top:1px solid va
   <div class="card">
     <h3 style="margin-top:0">Prova: operazioni con le cifre significative</h3>
     <div class="ctrl">
-      <label>Numero a <input id="oA" type="text" inputmode="decimal" value="2,5" style="width:8em"></label>
-      <label>Operazione <select id="oOp"><option value="*">× (prodotto)</option><option value="/">÷ (quoziente)</option><option value="+">+ (somma)</option><option value="-">− (differenza)</option></select></label>
-      <label>Numero b <input id="oB" type="text" inputmode="decimal" value="3,14" style="width:8em"></label>
+      <label><span>Numero a</span><input id="oA" type="text" inputmode="decimal" value="2,5"></label>
+      <label><span>Operazione</span><select id="oOp"><option value="*">× (prodotto)</option><option value="/">÷ (quoziente)</option><option value="+">+ (somma)</option><option value="-">− (differenza)</option></select></label>
+      <label><span>Numero b</span><input id="oB" type="text" inputmode="decimal" value="3,14"></label>
     </div>
     <div class="out" id="oOut"></div>
     <p class="note" id="oNote"></p>
@@ -766,6 +772,8 @@ footer{margin-top:60px;font-size:.9rem;color:var(--ink2);border-top:1px solid va
 const $=s=>document.querySelector(s);
 const nf=(x,d)=>Number(x).toFixed(d).replace('.',',');
 const g=x=>String(parseFloat(Number(x).toPrecision(4))).replace('.',',');
+const g2=x=>String(parseFloat(Number(x).toPrecision(2))).replace('.',',');
+function sw(id,H){const el=$(id);const W=Math.max(300,Math.round(el.getBoundingClientRect().width)||340);el.setAttribute('viewBox','0 0 '+W+' '+H);return W}
 const decOf=n=>{const s=String(parseFloat(Number(n).toPrecision(12)));const i=s.indexOf('.');return i<0?0:s.length-i-1};
 const parse=v=>parseFloat(String(v).replace(',','.'));
 const INK='#14213D',RUL='#F4B942',ERR='#C23B54',TEAL='#1F7A8C';
@@ -773,15 +781,15 @@ const INK='#14213D',RUL='#F4B942',ERR='#C23B54',TEAL='#1F7A8C';
 /* ---------- 1. righello ---------- */
 function drawRuler(){
   const s=+$('#rSens').value, half=$('#rConv').value==='half', L=+$('#rLen').value;
-  const D=half?s/2:s, r=Math.round(L/s)*s, X0=30, PX=66;
+  const D=half?s/2:s, r=Math.round(L/s)*s, W=sw('#rSvg',170), X0=22, PX=(W-2*X0)/10;
   const dd=Math.max(decOf(s),decOf(D));
   let h='';
   h+=`<rect x="${X0-12}" y="100" width="${10*PX+24}" height="56" rx="3" fill="${RUL}" stroke="${INK}" stroke-width="2"/>`;
   const n=Math.round(10/s);
   for(let i=0;i<=n;i++){
     const v=i*s, x=X0+v*PX, major=Math.abs(v-Math.round(v))<1e-6;
-    h+=`<line x1="${x}" y1="100" x2="${x}" y2="${100+(major?26:14)}" stroke="${INK}" stroke-width="${major?1.8:1}"/>`;
-    if(major) h+=`<text x="${x}" y="147" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="14" font-weight="600" fill="${INK}">${Math.round(v)}</text>`;
+    h+=`<line x1="${x}" y1="100" x2="${x}" y2="${100+(major?26:14)}" stroke="${INK}" stroke-width="${major?1.8:.8}"/>`;
+    if(major) h+=`<text x="${x}" y="148" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="14" font-weight="600" fill="${INK}">${Math.round(v)}</text>`;
   }
   const xr=X0+(r-D)*PX, wr=Math.max(2*D*PX,2), xl=X0+L*PX;
   h+=`<rect x="${xr}" y="24" width="${wr}" height="132" fill="${ERR}" opacity=".16"/>`;
@@ -790,11 +798,11 @@ function drawRuler(){
   h+=`<polygon points="${X0+bodyW},40 ${xl},57 ${X0+bodyW},74" fill="#F2D6B0" stroke="${INK}" stroke-width="2"/>`;
   h+=`<rect x="${xr}" y="82" width="${wr}" height="10" fill="${ERR}"/>`;
   h+=`<line x1="${xl}" y1="22" x2="${xl}" y2="156" stroke="${INK}" stroke-width="1.5" stroke-dasharray="4 4"/>`;
-  h+=`<text x="${Math.min(xl+6,600)}" y="18" font-family="Bricolage Grotesque,sans-serif" font-size="13" font-weight="600" fill="${INK}">valore vero</text>`;
-  h+=`<text x="${xr+wr/2}" y="168" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="13" font-weight="600" fill="${ERR}">banda di incertezza</text>`;
+  h+=`<text x="${Math.min(xl+6,W-82)}" y="16" font-family="Bricolage Grotesque,sans-serif" font-size="14" font-weight="600" fill="${INK}">valore vero</text>`;
+  h+=`<text x="${Math.min(Math.max(xr+wr/2,78),W-78)}" y="168" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="14" font-weight="600" fill="${ERR}">banda di incertezza</text>`;
   $('#rSvg').innerHTML=h;
   const er=r>0?D/r*100:NaN;
-  $('#rOut').innerHTML=`L = (${nf(r,dd)} ± <em>${nf(D,dd)}</em>) cm &nbsp;·&nbsp; e<sub>r</sub> ≈ ${isFinite(er)?g(er)+'%':'—'}`;
+  $('#rOut').innerHTML=`L = (${nf(r,dd)} ± <em>${nf(D,dd)}</em>) cm &nbsp;·&nbsp; e<sub>r</sub> ≈ ${isFinite(er)?g2(er)+'%':'—'}`;
   $('#rNote').textContent=`Lo strumento legge ${nf(r,decOf(s))} cm. Con sensibilità ${g(s)} cm la banda rossa va da ${nf(r-D,dd)} a ${nf(r+D,dd)} cm e contiene il valore vero. Più la sensibilità è piccola, più la banda si stringe.`;
 }
 ['#rLen','#rSens','#rConv'].forEach(i=>$(i).addEventListener('input',drawRuler));
@@ -803,7 +811,7 @@ function drawRuler(){
 const M0=['2,31','2,36','2,28','2,33','2,32'];
 let M=M0.slice();
 function buildList(){
-  $('#mList').innerHTML=M.map((v,i)=>`<label>x<sub>${i+1}</sub> (s)<input type="text" inputmode="decimal" value="${v}" data-i="${i}"></label>`).join('');
+  $('#mList').innerHTML=M.map((v,i)=>`<label><span>x<sub>${i+1}</sub></span><input type="text" inputmode="decimal" value="${v}" data-i="${i}"></label>`).join('');
   $('#mList').querySelectorAll('input').forEach(el=>el.addEventListener('input',e=>{M[+e.target.dataset.i]=e.target.value;calcM()}));
   calcM();
 }
@@ -814,19 +822,19 @@ function calcM(){
   const n=vals.length, mean=vals.reduce((a,b)=>a+b,0)/n, mx=Math.max(...vals), mn=Math.min(...vals), semi=(mx-mn)/2;
   const useSemi=n>=2&&semi>=sens-1e-12, D=useSemi?semi:sens;
   const dec=Math.max(0,-Math.floor(Math.log10(D)+1e-12)), p=Math.pow(10,dec), Dr=Math.round(D*p+1e-9)/p;
-  const lo=Math.min(mn,mean-D), hi=Math.max(mx,mean+D), span=(hi-lo)||1, a=lo-span*.15, b=hi+span*.15;
-  const X=v=>30+(v-a)/(b-a)*660;
-  let h=`<line x1="30" y1="78" x2="690" y2="78" stroke="${INK}" stroke-width="2"/>`;
-  h+=`<rect x="${X(mean-D)}" y="30" width="${Math.max(X(mean+D)-X(mean-D),2)}" height="70" fill="${ERR}" opacity=".16"/>`;
+  const W=sw('#mSvg',146), lo=Math.min(mn,mean-D), hi=Math.max(mx,mean+D), span=(hi-lo)||1, a=lo-span*.15, b=hi+span*.15;
+  const X=v=>24+(v-a)/(b-a)*(W-48), gap=X(mean+D)-X(mean-D);
+  let h=`<line x1="24" y1="78" x2="${W-24}" y2="78" stroke="${INK}" stroke-width="2"/>`;
+  h+=`<rect x="${X(mean-D)}" y="30" width="${Math.max(gap,2)}" height="70" fill="${ERR}" opacity=".16"/>`;
   h+=`<line x1="${X(mean)}" y1="24" x2="${X(mean)}" y2="104" stroke="${TEAL}" stroke-width="2.5"/>`;
   const seen={};
   vals.forEach(v=>{const k=v.toFixed(6);seen[k]=(seen[k]||0)+1;h+=`<circle cx="${X(v)}" cy="${78-(seen[k]-1)*14-1}" r="6" fill="${INK}"/>`});
-  h+=`<text x="${X(mean)}" y="18" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="13" font-weight="600" fill="${TEAL}">X_m = ${g(mean)}</text>`.replace('X_m','Xm');
-  h+=`<text x="${X(mean-D)}" y="120" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="12" fill="${ERR}">${g(mean-D)}</text>`;
-  h+=`<text x="${X(mean+D)}" y="120" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="12" fill="${ERR}">${g(mean+D)}</text>`;
+  h+=`<text x="${Math.min(Math.max(X(mean),44),W-44)}" y="18" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="14" font-weight="600" fill="${TEAL}">Xm = ${g(mean)}</text>`;
+  h+=`<text x="${Math.min(Math.max(X(mean-D),22),W-22)}" y="122" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="13" fill="${ERR}">${g(mean-D)}</text>`;
+  h+=`<text x="${Math.min(Math.max(X(mean+D),22),W-22)}" y="${gap<64?138:122}" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="13" fill="${ERR}">${g(mean+D)}</text>`;
   $('#mSvg').innerHTML=h;
   $('#mStats').innerHTML=`<div>Media X<sub>m</sub><b>${g(mean)} s</b></div><div>Massimo<b>${g(mx)} s</b></div><div>Minimo<b>${g(mn)} s</b></div><div>Semidispersione<b>${n>1?g(semi)+' s':'—'}</b></div><div>Sensibilità<b>${g(sens)} s</b></div>`;
-  $('#mOut').innerHTML=`T = (${nf(mean,dec)} ± <em>${nf(Dr,dec)}</em>) s &nbsp;·&nbsp; e<sub>r</sub> ≈ ${g(Dr/mean*100)}%`;
+  $('#mOut').innerHTML=`T = (${nf(mean,dec)} ± <em>${nf(Dr,dec)}</em>) s &nbsp;·&nbsp; e<sub>r</sub> ≈ ${g2(Dr/mean*100)}%`;
   $('#mNote').textContent=n<2?'Con una sola misura l\'incertezza è la sensibilità dello strumento.':useSemi?'ΔX è la semidispersione (massimo meno minimo, diviso 2), perché è maggiore della sensibilità.':'La semidispersione è più piccola della sensibilità: si usa la sensibilità come ΔX.';
 }
 $('#mSens').addEventListener('input',calcM);
@@ -863,8 +871,7 @@ const CMP=[
  ['Righello (1 cm d\'errore): altezza di una persona, 175 cm',1,175,'cm'],
  ['Cronometro (0,1 s): una gara da 12,4 s',0.1,12.4,'s']
 ];
-$('#cmp tbody').innerHTML=CMP.map(([t,d,x,u])=>{const e=d/x*100;
-  return `<tr><td>${t}</td><td><b>${g(e)}%</b></td><td class="bar"><div class="track" aria-hidden="true"><i style="width:${Math.min(e,100)}%"></i></div></td></tr>`}).join('');
+$('#cmp').innerHTML=CMP.map(([t,d,x,u])=>{const e=d/x*100;return `<div class="cmprow"><div>${t}</div><div class="cmpbar"><b>${g2(e)}%</b><div class="track" aria-hidden="true"><i style="width:${Math.min(e,100)}%"></i></div></div></div>`}).join('');
 
 /* ---------- soluzioni ---------- */
 
@@ -904,11 +911,11 @@ function calcS(){
   const sgn=x<0?'−':'';
   $('#sOut').innerHTML=`${$('#sIn').value.trim()} = ${sgn}<em>${commaStr(ms)} × 10<sup>${sup(n)}</sup></em><br>Ordine di grandezza: <em>10<sup>${sup(odg)}</sup></em>`;
   $('#sNote').textContent=`La virgola si sposta di ${Math.abs(n)} post${Math.abs(n)===1?'o':'i'} verso ${n>=0?'sinistra':'destra'} → esponente ${n>=0?'+':'−'}${Math.abs(n)}. Il coefficiente a = ${commaStr(ms)} è ${a<5?'minore di 5, quindi l\'ordine di grandezza è 10^'+n:'maggiore o uguale a 5, quindi si passa alla potenza successiva, 10^'+(n+1)}.`.replace(/10\^(-?\d+)/g,(m,k)=>'10'+supUni(k));
-  const lo=-12,hi=26,X=e=>30+(e-lo)/(hi-lo)*660, lg=Math.log10(Math.abs(x));
-  let h=`<line x1="30" y1="46" x2="690" y2="46" stroke="${INK}" stroke-width="2"/>`;
-  for(let e=-12;e<=24;e+=4){h+=`<line x1="${X(e)}" y1="40" x2="${X(e)}" y2="52" stroke="${INK}"/><text x="${X(e)}" y="70" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="12" fill="${INK}">10${supUni(e)}</text>`}
-  h+=`<circle cx="${X(odg)}" cy="46" r="9" fill="none" stroke="${ERR}" stroke-width="2"/>`;
-  h+=`<circle cx="${X(lg)}" cy="46" r="5" fill="${ERR}"/>`;
+  const W=sw('#sSvg',84), lo=-12,hi=26,X=e=>24+(Math.max(lo,Math.min(hi,e))-lo)/(hi-lo)*(W-48), lg=Math.log10(Math.abs(x)), st=W<520?8:4;
+  let h=`<line x1="24" y1="40" x2="${W-24}" y2="40" stroke="${INK}" stroke-width="2"/>`;
+  for(let e=-12;e<=24;e+=st){h+=`<line x1="${X(e)}" y1="34" x2="${X(e)}" y2="46" stroke="${INK}"/><text x="${X(e)}" y="66" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="13" fill="${INK}">10${supUni(e)}</text>`}
+  h+=`<circle cx="${X(odg)}" cy="40" r="9" fill="none" stroke="${ERR}" stroke-width="2"/>`;
+  h+=`<circle cx="${X(lg)}" cy="40" r="5" fill="${ERR}"/>`;
   $('#sSvg').innerHTML=h;
 }
 const UN={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
@@ -1059,6 +1066,8 @@ document.querySelectorAll('.hideAll').forEach(b=>b.addEventListener('click',()=>
 
 calcU();calcS();calcD();drawF();calcG();calcR();calcO();
 
+let lastW=window.innerWidth;
+window.addEventListener('resize',()=>{if(window.innerWidth===lastW)return;lastW=window.innerWidth;clearTimeout(window._rt);window._rt=setTimeout(()=>{drawRuler();calcM();calcS()},120)});
 drawRuler();buildList();calcC();
 </script>
 </body>
